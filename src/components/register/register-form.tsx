@@ -46,8 +46,8 @@ export default function RegisterForm() {
       } else {
         setSuccess('Registro exitoso. ¡Ahora puedes iniciar sesión!');
         setTimeout(() => {
-          router.push('/login');
-        }, 1500);
+          router.push('/dashboard');
+        }, 1000);
       }
     } catch (error) {
       setError('Error interno del servidor');
