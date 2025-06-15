@@ -7,7 +7,7 @@ export default async function HomePage() {
   // const user = await getCurrentUser()
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="flex flex-col">
       {/* Header */}
       <header className="flex justify-between items-center p-6">
         <h1 className="text-2xl font-bold">MoviePlatform</h1>
