@@ -59,7 +59,7 @@ export default function LoginForm() {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, ease: 'easeOut' }}
-      className="w-full h-full m-auto max-w-md relative z-10"
+      className="max-w-md  "
     >
       {/* Glassmorphism Card */}
       <div className="backdrop-blur-lg bg-secondary/10 rounded-3xl p-8 shadow-2xl border border-secondary/20 relative overflow-hidden">
