@@ -3,7 +3,7 @@
 import { motion } from "framer-motion"
 import { Sparkles } from "lucide-react"
 
-export function HeroSection() {
+export const HeroSection = () => {
   return (
     <div className="text-center space-y-12 max-w-4xl mx-auto">
       {/* Logo/Brand */}
@@ -14,13 +14,13 @@ export function HeroSection() {
         className="flex items-center justify-center gap-3 mb-8"
       >
         <motion.div
-          className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center"
+          className="w-12 h-12 rounded-xl bg-gradient-to-br from-primary to-primary/70 flex items-center justify-center"
           animate={{ rotate: [0, 5, -5, 0] }}
           transition={{ duration: 4, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
         >
-          <Sparkles className="w-6 h-6 text-primary-foreground" />
+          <Sparkles className="w-6 h-6 text-background" />
         </motion.div>
-        <h2 className="text-2xl font-bold gradient-text">MoviePlatform</h2>
+        <h2 className="text-2xl font-bold ">MoviePlatform</h2>
       </motion.div>
 
       {/* Main Title */}
@@ -29,11 +29,13 @@ export function HeroSection() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.4 }}
         className="space-y-6"
-      >
+        >
         <h1 className="text-6xl md:text-8xl font-bold tracking-tight leading-none">
-          <span className="gradient-text block">Comparte</span>
+          <span className="block bg-gradient-to-br from-[var(--gradient-start)] to-[var(--gradient-end)] bg-clip-text text-transparent">Comparte</span>
           <span className="text-foreground/90 block">tus películas</span>
-          <span className="gradient-text block">favoritas</span>
+          <span className="block bg-gradient-to-br from-[var(--gradient-start)] to-[var(--gradient-end)] bg-clip-text text-transparent">
+            favoritas
+          </span>
         </h1>
       </motion.div>
 
