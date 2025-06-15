@@ -236,9 +236,7 @@
     font-feature-settings: "rlig" 1, "calt" 1;
     /* Suavizado de fuentes mejorado */
     -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    /* Mejor rendimiento para animaciones */
-    transform: translateZ(0);
+    -moz-osx-font-smoothing: grayscale; 
     backface-visibility: hidden;
   }
   
