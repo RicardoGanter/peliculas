@@ -8,10 +8,10 @@ const layout = async({
 }) =>  {
     const session = await getServerSession();
     if (session) {
-        redirect("/dashboard");
-      }
+      return redirect("/dashboard");
+    }
   return (
-    <div>
+    <div className="h-screen my-auto flex flex-col items-center justify-center">
         {children}
     </div>
   )
