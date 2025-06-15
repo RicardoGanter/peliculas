@@ -21,7 +21,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es" suppressHydrationWarning>
-      <body className={`${inter.className} h-screen flex flex-col items-center justify-center bg-background`}>
+      <body className={`${inter.className} min-h-screen bg-background`}>
         <ThemeProvider 
           attribute="class" 
           themes={[
