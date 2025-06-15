@@ -6,8 +6,8 @@ import { useThemeStable } from "@/hooks/use-theme-stable"
 export const AnimatedBackground = () => {
   const { theme, mounted } = useThemeStable()
 
-  if (!mounted) {
-    return <div className="fixed inset-0 -z-10 bg-background transition-colors duration-300" />
+  if (!mounted || theme != "dark") {
+    return null
   }
 
   // Configuración de elementos flotantes - simplificada
