@@ -1,6 +1,5 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-import { ThemeToggle } from "@/components/ui/toggle-theme"
 import { HeroSection } from "@/components/home/hero-section"
 // import { getCurrentUser } from "@/lib/auth"
 
@@ -12,14 +11,12 @@ export default async function HomePage() {
       {/* Header */}
       <header className="flex justify-between items-center p-6">
         <h1 className="text-2xl font-bold">MoviePlatform</h1>
-        <ThemeToggle />
       </header>
 
       {/* Main Content */}
       <main className="flex-1 flex items-center justify-center px-4">
         <div className="container mx-auto py-16">
           <HeroSection />
-
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center pt-12">
              
@@ -38,8 +35,7 @@ export default async function HomePage() {
                   <Button variant="secondary" size="lg" className="w-full sm:w-auto">
                     Crear Cuenta
                   </Button>
-                </Link> 
-        
+                </Link>
           </div>
         </div>
       </main>
