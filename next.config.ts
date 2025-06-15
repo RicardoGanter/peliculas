@@ -1,10 +1,13 @@
 import type { NextConfig } from "next";
 
 /** @type {import('next').NextConfig} */
-const nextConfig = {
+const nextConfig: NextConfig = {
   experimental: {
-    serverActions: true,
-  }
-}
+    serverActions: {
+      bodySizeLimit: '2mb',
+    },
+  },
+  // Otras configuraciones de Next.js...
+};
 
-module.exports = nextConfig
+export default nextConfig;
