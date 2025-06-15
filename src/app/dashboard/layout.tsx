@@ -1,13 +1,17 @@
 import React from "react";
 import { getServerSession } from "next-auth";
 import { redirect } from "next/navigation";
+import { Sidebar } from "@/components/dashboard/sidebar";
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
-  const session = await getServerSession();
-  console.log("Session:", session);
+  const session = await getServerSession()
   if (!session) {
-    redirect("/login");
+    redirect("/login")
   }
-
-  return <>{children}</>;
+  return (
+    <div>
+      <Sidebar/>
+      {children}
+    </div>
+  )
 }
