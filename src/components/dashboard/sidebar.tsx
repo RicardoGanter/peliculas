@@ -18,15 +18,15 @@ import { Avatar, AvatarFallback, AvatarImage } from "@radix-ui/react-avatar"
 import { signOut } from 'next-auth/react'
 export const Sidebar = () => {
     return (
-        <div className="sticky top-0 w-full bg-background">
+        <div className="sticky z-50 top-0 w-full bg-background">
             {/* Header */}
             <div className="flex items-center justify-between p-6 border-b border-secondary">
-                <div className="flex items-center space-x-3">
+                <Link href={"/"} className="flex items-center space-x-3">
                     <div className="w-8 h-8 bg-primary rounded flex items-center justify-center">
                         <Film className="h-5 w-5 text-background" />
                     </div>
                     <span className="font-bold text-xl">MoviePlatform</span>
-                </div>  
+                </Link>  
                     <Button variant="ghost"asChild>
                         <Link href="/dashboard">
                             <Home className="mr-3 h-5 w-5" />
