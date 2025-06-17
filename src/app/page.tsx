@@ -1,11 +1,13 @@
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
 import { HeroSection } from "@/components/home/hero-section"
+import { getServerSession } from "next-auth"
 // import { getCurrentUser } from "@/lib/auth"
 
 export default async function HomePage() {
   // const user = await getCurrentUser()
 
+  const session = await getServerSession()
   return (
     <div className="flex flex-col">
       {/* Header */}
@@ -19,23 +21,27 @@ export default async function HomePage() {
           <HeroSection />
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-6 justify-center items-center pt-12">
-             
-              {/* <Link href="/dashboard">
-                <Button size="lg" variant={"default"} className="w-full sm:w-auto">
-                  Ir al Dashboard
-                </Button>
-              </Link> */}
-              
-                <Link href="/login">
-                  <Button size="lg" variant={"default"} className="sm:w-auto">
-                    Iniciar Sesión
+             { session ?
+                <Link href="/dashboard">
+                  <Button size="lg" variant={"default"} className="w-full sm:w-auto">
+                    Ir al Dashboard
                   </Button>
                 </Link>
-                <Link href="/register">
-                  <Button variant="secondary" size="lg" className="w-full sm:w-auto">
-                    Crear Cuenta
-                  </Button>
-                </Link>
+              : (
+                <>
+                  <Link href="/login">
+                    <Button size="lg" variant={"default"} className="sm:w-auto">
+                      Iniciar Sesión
+                    </Button>
+                  </Link>
+                  <Link href="/register">
+                    <Button variant="secondary" size="lg" className="w-full sm:w-auto">
+                      Crear Cuenta
+                    </Button>
+                  </Link>
+                </>
+              )
+             }
           </div>
         </div>
       </main>
