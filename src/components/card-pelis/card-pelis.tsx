@@ -16,19 +16,19 @@ import { UserPelis } from "./user-pelis"
   const toggle = () => setIsExpanded(!isExpanded)
 
   return (
-    <div className="relative max-w-80 mx-auto"><Card className="overflow-hidden pt-0 gap-3 max-h-[380px]">
+    <div className="relative max-w-80 mx-auto"><Card className="overflow-hidden  pt-0 gap-3 h-[480px]">
 
         {/* HEADER */}
         <div
           className={`relative w-full overflow-hidden rounded-t-lg 
             transition-[height] duration-600 ease-in-out
-            ${isExpanded ? "h-20" : "h-80"}`}
+            ${isExpanded ? "h-20" : "h-90"}`}
         >
           {movieData.image ? (
             <img
               src={movieData.image}
               alt={movieData.title}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover opacity-80 blur-[1px]"
             />
           ) : (
             <div className="w-full h-full bg-secondary flex items-center justify-center">
