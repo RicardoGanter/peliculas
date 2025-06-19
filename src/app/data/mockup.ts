@@ -1,3 +1,82 @@
+export const mockGroups = [
+  {
+    id: "group-1",
+    name: "Cinéfilos Nocturnos",
+    description: "Grupo para compartir y discutir películas de culto y clásicos del cine.",
+    memberCount: 128,
+    isPrivate: false,
+    backgroundColor: "#1e293b",
+    createdBy: {
+      name: "CineMaster Pro",
+      avatar: "/placeholder.svg?height=40&width=40",
+    },
+  },
+  {
+    id: "group-2",
+    name: "Sci-Fi Lovers",
+    description: "Todo sobre películas de ciencia ficción, desde clásicos hasta los últimos estrenos.",
+    memberCount: 87,
+    isPrivate: true,
+    backgroundColor: "#312e81",
+    passwordHint: "La nave espacial más famosa de Star Wars",
+    createdBy: {
+      name: "SciFiExpert",
+      avatar: "/placeholder.svg?height=40&width=40",
+    },
+  },
+  {
+    id: "group-3",
+    name: "Cine de Terror",
+    description: "Para los amantes del género de terror, desde slashers hasta terror psicológico.",
+    memberCount: 56,
+    isPrivate: false,
+    backgroundImage: "/placeholder.svg?height=200&width=400",
+    createdBy: {
+      name: "HorrorFan",
+      avatar: "/placeholder.svg?height=40&width=40",
+    },
+  },
+  {
+    id: "group-4",
+    name: "Películas Indie",
+    description: "Descubre joyas ocultas del cine independiente y comparte tus hallazgos.",
+    memberCount: 42,
+    isPrivate: true,
+    backgroundColor: "#4c1d95",
+    passwordHint: "Director de 'Lost in Translation'",
+    createdBy: {
+      name: "IndieFilmBuff",
+      avatar: "/placeholder.svg?height=40&width=40",
+    },
+  },
+  {
+    id: "group-5",
+    name: "Clásicos del Cine",
+    description: "Dedicado a las obras maestras del cine clásico y películas anteriores a 1970.",
+    memberCount: 93,
+    isPrivate: false,
+    backgroundColor: "#064e3b",
+    createdBy: {
+      name: "ClassicMovieFan",
+      avatar: "/placeholder.svg?height=40&width=40",
+    },
+  },
+  {
+    id: "group-6",
+    name: "Cine Latinoamericano",
+    description: "Espacio para compartir y discutir películas de América Latina.",
+    memberCount: 64,
+    isPrivate: false,
+    backgroundColor: "#7c2d12",
+    createdBy: {
+      name: "CineLatino",
+      avatar: "/placeholder.svg?height=40&width=40",
+    },
+  },
+]
+
+
+
 export const movieData = {
     image:
         "https://www.sdpnoticias.com/resizer/v2/OGC4HRXT35BQ5JSWEF553Q7GSM.jpg?smart=true&auth=7ad5d305b896fb936910eaf9144c5134866cb7fbde138d6fd5d4c0bc128c1494&width=640&height=360",
