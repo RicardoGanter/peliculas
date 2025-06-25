@@ -12,7 +12,7 @@ export default async function HomePage() {
     <div className="flex flex-col">
       {/* Header */}
       <header className="flex justify-between items-center p-6">
-        <h1 className="text-2xl font-bold">MoviePlatform</h1>
+        <h1 className="text-3xl font-bold text-primary">MoviePlatform</h1>
       </header>
 
       {/* Main Content */}
