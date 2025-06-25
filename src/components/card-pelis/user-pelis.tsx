@@ -8,7 +8,7 @@ export const UserPelis = ({ initial = 0 }: Props) => {
   const [hover, setHover] = useState(0)
 
   return (
-    <div className="flex items-center gap-1 rounded-lg shadow mb-2">
+    <div className="flex bg-secondary items-center gap-1 rounded-lg py-2 px-4">
       <span className="text-sm text-primary">Tu calificación:</span>
       {[1,2,3,4,5].map((n) => (
         <Star
@@ -18,8 +18,8 @@ export const UserPelis = ({ initial = 0 }: Props) => {
             transition-transform duration-150
             cursor-pointer
             ${n <= (hover||rating) 
-              ? "fill-yellow-400 text-yellow-400 scale-110" 
-              : "text-gray-300 hover:text-yellow-400"}`}
+              ? "fill-primary text-primary scale-120" 
+              : "text-primary "}`}
           onClick={() => setRating(n)}
           onMouseEnter={() => setHover(n)}
           onMouseLeave={() => setHover(0)}
