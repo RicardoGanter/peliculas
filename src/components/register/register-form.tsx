@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from 'react'
+import { useActionState, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -9,6 +9,7 @@ import { useRouter } from 'next/navigation'
 import { Eye, EyeOff, Mail, Lock, Sparkles, ArrowRight } from 'lucide-react'
 import { loginSchema } from '@/schema/schema-login'
 import { LoginFormData } from '@/schema/schema-login'
+import { createUserAction } from '@/server/user/create-user'
 
 export default function RegisterForm() {
   const [showPassword, setShowPassword] = useState(false)
@@ -21,40 +22,26 @@ export default function RegisterForm() {
     register,
     handleSubmit,
     formState: { errors, isValid },
-    watch,
   } = useForm<LoginFormData>({
     resolver: zodResolver(loginSchema),
     mode: 'onChange',
   })
 
-  const watchEmail = watch('email')
-  const watchPassword = watch('password')
-
   const onSubmit = async (data: LoginFormData) => {
     setIsLoading(true)
     setError('')
     setSuccess('')
-    try {
-      const res = await fetch('/api/auth/register', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: data.email, password: data.password }),
-      });
-      const result = await res.json();
-      if (!res.ok) {
-        setError(result.error || 'No se pudo registrar');
-      } else {
-        setSuccess('Registro exitoso. ¡Ahora puedes iniciar sesión!');
-        setTimeout(() => {
-          router.push('/dashboard');
-        }, 1000);
-      }
-    } catch (error) {
-      setError('Error interno del servidor');
-      console.error('Register error:', error);
-    } finally {
-      setIsLoading(false);
+    const result = await createUserAction(data)
+    if (result.data?.error) {
+      setError(result.data?.error)
+      result.validationErrors
+    } else {
+      setSuccess('Registro exitoso. ¡Ahora puedes iniciar sesión!')
+      setTimeout(() => {
+        router.push('/dashboard')
+      }, 1000)
     }
+    setIsLoading(false)
   }
 
   return (
