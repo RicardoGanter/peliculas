@@ -63,7 +63,6 @@ export default function LoginForm() {
     >
       {/* Glassmorphism Card */}
       <div className="backdrop-blur-lg bg-secondary/10 rounded-3xl p-8 shadow-2xl border border-secondary/20 relative overflow-hidden">
-        
         {/* Shimmer Effect */}
         <div className="absolute inset-0 -z-10">
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-secondary/5 to-transparent transform -skew-x-12 animate-shimmer"></div>
@@ -75,15 +74,14 @@ export default function LoginForm() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.2, duration: 0.6 }}
           className="text-center mb-8"
-        >
+          >
           <motion.div
             animate={{ rotate: 360 }}
             transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
             className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-r from-primary to-accent rounded-2xl mb-4 mx-auto"
-          >
+            >
             <Sparkles className="w-8 h-8 text-background" />
           </motion.div>
-          
           <h1 className="text-3xl font-bold mb-2">
             Bienvenido de vuelta
           </h1>
