@@ -20,7 +20,7 @@ export const HeroSection = () => {
         >
           <Sparkles className="w-6 h-6 text-background" />
         </motion.div>
-        <h2 className="text-2xl font-bold ">MoviePlatform</h2>
+        <h2 className="text-2xl font-bold text-primary">MoviePlatform</h2>
       </motion.div>
 
       {/* Main Title */}
@@ -31,9 +31,9 @@ export const HeroSection = () => {
         className="space-y-6"
         >
         <h1 className="text-6xl md:text-8xl font-bold tracking-tight leading-none">
-          <span className="block bg-gradient-to-br from-[var(--gradient-start)] to-[var(--gradient-end)] bg-clip-text text-transparent">Comparte</span>
+          <span className="block bg-gradient-to-br from-[var(--primary)] to-[var(--secondary)] bg-clip-text text-transparent">Comparte</span>
           <span className="text-foreground/90 block">tus películas</span>
-          <span className="block bg-gradient-to-br from-[var(--gradient-start)] to-[var(--gradient-end)] bg-clip-text text-transparent">
+          <span className="block bg-gradient-to-br from-[var(--primary)] to-[var(--secondary)] bg-clip-text text-transparent">
             favoritas
           </span>
         </h1>
