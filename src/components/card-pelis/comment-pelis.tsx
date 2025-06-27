@@ -57,7 +57,7 @@ function CommentItem({ comment, onReply, onVote, level = 0 }: CommentItemProps) 
             <Avatar className="w-10 h-10 ring-2 ring-purple-500/30">
               <AvatarImage src={comment.avatarUrl || "/placeholder.svg"} alt={comment.user} />
               <AvatarFallback className="bg-purple-900/50 text-purple-200">
-                {comment.author.name.charAt(0)}
+                {comment.user.charAt(0)}
               </AvatarFallback>
             </Avatar>
             <div className="flex-1">
