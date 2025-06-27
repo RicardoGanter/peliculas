@@ -6,6 +6,7 @@ import bcrypt from "bcryptjs"
 import { z } from "zod"
 import { TagName } from "@/generated/prisma"
 import { Role } from "@/generated/prisma"
+import { Tag } from "@/generated/prisma"
 // Schema exacto que usa el frontend (sin confirmPassword)
 const inputSchema = z.object({
   name: z.string().min(3, "Nombre debe tener al menos 3 caracteres"),
@@ -67,19 +68,18 @@ export async function POST(req: NextRequest) {
     const hashedPassword = await bcrypt.hash(input.password, 10)
 
     // Crear tags si no existen y obtener sus IDs
-    const tagRecords = []
+    const tagRecords: Tag[] = []
 for (const tagName of input.tags) {
   // Buscar primero
   let tag = await prisma.tag.findFirst({
     where: { name: tagName },
-    select: { id: true }
+    // select: { id: true }
   })
   
   // Si no existe, crear
   if (!tag) {
     tag = await prisma.tag.create({
-      data: { name: tagName },
-      select: { id: true }
+      data: { name: tagName }
     })
   }
   
