@@ -18,7 +18,7 @@ export const renderWatchButton = ({ movieData }: any) => {
           <SelectValue placeholder="Ver Película" />
         </SelectTrigger>
         <SelectContent>
-          {movieData.watchLinks.map((link: any, i: number) => (
+          {movieData.watchLinks.map((link: any, i: any) => (
             <SelectItem key={i} value={link.url}>
               {link.platform}
             </SelectItem>
