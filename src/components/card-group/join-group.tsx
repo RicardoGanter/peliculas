@@ -6,7 +6,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Shield, ArrowRight } from 'lucide-react';
 
-export const JoinGroupButton = ({ group, currentUserId, onSuccess, onError }) => {
+export const JoinGroupButton = ({ group, currentUserId, onSuccess, onError }:{ group: any, currentUserId: any, onSuccess: any, onError: any } ) => {
   const [isLoading, setIsLoading] = useState(false);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [password, setPassword] = useState('');
@@ -14,11 +14,11 @@ export const JoinGroupButton = ({ group, currentUserId, onSuccess, onError }) =>
   // Verificar si el usuario ya es miembro del grupo
   const isUserInGroup = () => {
     if (!group.members || !currentUserId) return false;
-    return group.members.some(member => member.id === currentUserId || member.userId === currentUserId);
+    return group.members.some((member:any) => member.id === currentUserId || member.userId === currentUserId);
   };
 
   // Manejar unirse al grupo
-  const handleJoinGroup = async (groupId, password = null) => {
+  const handleJoinGroup = async (groupId:any, password: any = null) => {
     setIsLoading(true);
     
     try {
@@ -134,7 +134,7 @@ export const JoinGroupButton = ({ group, currentUserId, onSuccess, onError }) =>
             )}
            
             <div className="space-y-2">
-              <Label htmlFor="password">Contraseña del grupo</Label>
+              <Label>Contraseña del grupo</Label>
               <Input
                 id="password"
                 type="password"
