@@ -78,7 +78,7 @@ export function CreateGroupDialog({ onCreateGroup }: CreateGroupDialogProps) {
 
         <div className="grid gap-6 py-4">
           <div className="grid gap-3">
-            <Label htmlFor="name" className="text-white">
+            <Label className="text-white">
               Nombre del Grupo
             </Label>
             <Input
@@ -91,7 +91,7 @@ export function CreateGroupDialog({ onCreateGroup }: CreateGroupDialogProps) {
           </div>
 
           <div className="grid gap-3">
-            <Label htmlFor="description" className="text-white">
+            <Label className="text-white">
               Descripción
             </Label>
             <Textarea
@@ -159,7 +159,7 @@ export function CreateGroupDialog({ onCreateGroup }: CreateGroupDialogProps) {
 
           <div className="flex items-center justify-between">
             <div className="space-y-0.5">
-              <Label htmlFor="private" className="text-white">
+              <Label className="text-white">
                 Grupo Privado
               </Label>
               <p className="text-sm text-gray-400">Requiere contraseña para unirse</p>
@@ -181,7 +181,7 @@ export function CreateGroupDialog({ onCreateGroup }: CreateGroupDialogProps) {
           {groupData.isPrivate && (
             <>
               <div className="grid gap-3">
-                <Label htmlFor="password" className="text-white">
+                <Label className="text-white">
                   Contraseña
                 </Label>
                 <Input
@@ -195,7 +195,7 @@ export function CreateGroupDialog({ onCreateGroup }: CreateGroupDialogProps) {
               </div>
 
               <div className="grid gap-3">
-                <Label htmlFor="passwordHint" className="text-white">
+                <Label className="text-white">
                   Pista para la contraseña (opcional)
                 </Label>
                 <Input
