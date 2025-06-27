@@ -492,6 +492,101 @@
   }
 }
 
+.neon-light{
+  --background: oklch(1.0000 0 0);
+  --foreground: oklch(0.2178 0 0);
+  --card: oklch(0.9551 0 0);
+  --card-foreground: oklch(0.2178 0 0);
+  --popover: oklch(1.0000 0 0);
+  --popover-foreground: oklch(0.2178 0 0);
+  --primary: oklch(0.6683 0.1158 188.8960);
+  --primary-foreground: oklch(0 0 0);
+  --secondary: oklch(0.5072 0.2362 325.8280);
+  --secondary-foreground: oklch(1.0000 0 0);
+  --muted: oklch(0.9067 0 0);
+  --muted-foreground: oklch(0.3779 0.0696 280.3841);
+  --accent: oklch(0.6683 0.1158 188.8960);
+  --accent-foreground: oklch(0 0 0);
+  --destructive: oklch(0.5210 0.2091 5.8234);
+  --destructive-foreground: oklch(1.0000 0 0);
+  --border: oklch(0.6683 0.1158 188.8960);
+  --input: oklch(0.9067 0 0);
+  --ring: oklch(0.6683 0.1158 188.8960);
+  --chart-1: oklch(0.6683 0.1158 188.8960);
+  --chart-2: oklch(0.5072 0.2362 325.8280);
+  --chart-3: oklch(0.6997 0.1493 106.1449);
+  --chart-4: oklch(0.6683 0.1158 188.8960);
+  --chart-5: oklch(0.5550 0.1716 40.7452);
+  --sidebar: oklch(1.0000 0 0);
+  --sidebar-foreground: oklch(0.2178 0 0);
+  --sidebar-primary: oklch(0.6683 0.1158 188.8960);
+  --sidebar-primary-foreground: oklch(0 0 0);
+  --sidebar-accent: oklch(0.5072 0.2362 325.8280);
+  --sidebar-accent-foreground: oklch(1.0000 0 0);
+  --sidebar-border: oklch(0.6683 0.1158 188.8960);
+  --sidebar-ring: oklch(0.6683 0.1158 188.8960);
+  --font-sans: JetBrains Mono, monospace;
+  --font-serif: Space Mono, monospace;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --radius: 0rem;
+  --shadow-2xs: 0px 0px 7px 0px hsl(177.1930 100% 33.5294% / 0.30);
+  --shadow-xs: 0px 0px 7px 0px hsl(177.1930 100% 33.5294% / 0.30);
+  --shadow-sm: 0px 0px 7px 0px hsl(177.1930 100% 33.5294% / 0.61), 0px 1px 2px -1px hsl(177.1930 100% 33.5294% / 0.61);
+  --shadow: 0px 0px 7px 0px hsl(177.1930 100% 33.5294% / 0.61), 0px 1px 2px -1px hsl(177.1930 100% 33.5294% / 0.61);
+  --shadow-md: 0px 0px 7px 0px hsl(177.1930 100% 33.5294% / 0.61), 0px 2px 4px -1px hsl(177.1930 100% 33.5294% / 0.61);
+  --shadow-lg: 0px 0px 7px 0px hsl(177.1930 100% 33.5294% / 0.61), 0px 4px 6px -1px hsl(177.1930 100% 33.5294% / 0.61);
+  --shadow-xl: 0px 0px 7px 0px hsl(177.1930 100% 33.5294% / 0.61), 0px 8px 10px -1px hsl(177.1930 100% 33.5294% / 0.61);
+  --shadow-2xl: 0px 0px 7px 0px hsl(177.1930 100% 33.5294% / 1.52);
+  --tracking-normal: 0.075em;
+  --spacing: 0.19rem;
+}
+
+.neon-dark {
+  --background: oklch(0.1672 0.0694 273.2637);
+  --foreground: oklch(0.9067 0 0);
+  --card: oklch(0.1977 0.0513 278.9472);
+  --card-foreground: oklch(0.9067 0 0);
+  --popover: oklch(0.1977 0.0513 278.9472);
+  --popover-foreground: oklch(0.9067 0 0);
+  --primary: oklch(0.7895 0.1372 188.2280);
+  --primary-foreground: oklch(0 0 0);
+  --secondary: oklch(0.5978 0.2788 325.5276);
+  --secondary-foreground: oklch(1.0000 0 0);
+  --muted: oklch(0.3096 0.0727 279.1426);
+  --muted-foreground: oklch(0.5850 0.1021 280.7892);
+  --accent: oklch(0.7895 0.1372 188.2280);
+  --accent-foreground: oklch(0 0 0);
+  --destructive: oklch(0.5625 0.2256 6.2809);
+  --destructive-foreground: oklch(1.0000 0 0);
+  --border: oklch(0.7895 0.1372 188.2280);
+  --input: oklch(0.2537 0.0523 280.4271);
+  --ring: oklch(0.7895 0.1372 188.2280);
+  --chart-1: oklch(0.7895 0.1372 188.2280);
+  --chart-2: oklch(0.5978 0.2788 325.5276);
+  --chart-3: oklch(0.8246 0.1756 105.6963);
+  --chart-4: oklch(0.7596 0.2576 142.3487);
+  --chart-5: oklch(0.5980 0.1864 40.3266);
+  --sidebar: oklch(0.1672 0.0694 273.2637);
+  --sidebar-foreground: oklch(0.9067 0 0);
+  --sidebar-primary: oklch(0.7895 0.1372 188.2280);
+  --sidebar-primary-foreground: oklch(0 0 0);
+  --sidebar-accent: oklch(0.5978 0.2788 325.5276);
+  --sidebar-accent-foreground: oklch(1.0000 0 0);
+  --sidebar-border: oklch(0.7895 0.1372 188.2280);
+  --sidebar-ring: oklch(0.7895 0.1372 188.2280);
+  --font-sans: JetBrains Mono, monospace;
+  --font-serif: Space Mono, monospace;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  --radius: 0rem;
+  --shadow-2xs: 0px 0px 7px 0px hsl(176.9159 100% 41.9608% / 0.30);
+  --shadow-xs: 0px 0px 7px 0px hsl(176.9159 100% 41.9608% / 0.30);
+  --shadow-sm: 0px 0px 7px 0px hsl(176.9159 100% 41.9608% / 0.61), 0px 1px 2px -1px hsl(176.9159 100% 41.9608% / 0.61);
+  --shadow: 0px 0px 7px 0px hsl(176.9159 100% 41.9608% / 0.61), 0px 1px 2px -1px hsl(176.9159 100% 41.9608% / 0.61);
+  --shadow-md: 0px 0px 7px 0px hsl(176.9159 100% 41.9608% / 0.61), 0px 2px 4px -1px hsl(176.9159 100% 41.9608% / 0.61);
+  --shadow-lg: 0px 0px 7px 0px hsl(176.9159 100% 41.9608% / 0.61), 0px 4px 6px -1px hsl(176.9159 100% 41.9608% / 0.61);
+  --shadow-xl: 0px 0px 7px 0px hsl(176.9159 100% 41.9608% / 0.61), 0px 8px 10px -1px hsl(176.9159 100% 41.9608% / 0.61);
+  --shadow-2xl: 0px 0px 7px 0px hsl(176.9159 100% 41.9608% / 1.52);
+}
 
 .vintage-light {
  --background: oklch(0.9582 0.0152 90.2357);
