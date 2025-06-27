@@ -69,7 +69,8 @@ const createThemes = (): Theme[] => [
   new Theme('gradient', 'bg-gradient-to-br from-orange-200 to-purple-200 border-orange-300', 'bg-gradient-to-br from-orange-800 to-purple-800 border-orange-700'),
   new Theme('vintage', 'bg-amber-100 border-amber-200', 'bg-amber-900 border-amber-700'),
   new Theme('notebook', 'bg-blue-50 border-blue-200', 'bg-blue-900 border-blue-700'),
-  new Theme('movie', 'bg-blue-50 border-blue-200', 'bg-blue-900 border-blue-700')
+  new Theme('movie', 'bg-blue-50 border-blue-200', 'bg-blue-900 border-blue-700'),
+  new Theme('neon', 'bg-blue-50 border-blue-200', 'bg-blue-900 border-blue-700')
 ];
 
 // Hook simple

@@ -186,21 +186,13 @@
 
 "use client"
 
-import React, { useState } from 'react';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import { Lock, Users, User, Calendar, Shield, Sparkles, AlertCircle } from 'lucide-react';
+import { Lock, Users, User, Calendar, Crown } from 'lucide-react';
 import { JoinGroupButton } from './join-group';
 
-export const GroupCards = ({ groupsData }) => {
-  const [selectedGroup, setSelectedGroup] = useState(null);
-  const [password, setPassword] = useState('');
-  const [isDialogOpen, setIsDialogOpen] = useState(false);
-  const [error, setError] = useState('');
+export const GroupCards = ({ groupsData }: { groupsData: any}) => {
 
   // Colores mejorados para los tags
   const tagColors = [
@@ -214,50 +206,12 @@ export const GroupCards = ({ groupsData }) => {
     'bg-gradient-to-r from-orange-100 to-orange-200 text-orange-800 hover:from-orange-200 hover:to-orange-300'
   ];
 
-  const getTagColor = (index) => {
+  const getTagColor = (index: any ) => {
     return tagColors[index % tagColors.length];
   };
+ 
 
-  const handleGroupAction = (group) => {
-    if (group.isPrivate) {
-      setSelectedGroup(group);
-      setIsDialogOpen(true);
-      setError('');
-    }
-  };
-
-  const handleJoinPrivateGroup = async () => {
-    if (!selectedGroup || !password.trim()) return;
-
-    try {
-      const response = await fetch('/api/groups/join', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ 
-          groupId: selectedGroup.id, 
-          password: password.trim()
-        }),
-      });
-
-      const data = await response.json();
-
-      if (response.ok) {
-        setIsDialogOpen(false);
-        setPassword('');
-        setSelectedGroup(null);
-        setError('');
-        window.location.href = `/group/${selectedGroup.id}`;
-      } else {
-        setError(data.message || 'Contraseña incorrecta');
-      }
-    } catch (error) {
-      setError('Error de conexión');
-    }
-  };
-
-  const formatDate = (dateString) => {
+  const formatDate = (dateString: any) => {
     if (!dateString) return 'Fecha no disponible';
     try {
       return new Date(dateString).toLocaleDateString('es-ES', {
@@ -270,11 +224,11 @@ export const GroupCards = ({ groupsData }) => {
     }
   };
 
-  const handleJoinSuccess = (data) => {
+  const handleJoinSuccess = (data: any) => {
     console.log('Usuario unido exitosamente:', data);
   };
 
-  const handleJoinError = (message) => {
+  const handleJoinError = (message: any) => {
     console.error('Error al unirse:', message);
     // Aquí podrías mostrar un toast o notification
   };
@@ -292,7 +246,7 @@ export const GroupCards = ({ groupsData }) => {
 
       {/* Grid de cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {groupsData.groups.map((group) => (
+        {groupsData.groups.map((group: any) => (
           <Card 
             key={group.id} 
             className="group hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 border-0 shadow-lg bg-gradient-to-br from-white to-gray-50"
@@ -327,7 +281,7 @@ export const GroupCards = ({ groupsData }) => {
               {/* Tags */}
               {group.groupTags && Array.isArray(group.groupTags) && group.groupTags.length > 0 && (
                 <div className="flex flex-wrap gap-2">
-                  {group.groupTags.slice(0, 3).map((groupTag, index) => (
+                  {group.groupTags.slice(0, 3).map((groupTag: any, index: any) => (
                     <Badge 
                       key={index} 
                       variant="secondary"
@@ -380,77 +334,6 @@ export const GroupCards = ({ groupsData }) => {
           </Card>
         ))}
       </div>
-
-      {/* Modal para contraseña de grupo privado */}
-      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-        <DialogContent className="sm:max-w-md">
-          <DialogHeader>
-            <DialogTitle className="flex items-center gap-2">
-              <Shield className="h-5 w-5 text-purple-600" />
-              Unirse a grupo privado
-            </DialogTitle>
-            <DialogDescription>
-              Este grupo requiere una contraseña para unirse.
-            </DialogDescription>
-          </DialogHeader>
-          
-          <div className="space-y-4">
-            {selectedGroup?.passwordHint && (
-              <div className="p-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border border-blue-200">
-                <p className="text-sm font-medium text-blue-900 flex items-center gap-2">
-                  <Sparkles className="h-4 w-4" />
-                  Pista:
-                </p>
-                <p className="text-sm text-blue-700 mt-1">{selectedGroup.passwordHint}</p>
-              </div>
-            )}
-            
-            {error && (
-              <div className="p-3 bg-red-50 border border-red-200 rounded-lg">
-                <p className="text-sm text-red-700 flex items-center gap-2">
-                  <AlertCircle className="h-4 w-4" />
-                  {error}
-                </p>
-              </div>
-            )}
-            
-            <div className="space-y-2">
-              <Label htmlFor="password" className="text-sm font-medium">Contraseña del grupo</Label>
-              <Input
-                id="password"
-                type="password"
-                placeholder="Ingresa la contraseña"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                onKeyPress={(e) => e.key === 'Enter' && handleJoinPrivateGroup()}
-                className="focus:ring-2 focus:ring-purple-500"
-              />
-            </div>
-          </div>
-
-          <DialogFooter>
-            <Button
-              variant="outline"
-              onClick={() => {
-                setIsDialogOpen(false);
-                setPassword('');
-                setSelectedGroup(null);
-                setError('');
-              }}
-            >
-              Cancelar
-            </Button>
-            <Button 
-              onClick={handleJoinPrivateGroup} 
-              disabled={!password.trim()}
-              className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700"
-            >
-              <Shield className="h-4 w-4 mr-2" />
-              Unirse al grupo
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
 
       {/* Paginación mejorada */}
       {groupsData.totalPages > 1 && (

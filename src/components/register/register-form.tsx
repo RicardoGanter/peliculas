@@ -34,7 +34,7 @@ export default function RegisterForm() {
     const result = await createUserAction(data)
     if (result.data?.error) {
       setError(result.data?.error)
-      result.validationErrors
+      // result.validationErrors
     } else {
       setSuccess('Registro exitoso. ¡Ahora puedes iniciar sesión!')
       setTimeout(() => {
