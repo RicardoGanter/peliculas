@@ -39,7 +39,8 @@ export default function RootLayout({
             'gradient-light', 'gradient-dark',
             'vintage-light', 'vintage-dark',
             'notebook-light', 'notebook-dark',
-            'movie-light', 'movie-dark'
+            'movie-light', 'movie-dark',
+            'neon-light', 'neon-dark',
           ]}
           defaultTheme="light"
           >
