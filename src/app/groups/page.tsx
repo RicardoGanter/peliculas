@@ -103,11 +103,14 @@ interface GroupWithCreator {
 // }
 
 // // Página principal
-const page = async ({
-  searchParams,
-}: {
-  searchParams: { [key: string]: string | string[] | undefined }
-}) => {  
+
+// {
+//   searchParams: { [key: string]: string | string[] | undefined }
+// }
+//{
+//   searchParams,
+// }: 
+const page = async () => {  
   // const validatedParams = searchParamsSchema.parse({
   //   search: typeof searchParams.search === 'string' ? searchParams.search : undefined,
   //   tags: typeof searchParams.tags === 'string' ? searchParams.tags : undefined,

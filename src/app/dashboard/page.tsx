@@ -4,12 +4,17 @@ import { Suspense } from "react"
 // import { SearchForm } from "@/components/search-form"
 import { Card, CardContent } from "@/components/ui/card"
 import { MovieCard } from "@/components/card-pelis/card-pelis";
-interface PageProps {
-  searchParams: { search?: string; genre?: string }
-}
- 
+// interface PageProps {
+//   searchParams: {
+//     [key: string]: string | string[] | undefined
+//   }
+// }
+// { searchParams }: PageProps
 
-export default async function HomePage({ searchParams }: PageProps) {
+export default async function HomePage() {
+  // const user = await getCurrentUser()
+  // const movies = await getMovies(searchParams, user?.id)
+
   return (
     <div className="min-h-screen">
       <div className="container mx-auto px-4 py-8"> 

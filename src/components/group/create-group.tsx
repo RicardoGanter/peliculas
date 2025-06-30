@@ -33,7 +33,7 @@ const formSchema = z.object({
   passwordHint: z.string().optional(),
   backgroundColor: z.string().optional(),
   backgroundImage: z.string().optional(),
-  useImageBackground: z.boolean().default(false),
+  useImageBackground: z.boolean(),
   tags: z.array(z.nativeEnum(TagName)).min(1, "Debe seleccionar al menos un tag"),
 }).refine((data) => data.password === data.confirmPassword, {
   message: "Las contraseñas no coinciden",
@@ -41,6 +41,7 @@ const formSchema = z.object({
 })
 
 type FormType = z.infer<typeof formSchema>
+
 
 // Tipo para enviar al backend (sin confirmPassword)
 type BackendPayload = Omit<FormType, 'confirmPassword' | 'useImageBackground'>

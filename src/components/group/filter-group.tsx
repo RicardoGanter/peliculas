@@ -11,18 +11,18 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import { useRouter, useSearchParams } from "next/navigation"
-import { CreateGroupDialog, CreateGroupPopover } from "./create-group"
+import { CreateGroupDialog } from "./create-group"
 
 const generos = ["Terror", "Acción", "Comedia", "Romance", "Drama", "Ciencia Ficción", "Thriller"]
 
 export const FilterGroup = () => {
-  const [selectedGeneros, setSelectedGeneros] = useState([])
+  const [selectedGeneros, setSelectedGeneros] = useState<string[]>([])
   const [searchTerm, setSearchTerm] = useState("")
   const router = useRouter()
   const searchParams = useSearchParams()
 
 useEffect(() => {
-  const generosFromUrl = searchParams.get("generos")?.split(",") || []
+  const generosFromUrl: any = searchParams.get("generos")?.split(",") || []
   const searchFromUrl = searchParams.get("search") || ""
   setSelectedGeneros(generosFromUrl)
   setSearchTerm(searchFromUrl)
@@ -35,15 +35,15 @@ useEffect(() => {
   router.push(`?${params.toString()}`)
 }, [searchTerm, selectedGeneros])
 
-  const toggleGenero = (genero) => {
-    setSelectedGeneros(prev => 
+  const toggleGenero = (genero:any) => {
+    setSelectedGeneros((prev:any) => 
       prev.includes(genero) 
-        ? prev.filter(g => g !== genero)
+        ? prev.filter((g:any) => g !== genero)
         : [...prev, genero]
     )
   }
 
-  const removeGenero = (genero) => {
+  const removeGenero = (genero:any) => {
     setSelectedGeneros(prev => prev.filter(g => g !== genero))
   }
 
@@ -67,7 +67,7 @@ useEffect(() => {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent className="w-56">
-            {generos.map((genero) => (
+            {generos.map((genero: any) => (
               <DropdownMenuItem
                 key={genero}
                 onClick={() => toggleGenero(genero)}

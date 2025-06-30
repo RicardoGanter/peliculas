@@ -66,11 +66,12 @@ class Theme {
 const createThemes = (): Theme[] => [
   new Theme('vintage', 'bg-amber-100 border-amber-200', 'bg-amber-900 border-amber-700'),
   new Theme('notebook', 'bg-blue-50 border-blue-200', 'bg-blue-900 border-blue-700'),
-  new Theme('movie', 'bg-blue-50 border-blue-200', 'bg-blue-900 border-blue-700')
-]
+  new Theme('movie', 'bg-blue-50 border-blue-200', 'bg-blue-900 border-blue-700'),
 // new Theme('neutral', 'bg-white border-gray-300', 'bg-gray-800 border-gray-600'),
 // new Theme('pastel', 'bg-gradient-to-br from-pink-100 to-blue-100 border-pink-200', 'bg-gradient-to-br from-pink-900 to-blue-900 border-pink-700'),
 // new Theme('gradient', 'bg-gradient-to-br from-orange-200 to-purple-200 border-orange-300', 'bg-gradient-to-br from-orange-800 to-purple-800 border-orange-700'),
+  new Theme('neon', 'bg-blue-50 border-blue-200', 'bg-blue-900 border-blue-700')
+]
 
 // Hook simple
 const useThemeManager = (themes: Theme[]) => {

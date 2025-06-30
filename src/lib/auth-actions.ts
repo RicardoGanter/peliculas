@@ -26,17 +26,17 @@ export const privateActionClient = actionClient.use(async ({ next }) => {
 })
 
 // Usar así:
-export const createGroup = privateActionClient
-  .inputSchema(input)
-  .action(async ({ parsedInput, ctx }) => {
-    console.log("Usuario autenticado:", ctx.user.id) // ✅ Disponible automáticamente
+// export const createGroup = privateActionClient
+//   .inputSchema(input)
+//   .action(async ({ parsedInput, ctx }) => {
+//     console.log("Usuario autenticado:", ctx.user.id) // ✅ Disponible automáticamente
     
-    const newGroup = await prisma.group.create({
-      data: {
-        ...parsedInput,
-        creatorId: ctx.user.id, // ✅ Seguro y automático
-      },
-    })
+//     const newGroup = await prisma.group.create({
+//       data: {
+//         ...parsedInput,
+//         creatorId: ctx.user.id, // ✅ Seguro y automático
+//       },
+//     })
     
-    return { id: newGroup.id }
-  })
+//     return { id: newGroup.id }
+//   })

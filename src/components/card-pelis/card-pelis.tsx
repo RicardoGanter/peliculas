@@ -77,7 +77,7 @@ import { UserPelis } from "./user-pelis"
 
         {/* CONTENIDO */}
         <CardContent className="flex-1 flex flex-col "> 
-          <UserPelis movieData={movieData} /> 
+          <UserPelis /> 
           <div
             className={`flex-1 overflow-hidden transition-all duration-500 ease-in-out
               ${isExpanded ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"}`}

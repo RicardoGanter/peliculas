@@ -8,12 +8,11 @@ import { prisma } from "@/lib/prisma"
 export const actionClient = createSafeActionClient()
 
 // Cliente para acciones que requieren autenticación
-export const privateActionClient = createSafeActionClient({
-  // Middleware que se ejecuta antes de la acción
-  middleware: async () => {
+export const privateActionClient = createSafeActionClient()
+  .use(async () => {
     // Obtenemos la sesión del servidor
     const session = await getServerSession(authOptions)
-    
+   
     if (!session?.user?.email) {
       throw new Error("No autorizado: No se encontró sesión activa")
     }
@@ -28,23 +27,17 @@ export const privateActionClient = createSafeActionClient({
       throw new Error("Usuario no encontrado o sesión expirada")
     }
 
-    // Retornamos el contexto que estará disponible en la acción
-    return { user }
-  },
-  // Manejador de errores personalizado
-  handleReturnedServerError: (error: Error) => {
+    // Retornamos con la estructura correcta
     return {
-      success: false,
-      error: error.message || 'Error en el servidor',
-      timestamp: new Date().toISOString()
+      success: true,
+      data: { user }
     }
-  }
-})
+  })
 
 // Función de ayuda para obtener el usuario autenticado en el servidor
 export async function getAuthenticatedUser() {
   const session = await getServerSession(authOptions)
-  
+ 
   if (!session?.user?.email) {
     return null
   }
