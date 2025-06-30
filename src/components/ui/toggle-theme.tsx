@@ -1,5 +1,5 @@
 "use client"
-import React, { useState, useLayoutEffect } from 'react';
+import React, { useState, useLayoutEffect, useMemo } from 'react';
 import { useTheme } from "next-themes";
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Palette, Sun, Moon } from "lucide-react";
@@ -64,33 +64,33 @@ class Theme {
 
 // Factory súper simple - solo agrega temas aquí
 const createThemes = (): Theme[] => [
-  new Theme('neutral', 'bg-white border-gray-300', 'bg-gray-800 border-gray-600'),
-  new Theme('pastel', 'bg-gradient-to-br from-pink-100 to-blue-100 border-pink-200', 'bg-gradient-to-br from-pink-900 to-blue-900 border-pink-700'),
-  new Theme('gradient', 'bg-gradient-to-br from-orange-200 to-purple-200 border-orange-300', 'bg-gradient-to-br from-orange-800 to-purple-800 border-orange-700'),
   new Theme('vintage', 'bg-amber-100 border-amber-200', 'bg-amber-900 border-amber-700'),
   new Theme('notebook', 'bg-blue-50 border-blue-200', 'bg-blue-900 border-blue-700'),
   new Theme('movie', 'bg-blue-50 border-blue-200', 'bg-blue-900 border-blue-700')
-];
+]
+// new Theme('neutral', 'bg-white border-gray-300', 'bg-gray-800 border-gray-600'),
+// new Theme('pastel', 'bg-gradient-to-br from-pink-100 to-blue-100 border-pink-200', 'bg-gradient-to-br from-pink-900 to-blue-900 border-pink-700'),
+// new Theme('gradient', 'bg-gradient-to-br from-orange-200 to-purple-200 border-orange-300', 'bg-gradient-to-br from-orange-800 to-purple-800 border-orange-700'),
 
 // Hook simple
 const useThemeManager = (themes: Theme[]) => {
-  const { setTheme, theme } = useTheme();
+  const { setTheme, theme } = useTheme()
   
   const getCurrentInfo = () => {
     for (const themeObj of themes) {
       const result = themeObj.getCurrentVariant(theme || 'neutral-light');
       if (result) {
-        return { theme: themeObj, ...result };
+        return { theme: themeObj, ...result }
       }
     }
     // Fallback
     const fallback = themes[0];
-    return { theme: fallback, type: 'light' as const, variant: fallback.light };
+    return { theme: fallback, type: 'light' as const, variant: fallback.light }
   };
 
   const toggleVariant = () => {
-    const { theme: currentTheme } = getCurrentInfo();
-    const opposite = currentTheme.getOpposite(theme || '');
+    const { theme: currentTheme } = getCurrentInfo()
+    const opposite = currentTheme.getOpposite(theme || '')
     if (opposite) {
       setTheme(opposite.id);
     }
@@ -104,7 +104,7 @@ export const DualThemeSelector = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [hoveredVariant, setHoveredVariant] = useState<string | null>(null);
   
-  const themes = createThemes();
+  const themes = useMemo(()=> createThemes(), [])
   const { getCurrentInfo, toggleVariant, setTheme } = useThemeManager(themes);
 
   useLayoutEffect(() => {
