@@ -2,10 +2,16 @@ import type React from "react"
 import type { Metadata } from "next" 
 import { ThemeProvider } from "@/components/providers/theme-provider"
 import "./globals.css"
-import { AnimatedBackground } from "@/components/ui/animate-background"
-import DualThemeSelector from "@/components/ui/toggle-theme"
-import { GradientBackground } from "@/components/ui/gradient-background" 
+// import { AnimatedBackground } from "@/components/ui/animate-background"
+import { DualThemeSelector } from "@/components/ui/toggle-theme"
+// import { GradientBackground } from "@/components/ui/gradient-background" 
 import {  Roboto ,Geist ,Playfair_Display, Architects_Daughter, Fira_Code, JetBrains_Mono, Inter, Playfair_Display_SC ,IBM_Plex_Mono, Outfit } from 'next/font/google'
+
+export const availableThemes = [
+  'vintage-light', 'vintage-dark',
+  'notebook-light', 'notebook-dark',
+  'movie-light', 'movie-dark'
+] 
 
 const roboto = Roboto( { weight: '400', subsets: ['latin']})
 const geist = Geist({ weight: '400', subsets: ['latin'] })
@@ -33,19 +39,12 @@ export default function RootLayout({
       <body className={` min-h-screen bg-background`}>
         <ThemeProvider 
           attribute="class" 
-          themes={[
-            'light', 'dark', 
-            'pastel-light', 'pastel-dark', 
-            'gradient-light', 'gradient-dark',
-            'vintage-light', 'vintage-dark',
-            'notebook-light', 'notebook-dark',
-            'movie-light', 'movie-dark'
-          ]}
+          themes={availableThemes}
           defaultTheme="light"
           >
           <DualThemeSelector/>
-          <GradientBackground/> {/* Este solo se activa si el tema es gradient.light o gradient.dark */}
-          <AnimatedBackground/> {/* Este solo se activa si el tema es neutal.black */}
+          {/* <GradientBackground/> Este solo se activa si el tema es gradient.light o gradient.dark
+          <AnimatedBackground/> Este solo se activa si el tema es neutal.black */}
           {children}
         </ThemeProvider>
       </body>
