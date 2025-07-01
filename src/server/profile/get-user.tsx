@@ -9,11 +9,9 @@ const inputSchema = z.object({
   userId: z.string().optional(),
 })
 
-export const getUserProfile = privateActionClient
-  .inputSchema(inputSchema)
-  .action(async ({ parsedInput }) => {
+export const getUserProfile = privateActionClient 
+  .action(async () => {
     const session = await getServerSession(authOptions)
-    
     if (!session?.user?.id) {
       throw new Error("Usuario no autenticado")
     }
