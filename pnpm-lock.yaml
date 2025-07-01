@@ -51,8 +51,8 @@ importers:
         specifier: ^4.1.0
         version: 4.1.0(react@19.1.0)
       bcryptjs:
-        specifier: '*'
-        version: 3.0.2
+        specifier: 3.0.0
+        version: 3.0.0
       class-variance-authority:
         specifier: ^0.7.1
         version: 0.7.1
@@ -1271,8 +1271,8 @@ packages:
   balanced-match@1.0.2:
     resolution: {integrity: sha512-3oSeUO0TMV67hN1AmbXsK4yaqU7tjiHlbxRDZOpH0KW9+CeX4bRAaX0Anxt0tx2MrpRpWwQaPwIlISEJhYU5Pw==}
 
-  bcryptjs@3.0.2:
-    resolution: {integrity: sha512-k38b3XOZKv60C4E2hVsXTolJWfkGRMbILBIe2IBITXciy5bOsTKot5kDrf3ZfufQtQOUN5mXceUEpU1rTl9Uog==}
+  bcryptjs@3.0.0:
+    resolution: {integrity: sha512-Q2vVGpGC7B7m9wggpcA5lq4OYR5OS1nrXoUpnH9MmogXU8HpxzKg63uxtCrLebY5v/y3o0r7JcGCpR/vTGGn7A==}
     hasBin: true
 
   brace-expansion@1.1.12:
@@ -3687,7 +3687,7 @@ snapshots:
 
   balanced-match@1.0.2: {}
 
-  bcryptjs@3.0.2: {}
+  bcryptjs@3.0.0: {}
 
   brace-expansion@1.1.12:
     dependencies:
