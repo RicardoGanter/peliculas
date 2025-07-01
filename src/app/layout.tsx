@@ -10,7 +10,8 @@ import {  Roboto ,Geist ,Playfair_Display, Architects_Daughter, Fira_Code, JetBr
 export const availableThemes = [
   'vintage-light', 'vintage-dark',
   'notebook-light', 'notebook-dark',
-  'movie-light', 'movie-dark'
+  'movie-light', 'movie-dark',
+  'neon-light','neon-dark'
 ] 
 
 const roboto = Roboto( { weight: '400', subsets: ['latin']})
