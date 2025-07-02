@@ -10,6 +10,8 @@ Un template moderno y completo para aplicaciones Next.js con autenticación, das
 
 ### Instalación
 ```bash
+# recuerda que sin las .env no funcionara :o
+
 # Instalar dependencias
 pnpm i
 
@@ -79,7 +81,7 @@ pnpm start            # Servidor de producción
 
 # Base de datos
 pnpm db:generate      # Generar cliente Prisma
-pnpm db:push          # Sincronizar esquema
+pnpm db:push          # Sincroniza el esquema. ⚠️ Ojo, que Aplica los cambios en la base de datos real ☠️
 
 # Código
 pnpm lint             # Ejecutar ESLint
