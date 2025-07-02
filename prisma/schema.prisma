@@ -107,7 +107,7 @@ model GroupMember {
   id       String @id @default(auto()) @map("_id") @db.ObjectId
   userId   String @db.ObjectId
   groupId  String @db.ObjectId
-  role     Role   @default(USER)  // ← Asegúrate que esté aquí
+  role     Role   @default(USER)
   joinedAt DateTime @default(now())
   
   user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
@@ -116,7 +116,6 @@ model GroupMember {
   @@unique([userId, groupId])
   @@map("group_members")
 }
-
 
 model Movie {
   id          String   @id @default(auto()) @map("_id") @db.ObjectId
