@@ -13,9 +13,9 @@ export const JoinGroupButton = ({ group, currentUserId, onSuccess, onError }:{ g
 
   // Verificar si el usuario ya es miembro del grupo
   const isUserInGroup = () => {
-    if (!group.members || !currentUserId) return false;
-    return group.members.some((member:any) => member.id === currentUserId || member.userId === currentUserId);
-  };
+  if (!group.members || !currentUserId) return false;
+  return group.members.some((member: any) => member.userId === currentUserId);
+};
 
   // Manejar unirse al grupo
   const handleJoinGroup = async (groupId:any, password: any = null) => {
@@ -41,7 +41,7 @@ export const JoinGroupButton = ({ group, currentUserId, onSuccess, onError }:{ g
         setIsDialogOpen(false);
         setPassword('');
         // Redirigir al grupo
-        window.location.href = `/group/${groupId}`;
+        window.location.href = `/dashboard/grupos/${groupId}`;
       } else {
         onError?.(data.message || 'Error al unirse al grupo');
       }
@@ -64,7 +64,7 @@ export const JoinGroupButton = ({ group, currentUserId, onSuccess, onError }:{ g
     
     if (isMember) {
       // Si ya es miembro, ir directamente al grupo
-      window.location.href = `/group/${group.id}`;
+      window.location.href = `/dashboard/grupos/${group.id}`;
       return;
     }
 
