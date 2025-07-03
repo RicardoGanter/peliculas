@@ -4,6 +4,7 @@ import { useTheme } from "next-themes";
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Palette, Sun, Moon } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
+import { Button } from './button';
 
 // Clase super simple para temas
 class Theme {
@@ -65,12 +66,13 @@ class Theme {
 // Factory súper simple - solo agrega temas aquí
 const createThemes = (): Theme[] => [
   new Theme('vintage', 'bg-amber-100 border-amber-200', 'bg-amber-900 border-amber-700'),
-  new Theme('notebook', 'bg-blue-50 border-blue-200', 'bg-blue-900 border-blue-700'),
-  new Theme('movie', 'bg-blue-50 border-blue-200', 'bg-blue-900 border-blue-700'),
+  new Theme('notebook', 'bg-gray-50 border-gray-200', 'bg-gray-900 border-gray-700'),
+  new Theme('movie', 'bg-purple-100 border-purple-200', 'bg-purple-900 border-purple-700'),
+
 // new Theme('neutral', 'bg-white border-gray-300', 'bg-gray-800 border-gray-600'),
 // new Theme('pastel', 'bg-gradient-to-br from-pink-100 to-blue-100 border-pink-200', 'bg-gradient-to-br from-pink-900 to-blue-900 border-pink-700'),
 // new Theme('gradient', 'bg-gradient-to-br from-orange-200 to-purple-200 border-orange-300', 'bg-gradient-to-br from-orange-800 to-purple-800 border-orange-700'),
-  new Theme('neon', 'bg-blue-50 border-blue-200', 'bg-blue-900 border-blue-700')
+  new Theme('neon', 'bg-emerald-100 border-cyan-200', 'bg-cyan-900 border-emerald-700'),
 ]
 
 // Hook simple
@@ -129,19 +131,10 @@ export const DualThemeSelector = () => {
         <PopoverTrigger asChild>
           <div className="relative">
             {/* Botón principal */}
-            <button
-              className={`
-                relative w-12 h-12 rounded-full border-2 shadow-lg overflow-hidden
-                ${currentVariant.bgClass}
-                hover:shadow-xl hover:scale-105 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2
-                transition-all duration-200 ease-out
-                ${isOpen ? 'rotate-180' : ''}
-              `}
-            >
-              <div className="absolute inset-0 flex items-center justify-center">
-                <Palette className="h-5 w-5 text-current opacity-70 hover:opacity-100 transition-opacity duration-200" />
-              </div>
-            </button>
+            <Button className={`relative w-12 h-12 rounded-full ${isOpen ? 'rotate-180' : ''}`}
+                > 
+              <Palette className="h-5 w-5 text-secondary opacity-70 hover:opacity-100 transition-opacity duration-200" /> 
+            </Button>
 
             {/* Mini toggle */}
             {oppositeVariant && (
@@ -151,13 +144,11 @@ export const DualThemeSelector = () => {
                   toggleVariant();
                 }}
                 className={`
-                  absolute -top-1 -right-1 w-6 h-6 rounded-full border shadow-md
-                  ${oppositeVariant.bgClass}
-                  hover:shadow-lg hover:scale-110 active:scale-90
-                  transition-all duration-200
+                  absolute -top-1 -right-1 w-6 h-6 rounded-full 
+                  ${oppositeVariant.bgClass} 
                 `}
               >
-                <oppositeVariant.icon className="w-3 h-3 text-current opacity-80 m-auto" />
+                <oppositeVariant.icon className="w-3 h-3 m-auto text-primary" />
               </button>
             )}
           </div>
