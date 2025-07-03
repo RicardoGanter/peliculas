@@ -59,10 +59,16 @@ export const authOptions: NextAuthOptions = {
       return token
     },
     async session({ session, token }) {
-      if (token?.id) {
-        session.user.id = token.id as string
-      }
-      return session
+    if (token?.id) {
+      session.user.id = token.id as string
+      // Consultar si tiene grupo
+      const existingGroup = await prisma.group.findFirst({
+        where: { creatorId: token.id as string },
+        select: { id: true }
+      })
+      session.user.hasGroup = !!existingGroup
+    }
+    return session
     }
   }
 }
