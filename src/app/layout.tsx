@@ -7,6 +7,7 @@ import {  Roboto ,Geist ,Playfair_Display, Architects_Daughter, Fira_Code, JetBr
 import { UserProvider } from "./user-context"
 import { getServerSession } from "next-auth"
 import { authOptions } from "@/lib/auth"
+import Email from "next-auth/providers/email"
 
 export const availableThemes = [
   'vintage-light', 'vintage-dark',
@@ -40,7 +41,8 @@ export default async function  RootLayout( {
   const userData = { 
     id: session?.user?.id,
     name: session?.user?.name,
-    hasGroup: session?.user?.hasGroup 
+    hasGroup: session?.user?.hasGroup,
+    email: session?.user.email,
   }
   return (
     <html lang="es" suppressHydrationWarning>
