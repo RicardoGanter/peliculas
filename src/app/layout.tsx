@@ -1,11 +1,12 @@
 import type React from "react"
 import type { Metadata } from "next" 
 import { ThemeProvider } from "@/components/providers/theme-provider"
-import "./globals.css"
-// import { AnimatedBackground } from "@/components/ui/animate-background"
-import { DualThemeSelector } from "@/components/ui/toggle-theme"
-// import { GradientBackground } from "@/components/ui/gradient-background" 
+import "./globals.css" 
+import { DualThemeSelector } from "@/components/ui/toggle-theme" 
 import {  Roboto ,Geist ,Playfair_Display, Architects_Daughter, Fira_Code, JetBrains_Mono, Inter, Playfair_Display_SC ,IBM_Plex_Mono, Outfit } from 'next/font/google'
+import { UserProvider } from "./user-context"
+import { getServerSession } from "next-auth"
+import { authOptions } from "@/lib/auth"
 
 export const availableThemes = [
   'vintage-light', 'vintage-dark',
@@ -30,24 +31,30 @@ export const metadata: Metadata = {
   description: "Una plataforma para compartir y descubrir películas con amigos",
 }
 
-export default function RootLayout({
+export default async function  RootLayout( {
   children,
 }: {
   children: React.ReactNode
 }) {
+  const session = await getServerSession(authOptions)
+  const userData = { 
+    id: session?.user?.id,
+    name: session?.user?.name,
+    hasGroup: session?.user?.hasGroup 
+  }
   return (
     <html lang="es" suppressHydrationWarning>
       <body className={` min-h-screen bg-background`}>
-        <ThemeProvider 
-          attribute="class" 
-          themes={availableThemes}
-          defaultTheme="light"
-          >
-          <DualThemeSelector/>
-          {/* <GradientBackground/> Este solo se activa si el tema es gradient.light o gradient.dark
-          <AnimatedBackground/> Este solo se activa si el tema es neutal.black */}
-          {children}
-        </ThemeProvider>
+        <UserProvider user={userData}>
+          <ThemeProvider
+            attribute="class"
+            themes={availableThemes}
+            defaultTheme="light"
+            >
+            <DualThemeSelector/> 
+            {children}
+          </ThemeProvider>
+        </UserProvider>
       </body>
     </html>
   )
