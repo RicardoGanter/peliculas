@@ -9,7 +9,8 @@ import {
     Plus, 
     User, 
     Settings, 
-    LogOut 
+    LogOut, 
+    UserLock
 } from "lucide-react"
 import Link from "next/link"
 import { Popover, PopoverContent, PopoverTrigger } from "@radix-ui/react-popover"
@@ -32,7 +33,21 @@ export const Sidebar = () => {
                             <Home className="mr-3 h-5 w-5" /> Inicio 
                         </Link>
                     </Button>
+
+                    <Button className="text-foreground" variant="ghost" asChild>
+                      <Link href="/dashboard/grupos">
+                        <User className="mr-3 h-5 w-5" />
+                        <span className="text-base">Grupos</span>
+                      </Link>
+                    </Button>
                     
+                    <Button className="text-foreground" variant="ghost" asChild>
+                      <Link href="/dashboard/mis-grupos">
+                        <UserLock className="mr-3 h-5 w-5" />
+                        <span className="text-base">Tus grupos</span>
+                      </Link>
+                    </Button>  
+
                     <Button className="text-foreground" variant="ghost" asChild>
                         <Link href="/dashboard/peliculas">
                             <Film className="mr-3 h-5 w-5" />
