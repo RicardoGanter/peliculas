@@ -22,6 +22,7 @@ import { HexColorPicker } from "react-colorful"
 import { Switch } from "@/components/ui/switch"
 import { FaLock, FaEye, FaEyeSlash, FaInfoCircle } from "react-icons/fa" 
 import { TagName } from "@/generated/prisma"
+import { useUser } from "@/app/user-context"
 
 // Schema sincronizado con backend
 const formSchema = z.object({
@@ -39,7 +40,6 @@ const formSchema = z.object({
   message: "Las contraseñas no coinciden",
   path: ["confirmPassword"],
 })
-
 type FormType = z.infer<typeof formSchema>
 
 
@@ -47,10 +47,14 @@ type FormType = z.infer<typeof formSchema>
 type BackendPayload = Omit<FormType, 'confirmPassword' | 'useImageBackground'>
 
 export function CreateGroupDialog() {
+  
+  const { user } = useUser()
   const router = useRouter()
   const [open, setOpen] = useState(false)
   const [isPending, startTransition] = useTransition()
-  const tagsList = Object.values(TagName)
+  const [hasGroup, setHasGroup] = useState( user?.hasGroup || false)
+  console.log(hasGroup)
+  const tagsList = Object.values(TagName) 
 
   const [toast, setToast] = useState<{ 
     type: "success" | "error"
@@ -89,8 +93,6 @@ export function CreateGroupDialog() {
   const selectedTags = watch("tags") || []
 
   const onSubmit = async (formData: FormType) => {
-    console.log("🚀 onSubmit ejecutado con data:", formData)
-    
     // Preparar payload para backend (sin confirmPassword y useImageBackground)
     const { confirmPassword, useImageBackground, ...payload }: FormType = formData
     
@@ -114,7 +116,7 @@ export function CreateGroupDialog() {
           setTimeout(() => {
             setOpen(false)
             if (result.data?.id) {
-              router.push(`/groups/${result.data.id}`)
+              router.push(`/dashboard/grupos/${result.data.id}`)
             }
             router.refresh()
           }, 1500)
@@ -157,8 +159,14 @@ export function CreateGroupDialog() {
   return (
     <>
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogTrigger asChild>
-          <Button>Crear Grupo</Button>
+          <DialogTrigger asChild>
+          <Button 
+            disabled={hasGroup}
+            className={hasGroup ? "opacity-50" : ""}
+            title={hasGroup ? "Ya tienes un grupo creado" : ""}
+          >
+            Crear Grupo
+          </Button>
         </DialogTrigger>
         <DialogContent className="w-[400px] max-h-[90vh] overflow-y-auto">
           <DialogHeader>
