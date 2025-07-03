@@ -3,8 +3,8 @@ import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { Sparkles } from 'lucide-react'
 import { getGroupsAction } from '@/server/group/get-groups'
 import { Skeleton } from '@/components/ui/skeleton'
-import { FilterGroup } from '@/components/group/filter-group'
-import { GroupCards } from '@/components/card-group/indext'
+import { FilterGroup } from '@/app/dashboard/grupos/components/filter-group'
+import { GroupCards } from '@/app/dashboard/grupos/components/group-cards'
 import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 
@@ -50,7 +50,6 @@ const page = async () => {
   limit: 10,
   userId: session?.user.id
 })
-console.log("asdasd",groupsData.data?.groups[0].isMember)
   return (
     <div className="container mx-auto px-4 py-8 max-w-7xl">
       {/* <div className="mb-8">
@@ -62,16 +61,14 @@ console.log("asdasd",groupsData.data?.groups[0].isMember)
         </p>
       </div> */}
       <div className="flex items-center gap-3">
-                <div className="p-2 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg">
-                  <Sparkles className="h-6 w-6 text-white" />
-                </div>
-                <div>
-                  <h2 className="text-3xl font-bold bg-gradient-to-r from-gray-900 to-gray-600 bg-clip-text text-transparent">
-                    Grupos disponibles
-                  </h2>
-                  <p className="text-gray-500 text-sm">Descubre y únete a comunidades increíbles</p>
-                </div>
-              </div>
+        <div className="p-2 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg">
+          <Sparkles className="h-6 w-6 text-white" />
+        </div>
+        <div>
+          <h2 className="text-3xl text-primary"> Grupos disponibles </h2>
+          <p className=" text-sm text-foreground">Descubre y únete a comunidades increíbles</p>
+        </div>
+      </div>
       <div className="mb-8">
         {/* <GroupFilters searchParams={validatedParams} /> */}
         <FilterGroup/>
