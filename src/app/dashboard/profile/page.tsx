@@ -2,8 +2,7 @@ import { getUserProfile } from '@/server/profile/get-user'
 import { ProfileContent } from '@/components/profile'
 
 export default async function ProfilePage() {
-    const result = await getUserProfile( )
-    console.log(result.serverError)
+    const result = await getUserProfile()
     if (!result.data) {
       return (
         <div className="min-h-screen  flex items-center justify-center">
