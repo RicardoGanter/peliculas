@@ -1,4 +1,4 @@
-import RegisterForm from '@/components/register/register-form'
+import RegisterForm from '@/app/(auth)/register/components/register-form'
 
 const page = () => <RegisterForm />
 

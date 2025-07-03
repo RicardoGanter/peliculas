@@ -1,4 +1,4 @@
-import LoginForm from '@/components/login/login-form'
+import LoginForm from '@/app/(auth)/login/components/login-form'
 
 const page = () => <LoginForm /> 
 
