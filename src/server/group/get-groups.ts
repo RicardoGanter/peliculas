@@ -6,7 +6,7 @@ import { searchParamsSchema } from '../schema/schema-group'
 export const getGroupsAction = actionClient
   .inputSchema(searchParamsSchema)
   .action(async ({ parsedInput }) => {
-    const { search, tags, page, limit } = parsedInput
+    const { search, tags, page, limit, userId } = parsedInput
    
     const where: any = {}
    
@@ -82,7 +82,10 @@ export const getGroupsAction = actionClient
     ])
    
     return {
-      groups,
+      groups: groups.map(group => ({
+        ...group,
+        isMember: userId ? group.members.some(member => member.userId === userId) : false
+      })),
       total,
       page,
       limit,
