@@ -1,5 +1,11 @@
 // import { Prisma } from "@/generated/prisma";
 
+"use server"
+
+
+import { actionClient } from "@/lib/safe-actions"
+import z from "zod"
+import { prisma } from "@/lib/prisma"
 
 
 
@@ -74,3 +80,62 @@
 //     return []
 //   }
 // }
+
+
+// En tu archivo schema/schema-group.ts o donde tengas los schemas
+// En tu archivo schema/schema-group.ts o donde tengas los schemas
+
+export const movieSearchSchema = z.object({
+  groupId: z.string().min(1, "Group ID es requerido"),
+  userId: z.string().min(1, "User ID es requerido"),
+  page: z.number().int().min(1).default(1),
+  limit: z.number().int().min(1).max(50).default(10),
+  search: z.string().optional(), // Para buscar por título
+  sortBy: z.enum(['createdAt', 'title', 'year']).default('createdAt'),
+  sortOrder: z.enum(['asc', 'desc']).default('desc')
+})
+
+export const getMoviesAction = actionClient
+  .inputSchema(movieSearchSchema)
+  .action(async ({ parsedInput }) => {
+    const { groupId, userId, page = 1, limit = 10 } = parsedInput
+    
+    // Verificar membresía
+    const membership = await prisma.groupMember.findUnique({
+      where: {
+        userId_groupId: {
+          userId,
+          groupId
+        }
+      }
+    })
+    
+    if (!membership) {
+      throw new Error("No eres miembro de este grupo")
+    }
+    
+    // Traer películas con primer comentario
+    const movies = await prisma.movie.findMany({
+      where: { groupId },
+      include: {
+        comments: {
+          take: 1,
+          orderBy: { createdAt: 'asc' },
+          include: {
+            author: {
+              select: { id: true, name: true }
+            }
+          }
+        },
+        ratings: true,
+        _count: {
+          select: { comments: true, ratings: true }
+        }
+      },
+      skip: (page - 1) * limit,
+      take: limit,
+      orderBy: { createdAt: 'desc' }
+    })
+    
+    return { movies, page, limit }
+  })
