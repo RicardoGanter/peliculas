@@ -1,23 +1,17 @@
 "use server"
-import { z } from "zod"
+
 import { prisma } from "@/lib/prisma"
-import { privateActionClient } from "@/lib/safe-actions"
+import { actionClient } from "@/lib/safe-actions"
 import { authOptions } from "@/lib/auth"
 import { getServerSession } from "next-auth"
 
-const inputSchema = z.object({
-  userId: z.string().optional(),
-})
-
-export const getUserProfile = privateActionClient 
+export const getUserProfile = actionClient
   .action(async () => {
     const session = await getServerSession(authOptions)
     if (!session?.user?.id) {
       throw new Error("Usuario no autenticado")
     }
-
     const userId = session.user.id
-
     try {
       const user = await prisma.user.findUnique({
         where: { id: userId },
@@ -28,7 +22,6 @@ export const getUserProfile = privateActionClient
           image: true,
           createdAt: true,
           role: true,
-          // password: false, // Explícitamente excluido
           _count: {
             select: {
               comments: true,
@@ -65,22 +58,17 @@ export const getUserProfile = privateActionClient
           },
         },
       })
-
       if (!user) {
         throw new Error('Usuario no encontrado')
       }
-
       const ratings = await prisma.movieRating.findMany({
         where: { userId },
         select: { rating: true },
       })
-
       const averageRating = ratings.length > 0
         ? ratings.reduce((sum, r) => sum + r.rating, 0) / ratings.length
         : 0
-
       const favoriteGenres = ['Drama', 'Thriller', 'Sci-Fi']
-
       const recentMovies = user.movieRatings.map(mr => ({
         id: mr.id,
         title: `Película ${mr.id}`,
@@ -88,7 +76,6 @@ export const getUserProfile = privateActionClient
         ratedAt: mr.createdAt,
         totalRatings: Math.floor(Math.random() * 1000) + 100,
       }))
-
       const recentActivity = [
         ...user.movieRatings.slice(0, 2).map(mr => ({
           id: `rating-${mr.id}`,
