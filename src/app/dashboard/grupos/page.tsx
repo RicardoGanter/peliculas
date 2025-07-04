@@ -27,39 +27,18 @@ interface GroupWithCreator {
   }
 }
 
-// // Página principal
-
-// {
-//   searchParams: { [key: string]: string | string[] | undefined }
-// }
-//{
-//   searchParams,
-// }: 
-const page = async () => {  
-  // const validatedParams = searchParamsSchema.parse({
-  //   search: typeof searchParams.search === 'string' ? searchParams.search : undefined,
-  //   tags: typeof searchParams.tags === 'string' ? searchParams.tags : undefined,
-  //   page: searchParams.page,
-  //   limit: searchParams.limit,
-  // })
-   const session = await getServerSession(authOptions)
+const page = async ({searchParams}:any) => {  
+  const {generos, search} = await searchParams
+  const session = await getServerSession(authOptions)
   const groupsData = await getGroupsAction({
-  search: undefined,
-  tags: undefined, 
+  search: search || undefined,
+  tags: generos || undefined, 
   page: 1,
   limit: 10,
   userId: session?.user.id
 })
   return (
     <div className="container mx-auto px-4 py-8 max-w-7xl">
-      {/* <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 mb-2">
-          Grupos de Películas
-        </h1>
-        <p className="text-gray-600">
-          Encuentra y únete a grupos para descubrir nuevas películas
-        </p>
-      </div> */}
       <div className="flex items-center gap-3">
         <div className="p-2 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg">
           <Sparkles className="h-6 w-6 text-white" />
