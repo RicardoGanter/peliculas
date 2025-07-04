@@ -15,6 +15,7 @@ import {
   Clock,
   Award
 } from 'lucide-react'
+import { useRouter } from 'next/navigation'
 
 interface User {
   id: string
@@ -51,6 +52,9 @@ interface ProfileContentProps {
 }
 
 export function ProfileContent({ user }: ProfileContentProps) {
+
+  const router = useRouter()
+
   const formatDate = (date: Date) => {
     try {
       return new Date(date).toLocaleDateString('es-ES', {
@@ -259,6 +263,7 @@ export function ProfileContent({ user }: ProfileContentProps) {
             <Button 
               variant="ghost" 
               className="w-full mt-4 text-chart-2 hover:text-chart-2/80 hover:bg-chart-2/10"
+              onClick={()=>router.push("/dashboard/grupos/singrupo/crear-pelicula")}
             >
               <Film className="w-4 h-4 mr-2" />
               Agregar Nueva Película
