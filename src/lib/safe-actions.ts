@@ -4,6 +4,8 @@ import { getServerSession } from "next-auth/next"
 import { authOptions } from "@/lib/auth"
 import { prisma } from "@/lib/prisma"
 
+//medium, hacer funcional privateActionClient
+
 // Cliente base para acciones públicas
 export const actionClient = createSafeActionClient()
 
