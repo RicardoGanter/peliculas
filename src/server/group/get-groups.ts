@@ -2,14 +2,13 @@
 import { prisma } from '@/lib/prisma'
 import { actionClient } from '@/lib/safe-actions'
 import { searchParamsSchema } from '../schema/schema-group'
+import { TagName } from '@/generated/prisma'
 
 export const getGroupsAction = actionClient
   .inputSchema(searchParamsSchema)
   .action(async ({ parsedInput }) => {
     const { search, tags, page, limit, userId } = parsedInput
-   
     const where: any = {}
-   
     if (search) {
       where.OR = [
         {
@@ -19,28 +18,29 @@ export const getGroupsAction = actionClient
           }
         },
         {
-          title: {
+          description: {
             contains: search,
             mode: 'insensitive'
           }
         }
       ]
     }
-   
     if (tags) {
-      const tagArray = tags.split(',').filter(Boolean)
-      if (tagArray.length > 0) {
-        where.groupTags = {
-          some: {
-            tag: {
-              name: {
-                in: tagArray
-              }
-            }
+  const tagArray = tags
+  .split(',')
+  .filter(tag => Object.values(TagName).includes(tag as TagName))
+  if (tagArray.length > 0) {
+    where.groupTags = {
+      some: {
+        tag: {
+          name: {
+            in: tagArray
           }
         }
       }
     }
+  }
+}
    
     const skip = (page - 1) * limit
    
