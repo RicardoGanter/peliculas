@@ -17,7 +17,6 @@ export const LeaveGroup = ({setMembershipStatus, group}: any) =>{
       const data = await response.json()
 
       if (data.success) {
-        console.log('Usuario salió exitosamente:', data)
         setMembershipStatus((prev:any) => ({ ...prev, [groupId]: false }))
       } else {
         console.error('Error al salir:', data.message)
