@@ -54,7 +54,6 @@ export function CreateGroupDialog() {
   const [open, setOpen] = useState(false)
   const [isPending, startTransition] = useTransition()
   const [hasGroup, setHasGroup] = useState( user?.hasGroup || false)
-  console.log(hasGroup)
   const tagsList = Object.values(TagName) 
 
   const [toast, setToast] = useState<{ 
