@@ -43,7 +43,7 @@ export const DeleteGroup = ({ groupId, groupName }: PropsDeleteGroup ) => {
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>¿Seguro que quieres eliminar el grupo "{groupName}" ?</DialogTitle>
+          <DialogTitle>¿Seguro que quieres eliminar el grupo ({groupName}) ?</DialogTitle>
           <p>Escribe el nombre del grupo para confirmar:</p>
           <Input
             onChange={(e) => setGroupNameInput(e.target.value)}
