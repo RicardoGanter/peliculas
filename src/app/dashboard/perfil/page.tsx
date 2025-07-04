@@ -1,8 +1,9 @@
-import { getUserProfile } from '@/server/profile/get-user'
+import { getUserProfile } from "@/server/profile/get-user"
 import { ProfileContent } from '@/app/dashboard/perfil/components'
 
-export default async function ProfilePage() {
+const page =  async () => {
     const result = await getUserProfile()
+    
     if (!result.data) {
       return (
         <div className="min-h-screen  flex items-center justify-center">
@@ -20,3 +21,5 @@ export default async function ProfilePage() {
       </div>
     )
 }
+
+export default page
