@@ -12,12 +12,14 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { useRouter, useSearchParams } from "next/navigation"
 import { CreateGroupDialog } from "./create-group"
+import { TagName } from "@/generated/prisma"
 
-const generos = ["Terror", "Acción", "Comedia", "Romance", "Drama", "Ciencia Ficción", "Thriller"]
-
+const generos = Object.values(TagName)
 export const FilterGroup = () => {
   const [selectedGeneros, setSelectedGeneros] = useState<string[]>([])
+  const [debouncedSearch, setDebouncedSearch] = useState<string>()
   const [searchTerm, setSearchTerm] = useState("")
+  
   const router = useRouter()
   const searchParams = useSearchParams()
 
@@ -29,11 +31,18 @@ useEffect(() => {
 }, [])
 
 useEffect(() => {
+  const handler = setTimeout(() => {
+    setDebouncedSearch(searchTerm)
+  }, 750)
+  return () => clearTimeout(handler) 
+}, [searchTerm])
+
+useEffect(() => {
   const params = new URLSearchParams()
-  if (searchTerm) params.set("search", searchTerm)
+  if (debouncedSearch) params.set("search", debouncedSearch)
   if (selectedGeneros.length > 0) params.set("generos", selectedGeneros.join(","))
   router.push(`?${params.toString()}`)
-}, [searchTerm, selectedGeneros])
+}, [debouncedSearch, selectedGeneros])
 
   const toggleGenero = (genero:any) => {
     setSelectedGeneros((prev:any) => 
