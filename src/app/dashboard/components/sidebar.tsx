@@ -85,7 +85,7 @@ export const Sidebar = () => {
                       <Avatar>
                         {/* <AvatarImage src="/placeholder-avatar.jpg" alt="Usuario Demo" /> */}
                         <AvatarFallback className="bg-primary p-2 rounded-full text-primary-foreground text-lg font-bold">
-                          { user?.email[0] }
+                        {/* user?.email[0]*/}
                         </AvatarFallback>
                       </Avatar>
                       <div className="flex-1 min-w-0">
