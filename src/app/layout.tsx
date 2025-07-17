@@ -2,14 +2,14 @@ import type React from "react"
 import type { Metadata } from "next" 
 import { ThemeProvider } from "@/components/providers/theme-provider"
 import "./globals.css" 
-import { DualThemeSelector } from "@/components/ui/toggle-theme" 
-import {  Roboto ,Geist ,Playfair_Display, Architects_Daughter, Fira_Code, JetBrains_Mono, Inter, Playfair_Display_SC ,IBM_Plex_Mono, Outfit } from 'next/font/google'
+import DualThemeSelector from "@/components/ui/toggle-theme"
+import {  Roboto ,Geist , Playfair_Display, Architects_Daughter, Fira_Code, JetBrains_Mono, Inter, Playfair_Display_SC ,IBM_Plex_Mono, Outfit } from 'next/font/google'
 import { UserProvider } from "./user-context"
-import { getServerSession } from "next-auth"
-import { authOptions } from "@/lib/auth"
-import Email from "next-auth/providers/email"
+import { auth } from "@/lib/auth"
+import { Toaster } from "@/components/ui/sonner"
 
 export const availableThemes = [
+  'neutral-light', 'neutral-dark',
   'vintage-light', 'vintage-dark',
   'notebook-light', 'notebook-dark',
   'movie-light', 'movie-dark',
@@ -37,25 +37,27 @@ export default async function  RootLayout( {
 }: {
   children: React.ReactNode
 }) {
-  const session = await getServerSession(authOptions)
+  const session = await auth()
   const userData = { 
     id: session?.user?.id,
     name: session?.user?.name,
     hasGroup: session?.user?.hasGroup,
     email: session?.user.email,
+    image: session?.user?.image,
   }
   return (
     <html lang="es" suppressHydrationWarning>
-      <body className={` min-h-screen bg-background`}>
+      <body className={`min-h-screen bg-background`}>
         <UserProvider user={userData}>
           <ThemeProvider
             attribute="class"
             themes={availableThemes}
             defaultTheme="light"
             >
-            <DualThemeSelector/> 
             {children}
+            <DualThemeSelector/> 
           </ThemeProvider>
+        <Toaster />
         </UserProvider>
       </body>
     </html>
