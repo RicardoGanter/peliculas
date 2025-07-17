@@ -16,9 +16,9 @@ import { Avatar, AvatarFallback, AvatarImage } from "@radix-ui/react-avatar"
  
 import { signOut } from 'next-auth/react'
 import { useUser } from "@/app/user-context"
-import { use } from "react"
 export const Sidebar = () => {
   const { user } = useUser()
+  if (!user) return null
     return (
         <div className="sticky z-50 top-0 w-full bg-background">
             {/* Header */}
@@ -66,7 +66,7 @@ export const Sidebar = () => {
                <Popover>
               <PopoverTrigger asChild> 
                   <Avatar className="bg-secondary p-2 rounded-full transition-all duration-300 hover:scale-105 cursor-pointer">
-                    <AvatarImage src="/placeholder-avatar.jpg" alt="Usuario" />
+                    {/* <AvatarImage src="/placeholder-avatar.jpg" alt="Usuario" /> */}
                     <AvatarFallback className="text-primary hover:bg-primary/90 transition-all duration-300">
                       <User  />
                     </AvatarFallback>
@@ -82,12 +82,6 @@ export const Sidebar = () => {
                   {/* Header del Usuario */}
                   <div className="px-4 py-3 border-b bg-muted/50 rounded-t-lg">
                     <div className="flex items-center gap-3">
-                      <Avatar>
-                        {/* <AvatarImage src="/placeholder-avatar.jpg" alt="Usuario Demo" /> */}
-                        <AvatarFallback className="bg-primary p-2 rounded-full text-primary-foreground text-lg font-bold">
-                          { user?.email[0] }
-                        </AvatarFallback>
-                      </Avatar>
                       <div className="flex-1 min-w-0">
                         <p className="text-sm font-semibold text-foreground truncate">{user?.name || "Sin nombre"}</p>
                         <p className="text-xs text-muted-foreground truncate"> { user?.email || "demo@example.com"}</p>
