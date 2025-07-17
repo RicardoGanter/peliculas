@@ -68,8 +68,7 @@ const createThemes = (): Theme[] => [
   new Theme('vintage', 'bg-amber-100 border-amber-200', 'bg-amber-900 border-amber-700'),
   new Theme('notebook', 'bg-gray-50 border-gray-200', 'bg-gray-900 border-gray-700'),
   new Theme('movie', 'bg-purple-100 border-purple-200', 'bg-purple-900 border-purple-700'),
-
-// new Theme('neutral', 'bg-white border-gray-300', 'bg-gray-800 border-gray-600'),
+  new Theme('neutral', 'bg-white border-gray-100', 'bg-gray-800 border-gray-900'),
 // new Theme('pastel', 'bg-gradient-to-br from-pink-100 to-blue-100 border-pink-200', 'bg-gradient-to-br from-pink-900 to-blue-900 border-pink-700'),
 // new Theme('gradient', 'bg-gradient-to-br from-orange-200 to-purple-200 border-orange-300', 'bg-gradient-to-br from-orange-800 to-purple-800 border-orange-700'),
   new Theme('neon', 'bg-emerald-100 border-cyan-200', 'bg-cyan-900 border-emerald-700'),
