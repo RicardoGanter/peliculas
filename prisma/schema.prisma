@@ -18,29 +18,6 @@ enum TagName {
   ROMANCE
 }
 
-model User {
-  id            String    @id @default(auto()) @map("_id") @db.ObjectId
-  name          String?
-  email         String    @unique
-  emailVerified DateTime?
-  image         String?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  role          Role      @default(USER)
-  password      String
-  // Relations
-  accounts      Account[]
-  sessions      Session[]
-  comments      Comment[]
-  commentVotes  CommentVote[]
-  createdGroups Group[]   @relation("GroupCreator")
-  groupMembers  GroupMember[]
-  movieRatings  MovieRating[]
-  givenUserRatings    UserRating[] @relation("RatingGiver")
-  receivedUserRatings UserRating[] @relation("RatingReceiver")
-  
-  @@map("users")
-}
 
 enum Role {
   USER
@@ -210,6 +187,31 @@ enum VoteType {
 }
 
 // NextAuth.js models
+
+
+model User {
+  id            String    @id @default(auto()) @map("_id") @db.ObjectId
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  role          Role      @default(USER)
+  password      String?
+  // Relations
+  accounts      Account[]
+  sessions      Session[]
+  comments      Comment[]
+  commentVotes  CommentVote[]
+  createdGroups Group[]   @relation("GroupCreator")
+  groupMembers  GroupMember[]
+  movieRatings  MovieRating[]
+  givenUserRatings    UserRating[] @relation("RatingGiver")
+  receivedUserRatings UserRating[] @relation("RatingReceiver")
+  
+  @@map("users")
+}
 model Account {
   id                String  @id @default(auto()) @map("_id") @db.ObjectId
   userId            String  @db.ObjectId
