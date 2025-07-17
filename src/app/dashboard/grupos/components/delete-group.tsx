@@ -10,6 +10,8 @@ import {
   DialogHeader,
 } from "@/components/ui/dialog"
 import { useState } from "react"
+import { toast } from "sonner"
+import { deleteGroupAction } from "@/server/groups/group/delete-group"
 
 interface PropsDeleteGroup {
   groupId: string
@@ -19,22 +21,12 @@ interface PropsDeleteGroup {
 export const DeleteGroup = ({ groupId, groupName }: PropsDeleteGroup ) => {
   const [groupNameInput, setGroupNameInput] = useState("")
   const handleDelete = async () => {
-    console.log(groupName, groupNameInput)
     if (groupName !== groupNameInput) {
-      alert("El nombre no coincide")
+      toast("El nombre no coincide")
       return
     }
-    const response = await fetch("/api/groups/group/delete", {
-      method: "DELETE",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ groupId, name: groupName }),
-    })
-    const result = await response.json()
-    if (result.success) {
-      alert("Grupo eliminado")
-    } else {
-      alert(result.message)
-    }
+    await deleteGroupAction({ groupId: groupId, name: groupName })
+    toast("Grupo eliminado")
   }
   return (
     <Dialog>
