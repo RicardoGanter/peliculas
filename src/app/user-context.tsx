@@ -3,7 +3,7 @@
 import { createContext, useContext } from 'react'
 
 const UserContext = createContext<{
-  user: { id: string, name: string, hasGroup: boolean, email: string } | null
+  user: { id: string, name: string, hasGroup: boolean, email: string, image: string } | null
 }>({ user: null })
 
 export const UserProvider = ({ children, user }: any) => (
