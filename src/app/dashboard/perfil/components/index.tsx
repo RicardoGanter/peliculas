@@ -136,7 +136,7 @@ export function ProfileContent({ user }: ProfileContentProps) {
           <div className="flex flex-col lg:flex-row items-start lg:items-center gap-6">
             <div className="relative">
               <Avatar className="w-24 h-24 border-4 border-border shadow-2xl">
-                <AvatarImage src={safeUser.image || undefined} alt={safeUser.name || 'Usuario'} />
+                <AvatarImage src={safeUser.image || undefined} alt={safeUser.name || 'Usuario'} className='object-cover'/>
                 <AvatarFallback className="text-2xl font-bold bg-gradient-to-br from-primary to-chart-1 text-primary-foreground">
                   {getInitials(safeUser.name)}
                 </AvatarFallback>
