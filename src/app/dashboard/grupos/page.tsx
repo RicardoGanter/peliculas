@@ -1,12 +1,11 @@
 import { Suspense } from 'react'
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
 import { Sparkles } from 'lucide-react'
-import { getGroupsAction } from '@/server/group/get-groups'
+import { getGroupsAction } from '@/server/groups/get-groups'
 import { Skeleton } from '@/components/ui/skeleton'
 import { FilterGroup } from '@/app/dashboard/grupos/components/filter-group'
 import { GroupCards } from '@/app/dashboard/grupos/components/group-cards'
-import { getServerSession } from 'next-auth'
-import { authOptions } from '@/lib/auth'
+import { auth } from '@/lib/auth'
 
 interface GroupWithCreator {
   id: string
@@ -29,7 +28,7 @@ interface GroupWithCreator {
 
 const page = async ({searchParams}:any) => {  
   const {generos, search} = await searchParams
-  const session = await getServerSession(authOptions)
+  const session = await auth()
   const groupsData = await getGroupsAction({
   search: search || undefined,
   tags: generos || undefined, 

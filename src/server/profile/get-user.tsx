@@ -2,12 +2,11 @@
 
 import { prisma } from "@/lib/prisma"
 import { actionClient } from "@/lib/safe-actions"
-import { authOptions } from "@/lib/auth"
-import { getServerSession } from "next-auth"
+import { auth } from "@/lib/auth"
 
 export const getUserProfile = actionClient
   .action(async () => {
-    const session = await getServerSession(authOptions)
+    const session = await auth()
     if (!session?.user?.id) {
       throw new Error("Usuario no autenticado")
     }

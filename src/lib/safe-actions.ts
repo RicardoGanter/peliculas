@@ -1,8 +1,7 @@
 // lib/safe-actions.ts
-import { createSafeActionClient } from "next-safe-action"
-import { getServerSession } from "next-auth/next"
-import { authOptions } from "@/lib/auth"
+import { createSafeActionClient } from "next-safe-action" 
 import { prisma } from "@/lib/prisma"
+import { auth } from "./auth"
 
 //medium, hacer funcional privateActionClient
 
@@ -13,7 +12,7 @@ export const actionClient = createSafeActionClient()
 export const privateActionClient = createSafeActionClient()
   .use(async () => {
     // Obtenemos la sesión del servidor
-    const session = await getServerSession(authOptions)
+    const session = await auth()
    
     if (!session?.user?.email) {
       throw new Error("No autorizado: No se encontró sesión activa")
@@ -38,7 +37,7 @@ export const privateActionClient = createSafeActionClient()
 
 // Función de ayuda para obtener el usuario autenticado en el servidor
 export async function getAuthenticatedUser() {
-  const session = await getServerSession(authOptions)
+  const session = await auth()
  
   if (!session?.user?.email) {
     return null
