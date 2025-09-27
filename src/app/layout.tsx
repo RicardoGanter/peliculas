@@ -1,6 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next" 
-import { ThemeProvider } from "@/components/providers/theme-provider"
+import { ThemeProvider } from "@/components/providers/theme-provider";
 import "./globals.css" 
 import DualThemeSelector from "@/components/ui/toggle-theme"
 import {  Roboto ,Geist , Playfair_Display, Architects_Daughter, Fira_Code, JetBrains_Mono, Inter, Playfair_Display_SC ,IBM_Plex_Mono, Outfit } from 'next/font/google'
@@ -9,12 +9,9 @@ import { auth } from "@/lib/auth"
 import { Toaster } from "@/components/ui/sonner"
 
 export const availableThemes = [
-  'neutral-light', 'neutral-dark',
-  'vintage-light', 'vintage-dark',
-  'notebook-light', 'notebook-dark',
-  'movie-light', 'movie-dark',
-  'neon-light','neon-dark'
-] 
+  'default-light',
+  'default-dark',
+]
 
 const roboto = Roboto( { weight: '400', subsets: ['latin']})
 const geist = Geist({ weight: '400', subsets: ['latin'] })
@@ -52,12 +49,12 @@ export default async function  RootLayout( {
           <ThemeProvider
             attribute="class"
             themes={availableThemes}
-            defaultTheme="light"
+            defaultTheme="default-light"
             >
             {children}
             <DualThemeSelector/> 
           </ThemeProvider>
-        <Toaster />
+        <Toaster/>
         </UserProvider>
       </body>
     </html>
