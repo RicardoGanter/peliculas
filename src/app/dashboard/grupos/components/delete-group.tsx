@@ -1,17 +1,21 @@
-"use client"
+'use client'
 
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { useState } from 'react'
+import { toast } from 'sonner'
+import { DialogClose } from '@radix-ui/react-dialog'
+
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
 import {
   Dialog,
   DialogContent,
   DialogTitle,
   DialogTrigger,
   DialogHeader,
-} from "@/components/ui/dialog"
-import { useState } from "react"
-import { toast } from "sonner"
-import { deleteGroupAction } from "@/server/groups/group/delete-group"
+  DialogDescription,
+} from '@/components/ui/dialog'
+import { deleteGroupAction } from '@/server/groups/group/delete-group'
+
 
 interface PropsDeleteGroup {
   groupId: string
@@ -19,14 +23,19 @@ interface PropsDeleteGroup {
 }
 
 export const DeleteGroup = ({ groupId, groupName }: PropsDeleteGroup ) => {
-  const [groupNameInput, setGroupNameInput] = useState("")
+  const [groupNameInput, setGroupNameInput] = useState('')
   const handleDelete = async () => {
     if (groupName !== groupNameInput) {
-      toast("El nombre no coincide")
+      toast.error( 'El nombre no coincide')
       return
     }
-    await deleteGroupAction({ groupId: groupId, name: groupName })
-    toast("Grupo eliminado")
+    try {
+      await deleteGroupAction({ groupId, name: groupName })
+      toast.success('Grupo eliminado')
+    } catch (error) {
+      console.error('Error al eliminar el grupo:', error)
+      toast.error('Error al eliminar el grupo')
+    }
   }
   return (
     <Dialog>
@@ -35,13 +44,19 @@ export const DeleteGroup = ({ groupId, groupName }: PropsDeleteGroup ) => {
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>¿Seguro que quieres eliminar el grupo ({groupName}) ?</DialogTitle>
-          <p>Escribe el nombre del grupo para confirmar:</p>
+          <DialogTitle className="w-[90%]">¿Seguro que quieres eliminar el grupo ({groupName}) ?</DialogTitle>
+          <DialogDescription>Escribe el nombre del grupo para confirmar</DialogDescription>
           <Input
             onChange={(e) => setGroupNameInput(e.target.value)}
             placeholder="nombre del grupo"
           />
-          <Button onClick={handleDelete}>Eliminar</Button>
+          <div className="w-full flex flex-col gap-4 mt-2">
+            {/* eslint-disable-next-line @typescript-eslint/no-misused-promises */}
+            <Button onClick={handleDelete}>Eliminar</Button>
+            <DialogClose asChild>
+              <Button variant="outline" >Cancelar</Button>
+            </DialogClose>
+          </div>
         </DialogHeader>
       </DialogContent>
     </Dialog>
