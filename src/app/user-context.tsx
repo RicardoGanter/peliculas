@@ -1,12 +1,23 @@
-"use client"
+'use client'
 
 import { createContext, useContext } from 'react'
 
-const UserContext = createContext<{
-  user: { id: string, name: string, hasGroup: boolean, email: string, image: string } | null
-}>({ user: null })
+interface User {
+  id?: string
+  name?: string | null
+  hasGroup?: boolean
+  email?: string | null
+  image?: string | null
+}
 
-export const UserProvider = ({ children, user }: any) => (
+interface UserProviderProps {
+  children: React.ReactNode
+  user: User | null
+}
+
+const UserContext = createContext<{ user: User | null }>({ user: null })
+
+export const UserProvider = ({ children, user }: UserProviderProps) => (
   <UserContext.Provider value={{ user }}>
     {children}
   </UserContext.Provider>
