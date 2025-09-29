@@ -1,9 +1,9 @@
-import clsx from "clsx";
-import { motion } from "framer-motion"
-import { MessageSquare, Palette, Zap } from "lucide-react"
+import clsx from 'clsx'
+import { motion } from 'framer-motion'
+import { MessageSquare, Palette, Zap } from 'lucide-react'
  
 const Wave = ({ className, inverted = false }: { className?: string; inverted?: boolean }) => (
-  <div className={clsx("w-full", className)}>
+  <div className={clsx('w-full', className)}>
     <svg
       viewBox="0 0 1440 100"
       preserveAspectRatio="none"
@@ -17,37 +17,37 @@ const Wave = ({ className, inverted = false }: { className?: string; inverted?: 
         </linearGradient>
       </defs>
       <path
-        d={inverted ? "M0,50 C360,0 1080,100 1440,50 L1440,0 L0,0 Z" : "M0,50 C360,100 1080,0 1440,50 L1440,100 L0,100 Z"}
+        d={inverted ? 'M0,50 C360,0 1080,100 1440,50 L1440,0 L0,0 Z' : 'M0,50 C360,100 1080,0 1440,50 L1440,100 L0,100 Z'}
         fill="url(#waveGradient)"
       />
     </svg>
   </div>
-);
+)
 
 
-const sectionVariants = { hidden: { opacity: 0, y: 50 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6 } }};
+const sectionVariants = { hidden: { opacity: 0, y: 50 }, visible: { opacity: 1, y: 0, transition: { duration: 0.6 } } }
 
 export const EloSystem = () => {
   const steps = [
     {
       icon: <MessageSquare size={40} className="text-primary" />,
-      title: "1. Participa y Comparte",
-      description: "Escribe reseñas, comenta en posts y valora el contenido de otros para empezar tu aventura.",
+      title: '1. Participa y Comparte',
+      description: 'Escribe reseñas, comenta en posts y valora el contenido de otros para empezar tu aventura.',
       delay: 0.1
     },
     {
       icon: <Zap size={40} className="text-primary" />,
-      title: "2. Gana Puntos y XP",
-      description: "Cada interacción te recompensa con puntos de experiencia (XP) que te ayudan a subir de nivel y ELO.",
+      title: '2. Gana Puntos y XP',
+      description: 'Cada interacción te recompensa con puntos de experiencia (XP) que te ayudan a subir de nivel y ELO.',
       delay: 0.2
     },
     {
       icon: <Palette size={40} className="text-primary" />,
-      title: "3. Desbloquea Recompensas",
-      description: "Asciende de rango para obtener insignias, temas de perfil y estilos de texto exclusivos.",
+      title: '3. Desbloquea Recompensas',
+      description: 'Asciende de rango para obtener insignias, temas de perfil y estilos de texto exclusivos.',
       delay: 0.3
     }
-  ];
+  ]
 
   return (
     <motion.section
