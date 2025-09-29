@@ -1,10 +1,14 @@
-"use client"
-import React, { useState, useLayoutEffect, useMemo } from 'react';
-import { useTheme } from "next-themes";
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Palette, Sun, Moon } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
-import { Button } from './button';
+'use client'
+import type { LucideIcon } from 'lucide-react'
+
+import React, { useState, useLayoutEffect, useMemo } from 'react'
+import { useTheme } from 'next-themes'
+import { Palette, Sun, Moon } from 'lucide-react'
+import { motion, AnimatePresence } from 'framer-motion'
+
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
+
+import { Button } from './button'
 
 // Clase super simple para temas
 class Theme {
@@ -13,14 +17,14 @@ class Theme {
     name: string;
     bgClass: string;
     icon: LucideIcon;
-  };
+  }
   
   public dark: {
     id: string;
     name: string;
     bgClass: string;
     icon: LucideIcon;
-  };
+  }
 
   constructor(
     public name: string,
@@ -29,49 +33,43 @@ class Theme {
     public lightIcon: LucideIcon = Sun,
     public darkIcon: LucideIcon = Moon
   ) {
-    const capitalizedName = name.charAt(0).toUpperCase() + name.slice(1);
+    const capitalizedName = name.charAt(0).toUpperCase() + name.slice(1)
     
     this.light = {
       id: `${name}-light`,
       name: `${capitalizedName} Claro`,
       bgClass: lightColor,
       icon: lightIcon
-    };
+    }
     
     this.dark = {
       id: `${name}-dark`, 
       name: `${capitalizedName} Oscuro`,
       bgClass: darkColor,
       icon: darkIcon
-    };
+    }
   }
 
   hasTheme(themeId: string): boolean {
-    return this.light.id === themeId || this.dark.id === themeId;
+    return this.light.id === themeId || this.dark.id === themeId
   }
 
   getCurrentVariant(themeId: string) {
-    if (this.light.id === themeId) return { type: 'light' as const, variant: this.light };
-    if (this.dark.id === themeId) return { type: 'dark' as const, variant: this.dark };
-    return null;
+    if (this.light.id === themeId) {return { type: 'light' as const, variant: this.light }}
+    if (this.dark.id === themeId) {return { type: 'dark' as const, variant: this.dark }}
+    return null
   }
 
   getOpposite(themeId: string) {
-    if (this.light.id === themeId) return this.dark;
-    if (this.dark.id === themeId) return this.light;
-    return null;
+    if (this.light.id === themeId) {return this.dark}
+    if (this.dark.id === themeId) {return this.light}
+    return null
   }
 }
 
 // Factory súper simple - solo agrega temas aquí
 const createThemes = (): Theme[] => [
-  new Theme('vintage', 'bg-amber-100 border-amber-200', 'bg-amber-900 border-amber-700'),
-  new Theme('notebook', 'bg-gray-50 border-gray-200', 'bg-gray-900 border-gray-700'),
-  new Theme('movie', 'bg-purple-100 border-purple-200', 'bg-purple-900 border-purple-700'),
-  new Theme('neutral', 'bg-white border-gray-100', 'bg-gray-800 border-gray-900'),
-// new Theme('pastel', 'bg-gradient-to-br from-pink-100 to-blue-100 border-pink-200', 'bg-gradient-to-br from-pink-900 to-blue-900 border-pink-700'),
-// new Theme('gradient', 'bg-gradient-to-br from-orange-200 to-purple-200 border-orange-300', 'bg-gradient-to-br from-orange-800 to-purple-800 border-orange-700'),
-  new Theme('neon', 'bg-emerald-100 border-cyan-200', 'bg-cyan-900 border-emerald-700'),
+  new Theme('default', 'bg-yellow-100 border-yellow-200', 'bg-black border-gray-700'),
 ]
 
 // Hook simple
@@ -80,83 +78,97 @@ const useThemeManager = (themes: Theme[]) => {
   
   const getCurrentInfo = () => {
     for (const themeObj of themes) {
-      const result = themeObj.getCurrentVariant(theme || 'neutral-light');
+      const result = themeObj.getCurrentVariant(theme || 'pelisTheme-light')
       if (result) {
         return { theme: themeObj, ...result }
       }
     }
     // Fallback
-    const fallback = themes[0];
+    const fallback = themes[0]
     return { theme: fallback, type: 'light' as const, variant: fallback.light }
-  };
+  }
 
   const toggleVariant = () => {
     const { theme: currentTheme } = getCurrentInfo()
     const opposite = currentTheme.getOpposite(theme || '')
     if (opposite) {
-      setTheme(opposite.id);
+      setTheme(opposite.id)
     }
-  };
+  }
 
-  return { getCurrentInfo, toggleVariant, setTheme };
-};
+  return { getCurrentInfo, toggleVariant, setTheme }
+}
 
 export const DualThemeSelector = () => {
-  const [mounted, setMounted] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
-  const [hoveredVariant, setHoveredVariant] = useState<string | null>(null);
+  const [mounted, setMounted] = useState(false)
+  const [isOpen, setIsOpen] = useState(false)
+  const [hoveredVariant, setHoveredVariant] = useState<string | null>(null)
+  const [isAnimating, setIsAnimating] = useState(false)
   
   const themes = useMemo(()=> createThemes(), [])
-  const { getCurrentInfo, toggleVariant, setTheme } = useThemeManager(themes);
+  const { getCurrentInfo, toggleVariant, setTheme } = useThemeManager(themes)
 
   useLayoutEffect(() => {
-    setMounted(true);
-  }, []);
+    setMounted(true)
+  }, [])
 
   if (!mounted) {
     return (
       <div className="fixed bottom-6 right-6 z-50">
         <div className="w-12 h-12 rounded-full bg-muted animate-pulse" />
       </div>
-    );
+    )
   }
 
-  const { theme: currentTheme, type: currentType, variant: currentVariant } = getCurrentInfo();
-  const oppositeVariant = currentTheme.getOpposite(currentVariant.id);
+  const { theme: currentTheme, type: currentType, variant: currentVariant } = getCurrentInfo()
+  const oppositeVariant = currentTheme.getOpposite(currentVariant.id)
 
   return (
-    <div className="fixed bottom-6 right-6 z-50">
+    <div className="fixed bottom-0 left-1/2 -translate-x-1/2 md:bottom-6 md:left-auto md:right-0 md:translate-x-0 z-50">
       <Popover open={isOpen} onOpenChange={setIsOpen}>
         <PopoverTrigger asChild>
-          <div className="relative">
-            {/* Botón principal */}
-            <Button className={`relative w-12 h-12 rounded-full ${isOpen ? 'rotate-180' : ''}`}
-                > 
-              <Palette className="h-5 w-5 text-secondary opacity-70 hover:opacity-100 transition-opacity duration-200" /> 
-            </Button>
-
-            {/* Mini toggle */}
+          <div className="relative flex items-center border-t-2 border-l-2 rounded-b-none border-r-2 md:border-b-2 md:rounded-l-xl border-secondary-foreground rounded-xl overflow-hidden shadow-lg md:rounded-r-none md:border-r-0">
+            {/* Mini toggle - más sutil */}
             {oppositeVariant && (
-              <button
+              <motion.button
                 onClick={(e) => {
-                  e.stopPropagation();
-                  toggleVariant();
+                  e.stopPropagation()
+                  toggleVariant()
                 }}
                 className={`
-                  absolute -top-1 -right-1 w-6 h-6 rounded-full 
-                  ${oppositeVariant.bgClass} 
+                  w-8 h-8 md:w-10 md:h-10 cursor-pointer flex items-center justify-center
+                  ${oppositeVariant.bgClass}
                 `}
               >
-                <oppositeVariant.icon className="w-3 h-3 m-auto text-primary" />
-              </button>
+                <AnimatePresence mode="sync">
+                  <motion.div
+                    key={oppositeVariant.id}
+                    initial={{ y: oppositeVariant.icon === Sun ? 40 : -40, opacity: 0 }}
+                    animate={{ y: 0, opacity: 1 }}
+                    exit={{ y: oppositeVariant.icon === Sun ? 40 : -40, opacity: 0 }}
+                    transition={{ duration: 0.8 }}
+                    style={{ position: 'absolute' }}
+                  >
+                    <oppositeVariant.icon className="w-3 h-3 md:w-4 md:h-4 text-secondary" />
+                  </motion.div>
+                </AnimatePresence>
+              </motion.button>
             )}
+
+            {/* Separador sutil */}
+            <div className="w-px h-4 md:h-6 bg-primary-foreground/30" />
+
+            {/* Botón principal - predominante */}
+            <Button className="relative w-12 h-8 md:w-14 md:h-10 bg-background/95 backdrop-blur-sm rounded-none">
+              <Palette className="h-4 w-4 text-foreground/80 hover:text-foreground transition-colors duration-200" />
+            </Button>
           </div>
         </PopoverTrigger>
-        
-        <PopoverContent 
-          side="top" 
+
+        <PopoverContent
+          side="top"
           align="end"
-          className="w-64 p-0 border-none shadow-none overflow-hidden"
+          className="w-full max-w-64 md:w-64 p-0 border-none shadow-none overflow-hidden"
           sideOffset={8}
         >
           <div className={`
@@ -196,16 +208,16 @@ export const DualThemeSelector = () => {
                     )}
 
                     {[themeObj.light, themeObj.dark].map((variant) => {
-                      const isActive = variant.id === currentVariant.id;
-                      const isHovered = hoveredVariant === variant.id;
-                      const isLight = variant === themeObj.light;
+                      const isActive = variant.id === currentVariant.id
+                      const isHovered = hoveredVariant === variant.id
+                      const isLight = variant === themeObj.light
                       
                       return (
                         <button
                           key={variant.id}
                           onClick={() => {
-                            setTheme(variant.id);
-                            setIsOpen(false);
+                            setTheme(variant.id)
+                            setIsOpen(false)
                           }}
                           onMouseEnter={() => setHoveredVariant(variant.id)}
                           onMouseLeave={() => setHoveredVariant(null)}
@@ -244,7 +256,7 @@ export const DualThemeSelector = () => {
                             ${isActive ? 'scale-100 opacity-100' : 'scale-0 opacity-0'}
                           `} />
                         </button>
-                      );
+                      )
                     })}
                   </div>
                 </div>
@@ -254,7 +266,7 @@ export const DualThemeSelector = () => {
         </PopoverContent>
       </Popover>
     </div>
-  );
-};
+  )
+}
 
-export default DualThemeSelector;
+export default DualThemeSelector

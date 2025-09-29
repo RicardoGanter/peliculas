@@ -2,6 +2,7 @@
 
 import * as React from 'react'
 import { Check, ChevronsUpDown, X } from 'lucide-react'
+
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import {
@@ -62,9 +63,9 @@ export function MultiSelect({
                 <CommandItem
                   key={option.value}
                   onSelect={() => {
-                    setSelected(prev =>
+                    setSelected((prev) =>
                       prev.includes(option.value)
-                        ? prev.filter(item => item !== option.value)
+                        ? prev.filter((item) => item !== option.value)
                         : [...prev, option.value]
                     )
                   }}
@@ -86,13 +87,13 @@ export function MultiSelect({
       {selected.length > 0 && (
         <div className="flex flex-wrap gap-1">
           {selected.map((value) => {
-            const option = options.find(opt => opt.value === value)
+            const option = options.find((opt) => opt.value === value)
             return (
               <Badge key={value} variant="secondary" className="text-xs">
                 {option?.label}
                 <X
                   className="ml-1 h-3 w-3 cursor-pointer"
-                  onClick={() => setSelected(prev => prev.filter(item => item !== value))}
+                  onClick={() => setSelected((prev) => prev.filter((item) => item !== value))}
                 />
               </Badge>
             )
