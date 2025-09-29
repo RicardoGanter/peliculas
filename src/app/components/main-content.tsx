@@ -1,5 +1,3 @@
-'use client'
-
 import { HeroSection } from './hero-section'
 import { Sections } from './sections'
 
