@@ -9,16 +9,18 @@ import { Checkbox } from '@/components/ui/checkbox'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { Skeleton } from '@/components/ui/skeleton'
 
+type BanDuration = '1h' | '24h' | '7d' | '30d' | 'permanent'
+
 interface BanDialogProps {
    isOpen: boolean
    onClose: () => void
-   onConfirm: (duration: string, deleteContent: boolean) => void
+   onConfirm: (duration: BanDuration, deleteContent: boolean) => void
    memberName: string
    isLoading?: boolean
 }
 
 export const BanDialog = ({ isOpen, onClose, onConfirm, memberName, isLoading = false }: BanDialogProps) => {
-  const [duration, setDuration] = useState('permanent')
+  const [duration, setDuration] = useState<BanDuration>('permanent')
   const [deleteContent, setDeleteContent] = useState(false)
 
   const handleConfirm = () => {
@@ -46,7 +48,7 @@ export const BanDialog = ({ isOpen, onClose, onConfirm, memberName, isLoading = 
         <div className="space-y-4">
           <div>
             <label className="text-sm font-medium">Duración del ban</label>
-            <Select value={duration} onValueChange={setDuration}>
+            <Select value={duration} onValueChange={(value) => setDuration(value as BanDuration)}>
               <SelectTrigger className="w-full mt-1">
                 <SelectValue />
               </SelectTrigger>

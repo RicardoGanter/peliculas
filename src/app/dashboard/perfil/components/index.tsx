@@ -1,9 +1,5 @@
 'use client'
 
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
 import { 
   Calendar, 
   Edit, 
@@ -16,6 +12,11 @@ import {
   Award
 } from 'lucide-react'
 import { useRouter } from 'next/navigation'
+
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
+import { Button } from '@/components/ui/button'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
+import { Badge } from '@/components/ui/badge'
 
 interface User {
   id: string
@@ -68,8 +69,8 @@ export function ProfileContent({ user }: ProfileContentProps) {
   }
 
   const getInitials = (name: string | null) => {
-    if (!name) return 'U'
-    return name.split(' ').map(n => n[0]).join('').toUpperCase()
+    if (!name) {return 'U'}
+    return name.split(' ').map((n) => n[0]).join('').toUpperCase()
   }
 
   const renderStars = (rating: number) => {
@@ -82,8 +83,8 @@ export function ProfileContent({ user }: ProfileContentProps) {
             i < Math.floor(safeRating) 
               ? 'fill-chart-1 text-chart-1' 
               : i < safeRating 
-              ? 'fill-chart-1/50 text-chart-1' 
-              : 'text-muted-foreground'
+                ? 'fill-chart-1/50 text-chart-1' 
+                : 'text-muted-foreground'
           }`}
         />
       )
@@ -92,14 +93,14 @@ export function ProfileContent({ user }: ProfileContentProps) {
 
   const getActivityIcon = (type: string) => {
     switch (type) {
-      case 'rating':
-        return <Star className="w-4 h-4 text-chart-1" />
-      case 'comment':
-        return <MessageCircle className="w-4 h-4 text-chart-2" />
-      case 'group':
-        return <Users className="w-4 h-4 text-chart-3" />
-      default:
-        return <Clock className="w-4 h-4 text-muted-foreground" />
+    case 'rating':
+      return <Star className="w-4 h-4 text-chart-1" />
+    case 'comment':
+      return <MessageCircle className="w-4 h-4 text-chart-2" />
+    case 'group':
+      return <Users className="w-4 h-4 text-chart-3" />
+    default:
+      return <Clock className="w-4 h-4 text-muted-foreground" />
     }
   }
 
@@ -109,9 +110,9 @@ export function ProfileContent({ user }: ProfileContentProps) {
       const diffTime = Math.abs(now.getTime() - new Date(date).getTime())
       const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24))
       
-      if (diffDays === 1) return 'hace 1 día'
-      if (diffDays < 7) return `hace ${diffDays} días`
-      if (diffDays < 30) return `hace ${Math.floor(diffDays / 7)} semanas`
+      if (diffDays === 1) {return 'hace 1 día'}
+      if (diffDays < 7) {return `hace ${diffDays} días`}
+      if (diffDays < 30) {return `hace ${Math.floor(diffDays / 7)} semanas`}
       return `hace ${Math.floor(diffDays / 30)} meses`
     } catch {
       return 'Fecha no disponible'
@@ -263,7 +264,7 @@ export function ProfileContent({ user }: ProfileContentProps) {
             <Button 
               variant="ghost" 
               className="w-full mt-4 text-chart-2 hover:text-chart-2/80 hover:bg-chart-2/10"
-              onClick={()=>router.push("/dashboard/grupos/singrupo/crear-pelicula")}
+              onClick={()=>router.push('/dashboard/grupos/singrupo/crear-pelicula')}
             >
               <Film className="w-4 h-4 mr-2" />
               Agregar Nueva Película

@@ -1,5 +1,5 @@
-import { Star } from "lucide-react"
-import { useState } from "react"
+import { Star } from 'lucide-react'
+import { useState } from 'react'
 
 // type Props = { initial?: number }
 
@@ -18,8 +18,8 @@ export const UserPelis = ( ) => {
             transition-transform duration-150
             cursor-pointer
             ${n <= (hover||rating) 
-              ? "fill-primary text-primary scale-120" 
-              : "text-primary "}`}
+          ? 'fill-primary text-primary scale-120' 
+          : 'text-primary '}`}
           onClick={() => setRating(n)}
           onMouseEnter={() => setHover(n)}
           onMouseLeave={() => setHover(0)}

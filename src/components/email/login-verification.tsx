@@ -1,3 +1,5 @@
+import Link from 'next/link'
+
 interface EmailTemplateProps {
   url: string
   host: string
@@ -8,9 +10,9 @@ export function EmailTemplate({ url, host, isNewUser = false }: EmailTemplatePro
   return (
     <div style={{ fontFamily: 'sans-serif', textAlign: 'center' }}>
       <h1>{isNewUser ? `Confirma tu registro en ${host}` : `Inicia sesión en ${host}`}</h1>
-      <a href={url} style={{ /* estilos */ }}>
+      <Link href={url} style={{ /* estilos */ }}>
         {isNewUser ? 'Confirmar registro' : 'Iniciar sesión'}
-      </a>
+      </Link>
       <p style={{ marginTop: 20, fontSize: 12, color: '#666' }}>
         Este enlace expira en 10 minutos.
       </p>

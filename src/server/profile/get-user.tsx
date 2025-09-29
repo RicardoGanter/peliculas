@@ -1,14 +1,14 @@
-"use server"
+'use server'
 
-import { prisma } from "@/lib/prisma"
-import { actionClient } from "@/lib/safe-actions"
-import { auth } from "@/lib/auth"
+import { prisma } from '@/lib/prisma'
+import { actionClient } from '@/lib/safe-actions'
+import { auth } from '@/lib/auth'
 
 export const getUserProfile = actionClient
   .action(async () => {
     const session = await auth()
     if (!session?.user?.id) {
-      throw new Error("Usuario no autenticado")
+      throw new Error('Usuario no autenticado')
     }
     const userId = session.user.id
     try {
@@ -68,7 +68,7 @@ export const getUserProfile = actionClient
         ? ratings.reduce((sum, r) => sum + r.rating, 0) / ratings.length
         : 0
       const favoriteGenres = ['Drama', 'Thriller', 'Sci-Fi']
-      const recentMovies = user.movieRatings.map(mr => ({
+      const recentMovies = user.movieRatings.map((mr) => ({
         id: mr.id,
         title: `Película ${mr.id}`,
         rating: mr.rating,
@@ -76,19 +76,19 @@ export const getUserProfile = actionClient
         totalRatings: Math.floor(Math.random() * 1000) + 100,
       }))
       const recentActivity = [
-        ...user.movieRatings.slice(0, 2).map(mr => ({
+        ...user.movieRatings.slice(0, 2).map((mr) => ({
           id: `rating-${mr.id}`,
           type: 'rating' as const,
           description: `Calificó una película con ${mr.rating} estrellas`,
           date: mr.createdAt,
         })),
-        ...user.comments.slice(0, 2).map(comment => ({
+        ...user.comments.slice(0, 2).map((comment) => ({
           id: `comment-${comment.id}`,
           type: 'comment' as const,
-          description: `Hizo un comentario`,
+          description: 'Hizo un comentario',
           date: comment.createdAt,
         })),
-        ...user.createdGroups.slice(0, 1).map(group => ({
+        ...user.createdGroups.slice(0, 1).map((group) => ({
           id: `group-${group.id}`,
           type: 'group' as const,
           description: `Creó el grupo '${group.name}'`,

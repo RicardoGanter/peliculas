@@ -1,4 +1,4 @@
-import { z } from "zod"
+import { z } from 'zod'
 
 // export const registerSchema = z.object({
 //   email: z.string().email({ message: "Email inválido" }),
@@ -12,8 +12,8 @@ export const registerSchemaForm = z.object({
   confirmPassword: z.string(),
   image: z.string().optional(),
 }).refine((data) => data.password === data.confirmPassword, {
-  message: "Las contraseñas no coinciden",
-  path: ["confirmPassword"],
+  message: 'Las contraseñas no coinciden',
+  path: ['confirmPassword'],
 })
 
 export const registerSchemaApi = z.object({

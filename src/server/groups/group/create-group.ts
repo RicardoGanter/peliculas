@@ -1,36 +1,45 @@
-
-
-// app/actions/create-group.ts
 'use server'
-import { actionClient } from '@/lib/safe-actions'
+
 import { z } from 'zod'
-import { auth } from '@/lib/auth'
-import { prisma } from '@/lib/prisma'
 import bcrypt from 'bcryptjs'
-import { TagName, Role, Tag } from '@/generated/prisma'
 import { revalidatePath } from 'next/cache'
 
+import { actionClient } from '@/lib/safe-actions'
+import { auth } from '@/lib/auth'
+import { prisma } from '@/lib/prisma'
+import { GroupType, Role } from '@/generated/prisma'
+
+
+// Define constants to match Prisma TagName enum
+const TAG_NAMES = ['TERROR', 'ACCION', 'COMEDIA', 'ROMANCE'] as const
+
+type Tag = {
+  id: string
+  name: string
+}
+
 const createGroupSchema = z.object({
-  name: z.string().min(3, "Nombre debe tener al menos 3 caracteres"),
-  title: z.string().min(2, "Título debe tener al menos 2 caracteres"),
-  description: z.string().min(5, "Descripción debe tener al menos 5 caracteres"),
-  password: z.string().min(4, "Contraseña debe tener al menos 4 caracteres"),
+  name: z.string().min(3, 'Nombre debe tener al menos 3 caracteres'),
+  title: z.string().min(2, 'Título debe tener al menos 2 caracteres'),
+  description: z.string().min(5, 'Descripción debe tener al menos 5 caracteres'),
+  password: z.string().min(4, 'Contraseña debe tener al menos 4 caracteres'),
   passwordHint: z.string().optional(),
   backgroundColor: z.string().optional(),
   backgroundImage: z.string().optional(),
-  tags: z.array(z.nativeEnum(TagName)).min(1, "Debe seleccionar al menos un tag"),
+  groupType: z.string().default('NEUTRAL'),
+  tags: z.array(z.enum(TAG_NAMES)).min(1, 'Debe seleccionar al menos un tag'),
 })
 
 export const createGroupAction = actionClient
   .inputSchema(createGroupSchema)
   .action(async ({ parsedInput }) => {
     const session = await auth()
-    if (!session?.user?.email) throw new Error('No autorizado')
+    if (!session?.user?.email) {throw new Error('No autorizado')}
 
     const user = await prisma.user.findUnique({
       where: { email: session.user.email }
     })
-    if (!user) throw new Error('Usuario no encontrado')
+    if (!user) {throw new Error('Usuario no encontrado')}
 
     // Verificar si ya tiene un grupo
     const existingGroup = await prisma.group.findFirst({
@@ -81,12 +90,17 @@ export const createGroupAction = actionClient
           title: true
         }
       })
+      
+      await tx.group.update({
+        where: { id: newGroup.id },
+        data: { groupType: parsedInput.groupType as GroupType }
+      })
 
       await tx.groupMember.create({
         data: {
           userId: user.id,
           groupId: newGroup.id,
-          role: Role.ADMIN
+          role: 'ADMIN' as Role
         }
       })
 
