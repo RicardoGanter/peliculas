@@ -22,24 +22,15 @@ enum TagName {
 enum Role {
   USER
   ADMIN
-} 
+}
 
-// model Group {
-//   id        String   @id @default(auto()) @map("_id") @db.ObjectId
-//   name      String
-//   isPrivate Boolean  @default(true)
-//   creatorId String   @db.ObjectId
-//   createdAt DateTime @default(now())
-//   updatedAt DateTime @updatedAt
-//   tags      String[]
-//   // Relations
-//   creator User          @relation("GroupCreator", fields: [creatorId], references: [id], onDelete: Cascade)
-//   members GroupMember[]
-//   movies  Movie[]
-  
-//   @@map("groups")
-// }
-  
+enum GroupType {
+  NEUTRAL
+  ANARCHIST
+  COMMUNIST
+}
+
+
 model Group {
   id              String      @id @default(auto()) @map("_id") @db.ObjectId
   name            String
@@ -50,6 +41,7 @@ model Group {
   passwordHint    String?
   backgroundColor String?
   backgroundImage String?
+  groupType       GroupType   @default(NEUTRAL)
   creatorId       String      @db.ObjectId
   createdAt       DateTime    @default(now())
   updatedAt       DateTime    @updatedAt
@@ -81,15 +73,17 @@ model GroupTag {
 }
 
 model GroupMember {
-  id       String @id @default(auto()) @map("_id") @db.ObjectId
-  userId   String @db.ObjectId
-  groupId  String @db.ObjectId
-  role     Role   @default(USER)
-  joinedAt DateTime @default(now())
-  
+  id                  String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId              String   @db.ObjectId
+  groupId             String   @db.ObjectId
+  role                Role     @default(USER)
+  joinedAt            DateTime @default(now())
+  bannedUntil         DateTime?
+  isPermanentlyBanned Boolean  @default(false)
+
   user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
   group Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
-  
+
   @@unique([userId, groupId])
   @@map("group_members")
 }
@@ -104,12 +98,13 @@ model Movie {
   publisherId String   @db.ObjectId
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
-  
+
   // Relations
   group    Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
   comments Comment[]
   ratings  MovieRating[]
-  
+  votes    MovieVote[]
+
   @@map("movies")
 }
 
@@ -120,13 +115,28 @@ model MovieRating {
   movieId String @db.ObjectId
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  
+
   // Relations
   user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
   movie Movie @relation(fields: [movieId], references: [id], onDelete: Cascade)
-  
+
   @@unique([userId, movieId])
   @@map("movie_ratings")
+}
+
+model MovieVote {
+  id      String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId  String   @db.ObjectId
+  movieId String   @db.ObjectId
+  type    VoteType // "LIKE" or "DISLIKE"
+  createdAt DateTime @default(now())
+
+  // Relations
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  movie Movie @relation(fields: [movieId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, movieId])
+  @@map("movie_votes")
 }
 
 model UserRating {
@@ -207,6 +217,7 @@ model User {
   createdGroups Group[]   @relation("GroupCreator")
   groupMembers  GroupMember[]
   movieRatings  MovieRating[]
+  movieVotes    MovieVote[]
   givenUserRatings    UserRating[] @relation("RatingGiver")
   receivedUserRatings UserRating[] @relation("RatingReceiver")
   
