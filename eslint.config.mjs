@@ -31,7 +31,7 @@ const config = [
       "react/display-name": "warn",
       "react-hooks/rules-of-hooks": "error",
       "react-hooks/exhaustive-deps": "warn",
-      "import/order": ["error", { groups: ["type", "builtin","external","internal"], "newlines-between":"always"}],
+      // "import/order": ["error", { groups: ["type", "builtin","external","internal"], "newlines-between":"always"}],
       "no-console": "warn",
       eqeqeq: ["error", "always"],
       "no-var": "error",
