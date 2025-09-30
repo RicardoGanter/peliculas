@@ -1,11 +1,16 @@
 import { Suspense } from 'react'
+import { Sparkles, Users, Crown, Zap } from 'lucide-react'
+
 import { Card, CardContent, CardHeader } from '@/components/ui/card'
-import { Sparkles } from 'lucide-react'
 import { getGroupsAction } from '@/server/groups/get-groups'
 import { Skeleton } from '@/components/ui/skeleton'
-import { FilterGroup } from '@/app/dashboard/grupos/components/filter-group'
-import { GroupCards } from '@/app/dashboard/grupos/components/group-cards'
+import { EnhancedFilterGroup } from '@/app/dashboard/grupos/components/enhanced-filter-group'
+import { EnhancedGroupCards } from '@/app/dashboard/grupos/components/enhanced-group-cards'
 import { auth } from '@/lib/auth'
+
+interface PageProps {
+  searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+}
 
 interface GroupWithCreator {
   id: string
@@ -26,30 +31,29 @@ interface GroupWithCreator {
   }
 }
 
-const page = async ({searchParams}:any) => {  
-  const {generos, search} = await searchParams
+const page = async ({ searchParams }: PageProps) => {
+  const searchParamsResolved = await searchParams
+  const generos = typeof searchParamsResolved.generos === 'string' ? searchParamsResolved.generos : undefined
+  const search = typeof searchParamsResolved.search === 'string' ? searchParamsResolved.search : undefined
+  const type = typeof searchParamsResolved.type === 'string' ? searchParamsResolved.type : undefined
+  const pageParam = typeof searchParamsResolved.page === 'string' ? searchParamsResolved.page : undefined
   const session = await auth()
   const groupsData = await getGroupsAction({
-  search: search || undefined,
-  tags: generos || undefined, 
-  page: 1,
-  limit: 10,
-  userId: session?.user.id
-})
+    search: search || undefined,
+    tags: generos || undefined,
+    groupType: type || undefined,
+    page: parseInt(pageParam || '1'),
+    limit: 10,
+    userId: session?.user.id
+  })
   return (
     <div className="container mx-auto px-4 py-8 max-w-7xl">
-      <div className="flex items-center gap-3">
-        <div className="p-2 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg">
-          <Sparkles className="h-6 w-6 text-white" />
-        </div>
-        <div>
-          <h2 className="text-3xl text-primary"> Grupos disponibles </h2>
-          <p className=" text-sm text-foreground">Descubre y únete a comunidades increíbles</p>
-        </div>
+      <div className="flex flex-col items-start mb-4 gap-3">
+        <h2 className="text-3xl text-primary"> Grupos disponibles </h2>
+        <p className=" text-sm text-foreground">Descubre y únete a comunidades increíbles</p>
       </div>
       <div className="mb-8">
-        {/* <GroupFilters searchParams={validatedParams} /> */}
-        <FilterGroup/>
+        <EnhancedFilterGroup currentUserId={session?.user.id} />
       </div>
       <Suspense fallback={
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -72,13 +76,13 @@ const page = async ({searchParams}:any) => {
             </Card>
           ))}
         </div>
-       }>  
-       <GroupCards 
+      }>  
+        <EnhancedGroupCards
           groupsData={groupsData.data}
           currentUserId={session?.user.id}
         />
       </Suspense>
-        {/* <GroupsList searchParams={validatedParams} /> */}
+      {/* <GroupsList searchParams={validatedParams} /> */}
     </div>
   )
 }
