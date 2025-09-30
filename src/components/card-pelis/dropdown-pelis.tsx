@@ -1,15 +1,28 @@
-"use client"
-import { ExternalLink } from "lucide-react";
+'use client'
+import { ExternalLink } from 'lucide-react'
+
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
+} from '@/components/ui/select'
 
-export const renderWatchButton = ({ movieData }: any) => {
- 
+interface WatchLink {
+  url: string
+  platform: string
+}
+
+interface MovieData {
+  watchLinks?: WatchLink[]
+}
+
+export const renderWatchButton = ({ movieData }: { movieData: MovieData }) => {
+  if (!movieData.watchLinks || !Array.isArray(movieData.watchLinks) || movieData.watchLinks.length === 0) {
+    return null
+  }
+
   return (
     <div className="w-full">
       <Select onValueChange={(url) => window.open(url, '_blank')}>
@@ -18,7 +31,7 @@ export const renderWatchButton = ({ movieData }: any) => {
           <SelectValue placeholder="Ver Película" />
         </SelectTrigger>
         <SelectContent>
-          {movieData.watchLinks.map((link: any, i: any) => (
+          {movieData.watchLinks.map((link: WatchLink, i: number) => (
             <SelectItem key={i} value={link.url}>
               {link.platform}
             </SelectItem>
@@ -26,5 +39,5 @@ export const renderWatchButton = ({ movieData }: any) => {
         </SelectContent>
       </Select>
     </div>
-  );
-};
+  )
+}
