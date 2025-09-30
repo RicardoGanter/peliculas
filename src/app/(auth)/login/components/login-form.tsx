@@ -8,10 +8,11 @@ import { signIn } from 'next-auth/react'
 // import { Mail, ArrowRight, Loader2 } from 'lucide-react'
 // import { z } from 'zod'
 import { toast } from 'sonner'
+import { FcGoogle } from 'react-icons/fc'
+
 import { Button } from '@/components/ui/button'
 // import { Input } from '@/components/ui/input'
 // import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form'
-import { FcGoogle } from 'react-icons/fc'
 
 // // Schema de validación
 // const loginSchema = z.object({
