@@ -3,13 +3,21 @@ import { PrismaAdapter } from '@next-auth/prisma-adapter'
 import GoogleProvider from 'next-auth/providers/google'
 
 import { prisma } from '@/lib/prisma'
-// esto funciona pero hay que algun dia mejorarlo, por ahora no xd 
+
+interface UserData {
+  name?: string
+  email?: string
+  image?: string
+  emailVerified?: Date
+}
+
+// esto funciona pero hay que algun dia mejorarlo, por ahora no xd
 function CustomPrismaAdapter() {
   const originalAdapter = PrismaAdapter(prisma)
 
   return {
     ...originalAdapter,
-    createUser: async (data: any) => {
+    createUser: async (data: UserData) => {
       if (!data.name) {data.name = ''} // fuerza valor para name
       return originalAdapter.createUser(data)
     },
