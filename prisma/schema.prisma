@@ -25,23 +25,22 @@ enum Role {
 }
 
 enum GroupType {
-  NEUTRAL
-  ANARCHIST
-  COMMUNIST
+  ABIERTO
+  INDEPENDIENTE
+  COMUNITARIO
 }
 
 
 model Group {
   id              String      @id @default(auto()) @map("_id") @db.ObjectId
   name            String
-  title           String
   description     String
   isPrivate       Boolean     @default(true)
   password        String
   passwordHint    String?
   backgroundColor String?
   backgroundImage String?
-  groupType       GroupType   @default(NEUTRAL)
+  groupType       GroupType   @default(ABIERTO)
   creatorId       String      @db.ObjectId
   createdAt       DateTime    @default(now())
   updatedAt       DateTime    @updatedAt
@@ -50,6 +49,7 @@ model Group {
   members      GroupMember[]
   movies       Movie[]
   groupTags    GroupTag[]
+  invitations  GroupInvitation[]
 
   @@map("groups")
 }
@@ -94,16 +94,19 @@ model Movie {
   description String?
   year        Int?
   imageUrl    String?
+  imageFileId String?  // ImageKit file ID for deletion
+  links       String[]
   groupId     String   @db.ObjectId
   publisherId String   @db.ObjectId
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
   // Relations
-  group    Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
-  comments Comment[]
-  ratings  MovieRating[]
-  votes    MovieVote[]
+  group     Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  publisher User  @relation(fields: [publisherId], references: [id], onDelete: Cascade)
+  comments  Comment[]
+  ratings   MovieRating[]
+  votes     MovieVote[]
 
   @@map("movies")
 }
@@ -196,6 +199,36 @@ enum VoteType {
   DISLIKE
 }
 
+model UserRecommendation {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId         String   @db.ObjectId
+  month          String   // Format: 'YYYY-MM'
+  recommendations Json     // Array of {title: string, description: string}
+  createdAt      DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, month])
+  @@map("user_recommendations")
+}
+
+model GroupInvitation {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  email       String
+  groupId     String   @db.ObjectId
+  token       String   @unique
+  message     String?
+  expiresAt   DateTime
+  invitedById String   @db.ObjectId
+  createdAt   DateTime @default(now())
+  usedAt      DateTime?
+
+  group     Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  invitedBy User  @relation("GroupInvitationsSent", fields: [invitedById], references: [id], onDelete: Cascade)
+
+  @@map("group_invitations")
+}
+
 // NextAuth.js models
 
 
@@ -220,7 +253,10 @@ model User {
   movieVotes    MovieVote[]
   givenUserRatings    UserRating[] @relation("RatingGiver")
   receivedUserRatings UserRating[] @relation("RatingReceiver")
-  
+  userRecommendations UserRecommendation[]
+  publishedMovies Movie[]
+  sentInvitations GroupInvitation[] @relation("GroupInvitationsSent")
+
   @@map("users")
 }
 model Account {
