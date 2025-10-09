@@ -29,7 +29,7 @@ const architects = Architects_Daughter({ weight: '400', subsets: ['latin']  })
 const firaCode = Fira_Code({ weight: '400', subsets: ['latin']  })
 
 export const metadata: Metadata = {
-  title: 'MoviePlatform - Comparte tus películas favoritas',
+  title: 'PelisApp - Comparte tus películas favoritas',
   description: 'Una plataforma para compartir y descubrir películas con amigos',
 }
 
