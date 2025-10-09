@@ -66,7 +66,6 @@ export const getGroupDetailsAction = actionClient
     const result = {
       id: group.id,
       name: group.name,
-      title: group.title,
       description: group.description,
       isPrivate: group.isPrivate,
       password: group.password,

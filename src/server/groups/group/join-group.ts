@@ -77,6 +77,6 @@ export const joinGroupAction = actionClient
       }
     })
 
-    revalidatePath('/dashboard/grupos')
+    revalidatePath('/aplicacion/grupos')
     return { success: true, message: 'Te has unido al grupo exitosamente' }
   })

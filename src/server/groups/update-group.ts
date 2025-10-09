@@ -11,7 +11,6 @@ const GROUP_TYPES = ['NEUTRAL', 'ANARCHIST', 'COMMUNIST'] as const
 const updateGroupSchema = z.object({
   groupId: z.string(),
   name: z.string().min(1, 'El nombre es requerido'),
-  title: z.string().optional(),
   description: z.string().optional(),
   isPrivate: z.boolean(),
   password: z.string().optional(),

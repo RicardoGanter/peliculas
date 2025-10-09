@@ -34,7 +34,32 @@ export const deleteGroupAction = actionClient
     if (group.creatorId !== user.id) {throw new Error('No autorizado')}
     if (group.name !== name) {throw new Error('Nombre no coincide')}
 
+    // Delete all comments in the group first to avoid relation issues
+    // First, orphan all replies by setting parentId to null
+    await prisma.comment.updateMany({
+      where: {
+        movie: {
+          groupId
+        },
+        parentId: {
+          not: null
+        }
+      },
+      data: {
+        parentId: null
+      }
+    })
+
+    // Then delete all comments
+    await prisma.comment.deleteMany({
+      where: {
+        movie: {
+          groupId
+        }
+      }
+    })
+
     await prisma.group.delete({ where: { id: groupId } })
-    revalidatePath('/dashboard/grupos')
-    revalidatePath('/dashboard/mis-grupos')
+    revalidatePath('/aplicacion/grupos')
+    revalidatePath('/aplicacion/mis-grupos')
   })

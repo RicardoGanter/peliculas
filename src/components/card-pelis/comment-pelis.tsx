@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect, useCallback } from 'react'
-import { ThumbsUp, ThumbsDown, Reply, MessageCircle, Send } from 'lucide-react'
+import { ThumbsUp, ThumbsDown, Reply, MessageCircle, Send, ChevronDown, ChevronUp } from 'lucide-react'
 import { toast } from 'sonner'
 import { useTransition } from 'react'
 
@@ -45,8 +45,8 @@ interface CommentsProps {
   open: boolean
   onOpenChange: (open: boolean) => void
   movieId: string
-  groupId: string
-  userId: string
+  groupId?: string
+  userId?: string
 }
 
 interface ApiComment {
@@ -73,6 +73,7 @@ interface ApiReply {
 function CommentItem({ comment, onReply, onVote, level = 0 }: CommentItemProps) {
   const [showReplyForm, setShowReplyForm] = useState(false)
   const [replyContent, setReplyContent] = useState('')
+  const [showReplies, setShowReplies] = useState(false)
 
   const handleReply = () => {
     if (replyContent.trim() && comment.id) {
@@ -148,57 +149,43 @@ function CommentItem({ comment, onReply, onVote, level = 0 }: CommentItemProps) 
                 <ThumbsDown className="w-3 h-3" />
                 <span className="text-xs">{comment.voteCounts?.dislikes || comment.dislikes || 0}</span>
               </Button>
+              {level === 0 && comment.replies && comment.replies.length > 0 && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => {
+                    const newShow = !showReplies
+                    setShowReplies(newShow)
+                    if (newShow) {
+                      setShowReplyForm(true)
+                    } else {
+                      setShowReplyForm(false)
+                    }
+                  }}
+                  className="flex items-center gap-1 px-2 py-1 h-8 text-gray-400 hover:text-gray-300 hover:bg-gray-900/20"
+                >
+                  {showReplies ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
+                  <span className="text-xs">{showReplies ? `Ocultar respuestas ${comment.replies?.length || 0}` : `Ver respuestas ${comment.replies?.length || 0}`}</span>
+                </Button>
+              )}
             </div>
             {level === 0 && (
               <Button
                 variant="ghost"
                 size="sm"
                 onClick={() => setShowReplyForm(!showReplyForm)}
-                className="flex items-center gap-1 px-2 py-1 h-8 text-purple-400 hover:text-purple-300 hover:bg-purple-900/20"
+                className="flex items-center px-2 py-1 h-8 text-purple-400 hover:text-purple-300 hover:bg-purple-900/20"
               >
                 <Reply className="w-3 h-3" />
-                <span className="text-xs">Responder</span>
               </Button>
             )}
           </div>
 
-          {showReplyForm && (
-            <div className="mt-2 space-y-2">
-              <Textarea
-                placeholder="Escribe tu respuesta..."
-                value={replyContent}
-                onChange={(e) => setReplyContent(e.target.value)}
-                className="min-h-[60px] bg-gray-700 border-gray-600 text-white placeholder:text-gray-400 focus:border-purple-500 text-sm"
-              />
-              <div className="flex gap-2">
-                <Button
-                  onClick={handleReply}
-                  size="sm"
-                  className="bg-purple-600 hover:bg-purple-700 h-8 px-3"
-                  disabled={!replyContent.trim()}
-                >
-                  <Send className="w-3 h-3 mr-1" />
-                  <span className="text-xs">Responder</span>
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => {
-                    setShowReplyForm(false)
-                    setReplyContent('')
-                  }}
-                  className="border-gray-600 text-gray-300 hover:bg-gray-700 h-8 px-3"
-                >
-                  <span className="text-xs">Cancelar</span>
-                </Button>
-              </div>
-            </div>
-          )}
         </CardContent>
       </Card>
 
       {/* Render replies */}
-      {comment.replies &&
+      {showReplies && comment.replies &&
         comment.replies.map((reply, index) => (
           <CommentItem
             key={reply.id || index}
@@ -208,6 +195,31 @@ function CommentItem({ comment, onReply, onVote, level = 0 }: CommentItemProps) 
             level={level + 1}
           />
         ))}
+
+      {showReplyForm && (
+        <div className="mt-2 ml-4 space-y-2">
+          <Textarea
+            placeholder={`Responde a ${comment.user}...`}
+            value={replyContent}
+            onChange={(e) => setReplyContent(e.target.value)}
+            maxLength={500}
+            className="min-h-[60px] max-h-32 bg-gray-700 border-gray-600 text-white placeholder:text-gray-400 focus:border-purple-500 text-sm resize-none overflow-y-auto"
+          />
+          <div className="flex justify-between items-center">
+            <div className="text-xs text-gray-400">
+              {replyContent.length}/500
+            </div>
+            <Button
+              onClick={handleReply}
+              variant="ghost"
+              size="sm"
+              disabled={!replyContent.trim()}
+            >
+              <Send className="w-3 h-3" />
+            </Button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
@@ -217,7 +229,7 @@ export const Comments = ({ movieData, open, onOpenChange, movieId, groupId, user
   const [loading, setLoading] = useState(false)
 
   const loadComments = useCallback(async () => {
-    if (!movieId || !groupId) {return}
+    if (!movieId || !groupId || !userId) {return}
 
     setLoading(true)
     try {
@@ -264,16 +276,16 @@ export const Comments = ({ movieData, open, onOpenChange, movieId, groupId, user
 
   // Cargar comentarios cuando se abre el sheet
   useEffect(() => {
-    if (open && movieId && groupId) {
+    if (open && movieId && groupId && userId) {
       loadComments()
     }
-  }, [open, movieId, groupId, loadComments])
+  }, [open, movieId, groupId, userId, loadComments])
 
   const [newComment, setNewComment] = useState('')
   const [isPending, startTransition] = useTransition()
 
   const handleAddComment = async () => {
-    if (!newComment.trim() || !movieId || !groupId) {return}
+    if (!newComment.trim() || !movieId || !groupId || !userId) {return}
     startTransition(async () => {
       try {
         const result = await createCommentAction({
@@ -295,7 +307,7 @@ export const Comments = ({ movieData, open, onOpenChange, movieId, groupId, user
   }
 
   const handleReply = async (commentId: string | number, content: string) => {
-    if (!movieId || !groupId) {return}
+    if (!movieId || !groupId || !userId) {return}
 
     startTransition(async () => {
       try {
@@ -341,7 +353,7 @@ export const Comments = ({ movieData, open, onOpenChange, movieId, groupId, user
   }
 
   const handleVote = async (commentId: string | number, voteType: 'like' | 'dislike') => {
-    if (!movieId || !groupId) {return}
+    if (!movieId || !groupId || !userId) {return}
 
     startTransition(async () => {
       try {
@@ -391,8 +403,8 @@ export const Comments = ({ movieData, open, onOpenChange, movieId, groupId, user
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side="right" className="h-full w-full max-w-2xl flex flex-col bg-gray-900 p-0">
-        <SheetHeader className="px-6 py-4 border-b border-gray-700">
+      <SheetContent side='right' >
+        <SheetHeader className="px-6 py-4 border-b border-primary">
           <SheetTitle className="text-purple-300">{movieData.title}</SheetTitle>
         </SheetHeader>
 
@@ -425,22 +437,27 @@ export const Comments = ({ movieData, open, onOpenChange, movieId, groupId, user
         </div>
 
         {/* Fixed textarea at bottom - compact design */}
-        <div className="border-t border-gray-700 bg-gray-900 p-3">
+        <div className="border-t border-primary bg-gray-900 p-3">
           <Textarea
             placeholder="¡Comparte tu opinión! 🎬"
             value={newComment}
             onChange={(e) => setNewComment(e.target.value)}
-            className="min-h-[80px] mb-3 text-sm resize-none"
+            maxLength={500}
+            className="min-h-[80px] max-h-32 mb-2 text-sm resize-none border-primary overflow-y-auto"
           />
-          <Button
-            variant="default"
-            className="w-full h-9"
-            onClick={handleAddComment}
-            disabled={!newComment.trim() || isPending}
-          >
-            <MessageCircle className="w-4 h-4 mr-2" />
-            <span className="text-sm">{isPending ? 'Comentando...' : 'Comentar'}</span>
-          </Button>
+          <div className="flex justify-between items-center">
+            <div className="text-xs text-gray-400">
+              {newComment.length}/500
+            </div>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={handleAddComment}
+              disabled={!newComment.trim() || isPending}
+            >
+              <Send className="w-3 h-3" />
+            </Button>
+          </div>
         </div>
       </SheetContent>
     </Sheet>

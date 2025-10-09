@@ -20,14 +20,13 @@ type Tag = {
 
 const createGroupSchema = z.object({
   name: z.string().min(3, 'Nombre debe tener al menos 3 caracteres'),
-  title: z.string().min(2, 'Título debe tener al menos 2 caracteres'),
   description: z.string().min(5, 'Descripción debe tener al menos 5 caracteres'),
-  password: z.string().min(4, 'Contraseña debe tener al menos 4 caracteres'),
+  password: z.string().min(1, 'Contraseña debe tener al menos 4 caracteres'),
   passwordHint: z.string().optional(),
   backgroundColor: z.string().optional(),
   backgroundImage: z.string().optional(),
   groupType: z.string().default('NEUTRAL'),
-  tags: z.array(z.enum(TAG_NAMES)).min(1, 'Debe seleccionar al menos un tag'),
+  tags: z.array(z.enum(TAG_NAMES)).optional(),
 })
 
 export const createGroupAction = actionClient
@@ -39,7 +38,9 @@ export const createGroupAction = actionClient
     const user = await prisma.user.findUnique({
       where: { email: session.user.email }
     })
-    if (!user) {throw new Error('Usuario no encontrado')}
+    if (!user) {
+      throw new Error('Usuario no encontrado')
+    }
 
     // Verificar si ya tiene un grupo
     const existingGroup = await prisma.group.findFirst({
@@ -51,43 +52,60 @@ export const createGroupAction = actionClient
 
     const hashedPassword = await bcrypt.hash(parsedInput.password, 10)
 
-    // Crear tags si no existen
+    // Crear tags si no existen (solo si se proporcionaron)
     const tagRecords: Tag[] = []
-    for (const tagName of parsedInput.tags) {
-      let tag = await prisma.tag.findFirst({
-        where: { name: tagName }
-      })
-      
-      if (!tag) {
-        tag = await prisma.tag.create({
-          data: { name: tagName }
+    if (parsedInput.tags && parsedInput.tags.length > 0) {
+      for (const tagName of parsedInput.tags) {
+        let tag = await prisma.tag.findFirst({
+          where: { name: tagName }
         })
+
+        if (!tag) {
+          tag = await prisma.tag.create({
+            data: { name: tagName }
+          })
+        }
+
+        tagRecords.push(tag)
       }
-      
-      tagRecords.push(tag)
     }
 
+    console.log('Parsed input for group creation:', parsedInput)
+    console.log('Hashed password length:', hashedPassword.length)
+
     const result = await prisma.$transaction(async (tx) => {
+      const groupData: {
+        name: string
+        description: string
+        password: string
+        passwordHint?: string
+        backgroundColor?: string
+        backgroundImage?: string
+        creatorId: string
+        groupTags?: { create: { tag: { connect: { id: string } } }[] }
+      } = {
+        name: parsedInput.name,
+        description: parsedInput.description,
+        password: hashedPassword,
+        passwordHint: parsedInput.passwordHint,
+        backgroundColor: parsedInput.backgroundColor,
+        backgroundImage: parsedInput.backgroundImage,
+        creatorId: user.id
+      }
+      if (tagRecords.length > 0) {
+        groupData.groupTags = {
+          create: tagRecords.map((tag) => ({
+            tag: { connect: { id: tag.id } }
+          }))
+        }
+      }
+      console.log('Group data being passed to prisma.group.create:', groupData)
+
       const newGroup = await tx.group.create({
-        data: {
-          name: parsedInput.name,
-          title: parsedInput.title,
-          description: parsedInput.description,
-          password: hashedPassword,
-          passwordHint: parsedInput.passwordHint,
-          backgroundColor: parsedInput.backgroundColor,
-          backgroundImage: parsedInput.backgroundImage,
-          creatorId: user.id,
-          groupTags: {
-            create: tagRecords.map((tag) => ({
-              tag: { connect: { id: tag.id } }
-            }))
-          }
-        },
+        data: groupData,
         select: {
           id: true,
-          name: true,
-          title: true
+          name: true
         }
       })
       
@@ -106,6 +124,6 @@ export const createGroupAction = actionClient
 
       return newGroup
     })
-    revalidatePath('/dashboard/grupos')
+    revalidatePath('/aplicacion/grupos')
     return result
   })

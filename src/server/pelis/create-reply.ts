@@ -15,6 +15,10 @@ export async function createReplyAction({
   userId: string
   content: string
 }) {
+  if (content.length > 500) {
+    throw new Error('La respuesta no puede exceder 500 caracteres')
+  }
+
   // Verificar que el usuario sea miembro del grupo
   const membership = await prisma.groupMember.findUnique({
     where: {

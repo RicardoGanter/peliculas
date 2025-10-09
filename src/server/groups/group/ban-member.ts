@@ -125,7 +125,7 @@ export const banMemberAction = actionClient
       } as Prisma.GroupMemberUncheckedCreateInput
     })
 
-    revalidatePath(`/dashboard/mis-grupos/${groupId}/manage`)
+    revalidatePath(`/aplicacion/mis-grupos/${groupId}/manage`)
     return {
       success: true,
       message: isPermanentlyBanned ? 'Miembro baneado permanentemente' : `Miembro baneado hasta ${bannedUntil?.toISOString()}`

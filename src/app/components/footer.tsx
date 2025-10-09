@@ -32,12 +32,11 @@ export const Footer = () => {
               © 2025 FilmQuest - Proyecto Portfolio de Desarrollo Full-Stack
             </p>
             <div className="flex items-center space-x-4">
-              <Button variant="ghost" size="sm" asChild>
+              <Button variant="secondary" size="sm" asChild>
                 <Link
                   href="https://github.com/RicardoGanter"
                   target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center space-x-2 text-muted-foreground hover:text-primary transition-colors"
+                  rel="noopener noreferrer" 
                 >
                   <Github className="w-4 h-4" />
                   <span>GitHub</span>

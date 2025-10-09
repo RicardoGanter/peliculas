@@ -41,6 +41,6 @@ export const leaveGroupAction = actionClient
       throw new Error('No eres miembro de este grupo')
     }
 
-    revalidatePath('/dashboard/grupos')
+    revalidatePath('/aplicacion/grupos')
     return { success: true, message: 'Has abandonado el grupo exitosamente' }
   })

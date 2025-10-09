@@ -29,6 +29,13 @@ export const getUserProfile = actionClient
               givenUserRatings: true,
             },
           },
+          comments: {
+            select: {
+              id: true,
+              createdAt: true,
+              likes: true,
+            },
+          },
           movieRatings: {
             orderBy: { createdAt: 'desc' },
             take: 5,
@@ -60,6 +67,14 @@ export const getUserProfile = actionClient
       if (!user) {
         throw new Error('Usuario no encontrado')
       }
+
+      // Calculate received likes from all user's comments
+      const receivedLikesResult = await prisma.comment.aggregate({
+        where: { authorId: userId },
+        _sum: { likes: true }
+      })
+      const receivedLikes = receivedLikesResult._sum.likes || 0
+
       const ratings = await prisma.movieRating.findMany({
         where: { userId },
         select: { rating: true },
@@ -102,6 +117,7 @@ export const getUserProfile = actionClient
         favoriteGenres,
         recentMovies,
         recentActivity,
+        receivedLikes,
       }
     } catch (error) {
       console.error('Error fetching user profile:', error)

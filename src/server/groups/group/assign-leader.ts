@@ -48,6 +48,6 @@ export const assignLeaderAction = actionClient
       data: { creatorId: newLeaderId }
     })
 
-    revalidatePath(`/dashboard/mis-grupos/${groupId}/manage`)
+    revalidatePath(`/aplicacion/mis-grupos/${groupId}/manage`)
     return { success: true, message: 'Nuevo líder asignado exitosamente' }
   })

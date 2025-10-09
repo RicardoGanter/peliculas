@@ -1,5 +1,4 @@
 import * as React from 'react'
-
 import { cn } from '@/lib/utils'
 
 function Card({ className, ...props }: React.ComponentProps<'div'>) {
@@ -7,7 +6,7 @@ function Card({ className, ...props }: React.ComponentProps<'div'>) {
     <div
       data-slot="card"
       className={cn(
-        'bg-card text-card-foreground flex flex-col gap-6 rounded-xl   py-6 shadow-sm',
+        'bg-card/50 backdrop-blur-xl text-card-foreground flex flex-col gap-6 rounded-2xl py-6 shadow-[inset_0_1px_12px_rgba(168,85,247,0.08),inset_0_-1px_12px_rgba(168,85,247,0.12)] border border-primary/20 hover:border-primary/40 hover:bg-card/60 hover:shadow-[inset_0_1px_15px_rgba(168,85,247,0.12),inset_0_-1px_15px_rgba(168,85,247,0.18)] transition-all duration-500 relative overflow-hidden group',
         className
       )}
       {...props}
@@ -32,7 +31,7 @@ function CardTitle({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="card-title"
-      className={cn('leading-none font-semibold', className)}
+      className={cn('leading-none font-bold text-lg', className)}
       {...props}
     />
   )
@@ -42,7 +41,7 @@ function CardDescription({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="card-description"
-      className={cn('text-muted-foreground text-sm', className)}
+      className={cn('text-muted-foreground text-sm leading-relaxed', className)}
       {...props}
     />
   )

@@ -9,7 +9,7 @@ const layout = async({
 }) =>  {
   const session = await getServerSession(authOptions)
   if (session) {
-    return redirect('/applicacion')
+    return redirect('/aplicacion')
   }
   return (
     <div className="h-screen my-auto flex flex-col items-center justify-center">

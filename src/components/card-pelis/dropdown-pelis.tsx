@@ -15,6 +15,7 @@ interface WatchLink {
 }
 
 interface MovieData {
+  description?: string;
   watchLinks?: WatchLink[]
 }
 

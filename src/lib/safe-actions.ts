@@ -15,7 +15,7 @@ export const privateActionClient = createSafeActionClient()
   .use(async () => {
     // Obtenemos la sesión del servidor
     const session = await auth()
-   
+
     if (!session?.user?.email) {
       throw new Error('No autorizado: No se encontró sesión activa')
     }

@@ -18,7 +18,10 @@ function CustomPrismaAdapter() {
   return {
     ...originalAdapter,
     createUser: async (data: UserData) => {
-      if (!data.name) {data.name = ''} // fuerza valor para name
+      // Si no hay name, usar el email como nombre temporal
+      if (!data.name) {
+        data.name = data.email?.split('@')[0] || 'Usuario'
+      }
       return originalAdapter.createUser(data)
     },
   }
@@ -32,15 +35,72 @@ export const authOptions: NextAuthOptions = {
       clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
     }),
   ],
-  session: { strategy: 'jwt', maxAge: 30 * 24 * 60 * 60 }, // 30 días
-  pages: { signIn: '/login' },
+  session: { strategy: 'database', maxAge: 7 * 24 * 60 * 60 }, // 7 días, usar database para reducir cookies
+  pages: { signIn: '/' },
   callbacks: {
     async signIn({ user, account, profile, email, credentials }) {
-      // Permitir el registro automático
+      // Manejar cambios en el perfil OAuth (como cambio de imagen)
+      if (account?.provider === 'google' && user.email) {
+        try {
+          // Buscar si ya existe un usuario con este email
+          const existingUser = await prisma.user.findUnique({
+            where: { email: user.email },
+            include: { accounts: true }
+          })
+
+          if (existingUser) {
+            // Actualizar el name si viene de Google y no está establecido
+            if (user.name && !existingUser.name) {
+              await prisma.user.update({
+                where: { id: existingUser.id },
+                data: { name: user.name }
+              })
+            }
+
+            // Verificar si ya tiene una cuenta Google
+            const existingAccount = existingUser.accounts.find(
+              (acc) => acc.provider === 'google'
+            )
+
+            if (existingAccount) {
+              // Actualizar el providerAccountId si cambió (ej: cambio de imagen)
+              if (existingAccount.providerAccountId !== account.providerAccountId) {
+                await prisma.account.update({
+                  where: { id: existingAccount.id },
+                  data: { providerAccountId: account.providerAccountId }
+                })
+              }
+            } else {
+              // Crear la cuenta Google faltante
+              await prisma.account.create({
+                data: {
+                  userId: existingUser.id,
+                  type: account.type,
+                  provider: account.provider,
+                  providerAccountId: account.providerAccountId,
+                  access_token: account.access_token,
+                  expires_at: account.expires_at,
+                  token_type: account.token_type,
+                  scope: account.scope,
+                  id_token: account.id_token,
+                  session_state: account.session_state
+                }
+              })
+            }
+          }
+        } catch (error) {
+          console.error('Error updating OAuth account:', error)
+          // No bloquear el login por errores de actualización
+        }
+      }
+
       return true
     },
-    async session({ session, token }) {
-      if (session.user && token.sub) {session.user.id = token.sub}
+    async session({ session, user }) {
+      // Con estrategia database, user.id viene directamente de la DB
+      if (session.user && user?.id) {
+        session.user.id = user.id
+      }
       return session
     },
   },

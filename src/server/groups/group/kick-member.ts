@@ -55,6 +55,6 @@ export const kickMemberAction = actionClient
       }
     })
 
-    revalidatePath(`/dashboard/mis-grupos/${groupId}/manage`)
+    revalidatePath(`/aplicacion/mis-grupos/${groupId}/manage`)
     return 'Miembro expulsado exitosamente'
   })

@@ -157,8 +157,26 @@ export const getMoviesAction = actionClient
     // Traer películas sin comentarios (para mejor rendimiento)
     const movies = await prisma.movie.findMany({
       where: { groupId },
-      include: {
-        ratings: true,
+      select: {
+        id: true,
+        title: true,
+        description: true,
+        year: true,
+        imageUrl: true,
+        links: true,
+        publisherId: true,
+        publisher: {
+          select: {
+            name: true
+          }
+        },
+        createdAt: true,
+        ratings: {
+          select: {
+            rating: true,
+            userId: true
+          }
+        },
         votes: {
           where: { userId: session.user.id },
           select: { type: true }

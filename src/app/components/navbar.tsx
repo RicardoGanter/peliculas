@@ -4,11 +4,13 @@ import { motion } from 'framer-motion'
 import { useEffect, useState } from 'react'
 
 import { RedirectButton } from './redirectButton'
+import { Logo } from '@/components/ui/logo'
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
+import { Button } from '@/components/ui/button'
 
 export const Navbar = () => {
   const [headerVisible, setHeaderVisible] = useState(true)
   const [lastScrollY, setLastScrollY] = useState(0)
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,7 +27,7 @@ export const Navbar = () => {
     <motion.header
       animate={{ y: headerVisible ? 0 : '-100%' }}
       transition={{ duration: 0.3, ease: 'easeInOut' }}
-      className="sticky top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-xl border-b border-border/50 shadow-lg"
+      className="sticky top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-xl shadow-lg "
     >
       <div className="max-w-7xl mx-auto px-6 md:px-16">
         <div className="flex items-center justify-between py-3">
@@ -33,11 +35,9 @@ export const Navbar = () => {
           <motion.div
             whileHover={{ scale: 1.05 }}
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="font-bold text-2xl text-foreground tracking-wider cursor-pointer"
+            className="cursor-pointer"
           >
-            <span className="text-primary">
-              FILMQUEST
-            </span>
+            <Logo />
           </motion.div>
 
           {/* Desktop Navigation */}
@@ -76,39 +76,61 @@ export const Navbar = () => {
           </div>
 
           {/* Mobile Menu Button */}
-          <motion.button
-            whileTap={{ scale: 0.95 }}
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg bg-card/50 hover:bg-card/70 transition-colors"
-          >
-            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={mobileMenuOpen ? 'M6 18L18 6M6 6l12 12' : 'M4 6h16M4 12h16M4 18h16'} />
-            </svg>
-          </motion.button>
-        </div>
-
-        {/* Mobile Menu */}
-        <motion.div
-          initial={false}
-          animate={{ height: mobileMenuOpen ? 'auto' : 0, opacity: mobileMenuOpen ? 1 : 0 }}
-          transition={{ duration: 0.3 }}
-          className="md:hidden overflow-hidden"
-        >
-          <div className="py-4 space-y-4">
-            {navItems.map((item) => (
-              <a
-                key={item}
-                href="#"
-                className="block text-foreground hover:text-primary transition-colors duration-200 font-medium py-2"
+          <Sheet>
+            <SheetTrigger asChild>
+              <motion.button
+                whileTap={{ scale: 0.95 }}
+                className="md:hidden p-2 rounded-lg bg-card/50 hover:bg-card/70 transition-colors text-primary-foreground"
               >
-                {item}
-              </a>
-            ))}
-            <div className="pt-4 border-t border-border/50">
-              <RedirectButton />
-            </div>
-          </div>
-        </motion.div>
+                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              </motion.button>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-80 overflow-y-auto">
+              <SheetHeader>
+                <SheetTitle className="sr-only">Menú de navegación</SheetTitle>
+              </SheetHeader>
+              <div className="flex flex-col h-full">
+                {/* Logo */}
+                <div className="mb-6">
+                  <Logo />
+                </div>
+
+                {/* Navigation */}
+                <div className="space-y-4 flex-1">
+                  {navItems.map((item) => (
+                    <a
+                      key={item}
+                      href={item === 'Inicio' ? '#' : `#${item.toLowerCase()}`}
+                      onClick={(e) => {
+                        if (item === 'Inicio') {
+                          e.preventDefault()
+                          window.scrollTo({ top: 0, behavior: 'smooth' })
+                        } else {
+                          e.preventDefault()
+                          const sectionId = item.toLowerCase()
+                          const element = document.getElementById(sectionId)
+                          if (element) {
+                            element.scrollIntoView({ behavior: 'smooth' })
+                          }
+                        }
+                      }}
+                      className="block text-primary-foreground font-medium py-2"
+                    >
+                      {item}
+                    </a>
+                  ))}
+                </div>
+
+                {/* CTA */}
+                <div className="border-t border-border/50 pt-4">
+                  <RedirectButton />
+                </div>
+              </div>
+            </SheetContent>
+          </Sheet>
+        </div>
       </div>
     </motion.header>
   )

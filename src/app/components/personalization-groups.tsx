@@ -1,101 +1,218 @@
 'use client'
 
 import React, { useState } from 'react'
+import { Lock, Users, User, Calendar, Crown, Shield, Film } from 'lucide-react'
+import { Badge } from '@/components/ui/badge'
+import { Input } from '@/components/ui/input'
+import { Textarea } from '@/components/ui/textarea'
+import { Button } from '@/components/ui/button'
 
 export const PersonalizationGroups = () => {
-  const [selectedGroupAvatar, setSelectedGroupAvatar] = useState('🎬')
-  const [selectedGroupBanner, setSelectedGroupBanner] = useState('cinema')
+  const [groupName, setGroupName] = useState('Cinéfilos Nocturnos')
+  const [groupDescription, setGroupDescription] = useState('Grupo para compartir y discutir películas de culto y clásicos del cine.')
+  const [backgroundColor, setBackgroundColor] = useState('#1e293b')
+  const [isPrivate, setIsPrivate] = useState(false)
 
-  const groupAvatars = ['🎬', '🎭', '🍿', '🎪', '🎨', '🌟', '🎯']
-  const groupBanners = [
-    { id: 'cinema', name: 'Cine Clásico', gradient: 'from-purple-600 to-blue-600', emoji: '🎬' },
-    { id: 'action', name: 'Acción', gradient: 'from-red-600 to-orange-600', emoji: '💥' },
-    { id: 'horror', name: 'Terror', gradient: 'from-gray-800 to-black', emoji: '👻' },
-    { id: 'comedy', name: 'Comedia', gradient: 'from-yellow-400 to-orange-400', emoji: '😂' },
-    { id: 'drama', name: 'Drama', gradient: 'from-indigo-600 to-purple-600', emoji: '🎭' },
-    { id: 'scifi', name: 'Sci-Fi', gradient: 'from-cyan-500 to-blue-500', emoji: '🚀' }
+  // Mock data similar to the enhanced group cards
+  const mockGroup = {
+    id: 'mock-group-1',
+    name: groupName,
+    description: groupDescription,
+    groupType: 'COMUNITARIO' as const,
+    backgroundColor: backgroundColor,
+    isPrivate: isPrivate,
+    creator: { id: 'mock-creator', name: 'CineMaster Pro' },
+    members: Array(15).fill({ userId: 'mock' }), // 15 members
+    groupTags: [
+      { tag: { name: 'Clásicos' } },
+      { tag: { name: 'Culto' } },
+      { tag: { name: 'Discusión' } }
+    ],
+    _count: {
+      members: 15,
+      movies: 47
+    },
+    createdAt: new Date().toISOString()
+  }
+
+  const groupTypeConfig = {
+    COMUNITARIO: {
+      icon: <Crown className="w-5 h-5" />,
+      label: 'Comunitario',
+      color: 'bg-green-500',
+      bgColor: 'from-green-50 to-green-100',
+      borderColor: 'border-green-200',
+      textColor: 'text-green-700'
+    }
+  }
+
+  const typeConfig = groupTypeConfig[mockGroup.groupType]
+
+  const formatDate = (dateString: string) => {
+    return new Date(dateString).toLocaleDateString('es-ES', {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric'
+    })
+  }
+
+  const colorOptions = [
+    '#1e293b', // slate-800
+    '#7c2d12', // orange-900
+    '#4c1d95', // violet-900
+    '#064e3b', // emerald-900
+    '#312e81', // indigo-900
+    '#7c3aed', // violet-600
+    '#dc2626', // red-600
+    '#059669', // emerald-600
   ]
 
   return (
     <div className="space-y-6">
       <h3 className="text-2xl font-semibold text-center text-[var(--color-foreground)]">Vista Previa - Grupos</h3>
-      {/* Group Preview */}
-      <div className="relative">
-        <div className="relative w-full h-48 rounded-3xl overflow-hidden shadow-2xl border-4 border-[var(--color-primary)]">
-          {/* Group Banner */}
-          <div className={`absolute inset-0 bg-gradient-to-r ${groupBanners.find((b) => b.id === selectedGroupBanner)?.gradient || 'from-purple-600 to-blue-600'}`} />
-          <div className="absolute inset-0 bg-black/30" />
-          {/* Group Avatar */}
-          <div className="absolute top-4 left-4 w-16 h-16 bg-white/20 backdrop-blur-lg rounded-full border-4 border-white/50 flex items-center justify-center">
-            <span className="text-3xl">{selectedGroupAvatar}</span>
-          </div>
-          {/* Group Info */}
-          <div className="absolute bottom-4 left-4 right-4">
-            <h3 className="text-xl font-bold text-white mb-1">Grupo de Cine</h3>
-            <p className="text-white/80 text-sm">Comparte tus películas favoritas con amigos</p>
-            <div className="flex items-center space-x-2 mt-2">
-              <div className="flex -space-x-2">
-                {[...Array(3)].map((_, i) => (
-                  <div key={i} className="w-6 h-6 bg-white/30 rounded-full border-2 border-white/50" />
-                ))}
+      <div className="flex justify-center">
+        <div className="group relative max-w-md">
+          {/* Tarjeta principal con forma moderna */}
+          <div
+            className={`relative overflow-hidden rounded-xl bg-card hover:bg-card/95 transition-all duration-300 hover:shadow-lg hover:shadow-${typeConfig.color}/15 ${mockGroup.backgroundColor ? 'border-t-4' : typeConfig.borderColor}`}
+            style={mockGroup.backgroundColor ? { borderTopColor: mockGroup.backgroundColor } : {}}
+          >
+            {/* Header decorativo con color del tipo de grupo */}
+            <div
+              className={`h-8 ${mockGroup.backgroundColor ? '' : `bg-gradient-to-r ${typeConfig.bgColor}`}`}
+              style={mockGroup.backgroundColor ? { backgroundColor: mockGroup.backgroundColor } : {}}
+            />
+
+            {/* Contenido principal */}
+            <div className="relative p-6">
+              {mockGroup.isPrivate && (
+                <div className="flex items-center justify-center bg-primary/35 p-2 rounded-full absolute top-6 right-6 shadow-lg z-10">
+                  <Lock className="h-4 w-4 text-primary" />
+                </div>
+              )}
+
+              {/* Badge de tipo de grupo */}
+              <div className="flex items-center justify-between mb-4">
+                <Badge
+                  variant="secondary"
+                  className="flex items-center gap-2 px-3 py-1 shadow-sm"
+                >
+                  {typeConfig.icon}
+                  <span className="font-medium">{typeConfig.label}</span>
+                </Badge>
               </div>
-              <span className="text-white/80 text-xs">12 miembros</span>
+
+              <div className="space-y-3">
+                <h3 className="text-xl font-bold text-card-foreground line-clamp-2 group-hover:text-primary transition-colors">
+                  {mockGroup.name}
+                </h3>
+                <p className="text-muted-foreground line-clamp-2 leading-relaxed">
+                  {mockGroup.description}
+                </p>
+              </div>
+
+              {/* Tags */}
+              {mockGroup.groupTags && mockGroup.groupTags.length > 0 && (
+                <div className="flex flex-wrap gap-2 mb-4">
+                  {mockGroup.groupTags.slice(0, 3).map((groupTag, index) => (
+                    <Badge
+                      key={index}
+                      variant="secondary"
+                      className="text-xs font-medium px-3 py-1 bg-primary/35 text-primary border-primary hover:bg-primary/50 border shadow-sm"
+                    >
+                      {groupTag.tag.name}
+                    </Badge>
+                  ))}
+                </div>
+              )}
+
+              {/* Info del grupo mejorada */}
+              <div className="space-y-3 mb-6">
+                <div className="flex items-center gap-3 text-sm">
+                  <div className="p-2 rounded-full bg-primary/35 shadow-sm">
+                    <User className="h-3 w-3 text-primary" />
+                  </div>
+                  <span className="text-muted-foreground">Por <span className="font-medium text-foreground">{mockGroup.creator.name}</span></span>
+                </div>
+
+                <div className="flex items-center gap-3 text-sm">
+                  <div className="p-2 rounded-full bg-primary/35 shadow-sm">
+                    <Users className="h-3 w-3 text-primary" />
+                  </div>
+                  <span className="text-muted-foreground"><span className="font-medium text-foreground">{mockGroup._count.members}</span> miembros</span>
+                </div>
+
+                <div className="flex items-center gap-3 text-sm">
+                  <div className="p-2 rounded-full bg-primary/35 shadow-sm">
+                    <Film className="h-3 w-3 text-primary" />
+                  </div>
+                  <span className="text-muted-foreground"><span className="font-medium text-foreground">{mockGroup._count.movies}</span> películas</span>
+                </div>
+
+                <div className="flex items-center gap-3 text-sm">
+                  <div className="p-2 rounded-full bg-primary/35 shadow-sm">
+                    <Calendar className="h-3 w-3 text-primary" />
+                  </div>
+                  <span className="text-muted-foreground">Creado {formatDate(mockGroup.createdAt)}</span>
+                </div>
+              </div>
             </div>
           </div>
+
+          {/* Efecto sutil de elevación */}
+          <div className="absolute inset-0 rounded-xl bg-gradient-to-t from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
         </div>
       </div>
-      {/* Group Customization Options */}
-      <div className="space-y-6">
-        {/* Avatar Selection */}
+
+      {/* Personalization Controls */}
+      <div className="space-y-6 max-w-md mx-auto">
         <div>
-          <h4 className="font-semibold text-[var(--color-foreground)] mb-3">Elige Avatar del Grupo</h4>
-          <div className="grid grid-cols-6 gap-3">
-            {groupAvatars.map((avatar, index) => (
+          <label className="text-sm font-medium text-[var(--color-foreground)] mb-2 block">Nombre del Grupo</label>
+          <Input
+            value={groupName}
+            onChange={(e) => setGroupName(e.target.value)}
+            placeholder="Nombre del grupo"
+          />
+        </div>
+
+        <div>
+          <label className="text-sm font-medium text-[var(--color-foreground)] mb-2 block">Descripción</label>
+          <Textarea
+            value={groupDescription}
+            onChange={(e) => setGroupDescription(e.target.value)}
+            placeholder="Descripción del grupo"
+            rows={3}
+          />
+        </div>
+
+        <div>
+          <label className="text-sm font-medium text-[var(--color-foreground)] mb-2 block">Color de Fondo</label>
+          <div className="grid grid-cols-4 gap-2">
+            {colorOptions.map((color) => (
               <button
-                key={index}
-                onClick={() => setSelectedGroupAvatar(avatar)}
-                className={`p-3 rounded-xl border-2 transition-all ${
-                  selectedGroupAvatar === avatar
-                    ? 'border-[var(--color-primary)] bg-[var(--color-primary)]/10'
-                    : 'border-[var(--color-border)] hover:border-[var(--color-primary)]'
+                key={color}
+                onClick={() => setBackgroundColor(color)}
+                className={`w-12 h-12 rounded-lg border-2 transition-all ${
+                  backgroundColor === color
+                    ? 'border-primary scale-110'
+                    : 'border-border hover:border-primary/50'
                 }`}
-              >
-                <span className="text-2xl">{avatar}</span>
-              </button>
+                style={{ backgroundColor: color }}
+                title={color}
+              />
             ))}
           </div>
         </div>
-        {/* Banner Selection */}
-        <div>
-          <h4 className="font-semibold text-[var(--color-foreground)] mb-3">Elige Banner del Grupo</h4>
-          <div className="grid grid-cols-2 gap-3">
-            {groupBanners.map((banner) => (
-              <button
-                key={banner.id}
-                onClick={() => setSelectedGroupBanner(banner.id)}
-                className={`p-4 rounded-xl border-2 transition-all ${
-                  selectedGroupBanner === banner.id
-                    ? 'border-[var(--color-primary)] bg-[var(--color-primary)]/10'
-                    : 'border-[var(--color-border)] hover:border-[var(--color-primary)]'
-                }`}
-              >
-                <div className={`w-full h-16 rounded-lg bg-gradient-to-r ${banner.gradient} flex items-center justify-center`}>
-                  <span className="text-2xl">{banner.emoji}</span>
-                </div>
-                <p className="text-sm text-[var(--color-foreground)] mt-2">{banner.name}</p>
-              </button>
-            ))}
-          </div>
-        </div>
-        {/* Instructions */}
-        <div className="bg-[var(--color-muted)]/50 p-4 rounded-xl">
-          <h4 className="font-semibold text-[var(--color-foreground)] mb-2">💡 Cómo Personalizar Grupos</h4>
-          <ul className="text-sm text-[var(--color-muted-foreground)] space-y-1">
-            <li>• Elige un avatar que represente el tema del grupo</li>
-            <li>• Selecciona un banner que combine con el estilo</li>
-            <li>• Los avatares y banners se aplican automáticamente</li>
-            <li>• Solo administradores pueden cambiar la personalización</li>
-          </ul>
+
+        <div className="flex items-center justify-between">
+          <label className="text-sm font-medium text-[var(--color-foreground)]">Grupo Privado</label>
+          <Button
+            variant={isPrivate ? 'default' : 'outline'}
+            size="sm"
+            onClick={() => setIsPrivate(!isPrivate)}
+          >
+            {isPrivate ? 'Privado' : 'Público'}
+          </Button>
         </div>
       </div>
     </div>

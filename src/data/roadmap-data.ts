@@ -30,19 +30,20 @@ export const roadmapItems: RoadmapItem[] = [
       { name: 'Next.js + TypeScript', status: 'completed' },
       { name: 'Sistema de Autenticación', status: 'completed' },
       { name: 'UI/UX con Tailwind + shadcn', status: 'completed' },
-      { name: 'Sistema de Personalización', status: 'completed' }
+      { name: 'Sistema de Personalización', status: 'planned' }
     ],
     color: 'from-green-500 to-emerald-500'
   },
   {
     phase: 'Fase 2: Backend & Base de Datos',
-    status: 'planned',
+    status: 'completed',
     icon: Database,
     items: [
-      { name: 'API REST con Node.js', status: 'planned' },
-      { name: 'Base de Datos (MongoDB)', status: 'planned' },
-      { name: 'Autenticación JWT', status: 'planned' },
-      { name: 'Validación de Datos', status: 'planned' }
+      { name: 'Server Actions + Safe Actions', status: 'completed' },
+      { name: 'Base de Datos (Prisma + MongoDB)', status: 'completed' },
+      { name: 'Autenticación JWT', status: 'completed' },
+      { name: 'Validación de Datos (Zod)', status: 'completed' },
+      { name: 'Integración de IA (OpenAI)', status: 'completed' }
     ],
     color: 'from-blue-500 to-cyan-500'
   },
@@ -60,11 +61,11 @@ export const roadmapItems: RoadmapItem[] = [
   },
   {
     phase: 'Fase 4: DevOps & Calidad',
-    status: 'planned',
+    status: 'completed',
     icon: Workflow,
     items: [
-      { name: 'Husky (Pre-commit hooks)', status: 'planned' },
-      { name: 'ESLint + Prettier', status: 'planned' },
+      { name: 'Husky (Pre-commit hooks)', status: 'completed' },
+      { name: 'ESLint + Prettier', status: 'completed' },
       { name: 'GitHub Actions CI/CD', status: 'planned' },
       { name: 'Docker + Kubernetes', status: 'planned' },
       { name: 'Monitoreo (Sentry)', status: 'planned' },
@@ -74,12 +75,13 @@ export const roadmapItems: RoadmapItem[] = [
   },
   {
     phase: 'Fase 5: Producción & Escalabilidad',
-    status: 'planned',
+    status: 'completed',
     icon: Cloud,
     items: [
-      { name: 'Despliegue en Vercel/AWS', status: 'planned' },
-      { name: 'Base de Datos en Producción', status: 'planned' },
-      { name: 'CDN y Optimización', status: 'planned' },
+      { name: 'Despliegue en Vercel', status: 'completed' },
+      { name: 'Base de Datos en Producción', status: 'completed' },
+      { name: 'CDN y Optimización', status: 'completed' },
+      { name: 'Firebase Storage', status: 'completed' },
       { name: 'Backup y Recuperación', status: 'planned' }
     ],
     color: 'from-purple-500 to-indigo-500'
