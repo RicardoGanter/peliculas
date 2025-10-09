@@ -4,13 +4,14 @@ import { fileURLToPath } from "url";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
-
 const compat = new FlatCompat({ baseDirectory: __dirname });
 
 const config = [
+  {
+    ignores: ["**/src/generated/**", "**/prisma/**", "**/dist/**", "**/.next/**", "**/node_modules/**"]
+  },
   ...compat.extends("next/core-web-vitals", "next/typescript"),
   {
-    ignores: ["**/src/generated/**", "**/prisma/**", "**/dist/**", "**/.next/**", "**/eslint.config.mjs"],
     languageOptions: {
       parserOptions: {
         project: true,

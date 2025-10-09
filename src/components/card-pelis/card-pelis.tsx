@@ -48,7 +48,7 @@ interface Movie {
   imageUrl?: string;
   links?: string[];
   publisherId: string;
-  publisher?: { name?: string };
+  publisher?: { name?: string | null };
   ratings?: Rating[];
   _count?: {
     comments: number;

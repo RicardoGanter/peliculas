@@ -14,7 +14,7 @@ interface Group {
   description: string
 }
 
-const AddMovieWithGroupPage = async ({ params }: { params: { id: string } }) => {
+const AddMovieWithGroupPage = async ({ params }: { params: Promise<{ id: string }> }) => {
   const { id } = await params
   const session = await auth()
 

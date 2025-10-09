@@ -6,7 +6,7 @@ import { actionClient } from '@/lib/safe-actions'
 import { auth } from '@/lib/auth'
 
 // Define constants to avoid importing from generated Prisma (prevents browser bundling issues)
-const GROUP_TYPES = ['NEUTRAL', 'ANARCHIST', 'COMMUNIST'] as const
+const GROUP_TYPES = ['ABIERTO', 'INDEPENDIENTE', 'COMUNITARIO'] as const
 
 const updateGroupSchema = z.object({
   groupId: z.string(),

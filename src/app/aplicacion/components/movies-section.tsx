@@ -30,6 +30,7 @@ interface MovieItem {
   description?: string
   year?: number
   imageUrl?: string
+  publisherId: string
   ratings?: MovieRating[]
   _count?: {
     comments: number

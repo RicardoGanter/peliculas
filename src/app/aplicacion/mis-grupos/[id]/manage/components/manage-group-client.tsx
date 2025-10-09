@@ -46,7 +46,7 @@ interface Group {
     userId: string
     role: string
     joinedAt: Date
-    bannedUntil?: Date
+    bannedUntil: Date | null
     isPermanentlyBanned?: boolean
     user: {
       id: string

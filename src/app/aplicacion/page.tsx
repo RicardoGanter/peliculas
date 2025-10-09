@@ -42,6 +42,7 @@ const DashboardPage = async () => {
   const { comments: topComments } = topCommentsResult.data || { comments: [] }
   const { comments: worstComments } = worstCommentsResult.data || { comments: [] }
   const { recommendations } = recommendationsResult.data || { recommendations: [] }
+  const safeRecommendations = Array.isArray(recommendations) ? recommendations as { title: string; description: string }[] : []
 
   // Transform data to match expected types
   const transformedMovies = movies.map((movie) => ({
@@ -79,7 +80,7 @@ const DashboardPage = async () => {
       <div className="w-full px-4 py-8 xl:max-w-7xl xl:mx-auto">
         <h1 className="text-3xl font-bold mb-8 text-primary">Inicio</h1>
 
-        <RecommendationsSection recommendations={recommendations} />
+        <RecommendationsSection recommendations={safeRecommendations} />
         <MoviesSection movies={transformedMovies} userId={session.user.id} />
         <TopCommentsSection comments={transformedTopComments} userId={session.user.id} />
         <WorstCommentsSection comments={transformedWorstComments} userId={session.user.id} />

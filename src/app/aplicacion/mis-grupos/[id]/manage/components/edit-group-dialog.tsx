@@ -13,7 +13,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { Switch } from '@/components/ui/switch'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { updateGroupAction } from '@/server/groups/update-group'
-import { GroupType } from '@/generated/prisma'
+type GroupType = 'ABIERTO' | 'INDEPENDIENTE' | 'COMUNITARIO'
 
 interface EditGroupDialogProps {
   group: {
@@ -121,9 +121,9 @@ export const EditGroupDialog = ({ group, onSuccess }: EditGroupDialogProps) => {
                 <SelectValue placeholder="Selecciona un tipo" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="NEUTRAL">Neutral</SelectItem>
-                <SelectItem value="ANARCHIST">Anárquico</SelectItem>
-                <SelectItem value="COMMUNIST">Comunista</SelectItem>
+                <SelectItem value="ABIERTO">Abierto</SelectItem>
+                <SelectItem value="INDEPENDIENTE">Independiente</SelectItem>
+                <SelectItem value="COMUNITARIO">Comunitario</SelectItem>
               </SelectContent>
             </Select>
           </div>

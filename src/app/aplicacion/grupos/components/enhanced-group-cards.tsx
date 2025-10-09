@@ -11,12 +11,12 @@ import { JoinGroupButton } from './join-group'
 import { DeleteGroup } from './delete-group'
 import { LeaveGroup } from './leave-group'
 
-
-type GroupType = 'ABIERTO' | 'INDEPENDIENTE' | 'COMUNITARIO'
+import { GroupType } from '@/generated/prisma'
 
 interface Creator {
   id: string
-  name: string
+  name: string | null
+  email: string
 }
 
 interface Member {
@@ -26,6 +26,7 @@ interface Member {
 interface GroupTag {
   tag: {
     name: string
+    id: string
   }
 }
 
@@ -34,7 +35,7 @@ interface Group {
    name: string
    description: string
    groupType: GroupType
-   backgroundColor?: string
+   backgroundColor?: string | null
    isPrivate: boolean
    creator: Creator
    members: Member[]
@@ -43,7 +44,9 @@ interface Group {
      members: number
      movies: number
    }
-   createdAt: string
+   createdAt: Date
+   updatedAt: Date
+   isMember: boolean
   }
 
 interface GroupsData {
@@ -51,6 +54,7 @@ interface GroupsData {
   total: number
   page: number
   totalPages: number
+  limit: number
 }
 
 const groupTypeConfig = {
@@ -84,7 +88,7 @@ export const EnhancedGroupCards = ({
   groupsData,
   currentUserId
 }: {
-  groupsData: GroupsData
+  groupsData?: GroupsData
   currentUserId?: string
 }) => {
   const [membershipStatus, setMembershipStatus] = useState<{[key: string]: boolean}>({})
@@ -122,6 +126,14 @@ export const EnhancedGroupCards = ({
     const params = new URLSearchParams(window.location.search)
     params.set('page', page.toString())
     router.push(`?${params.toString()}`)
+  }
+
+  if (!groupsData) {
+    return (
+      <div className="text-center py-12">
+        <p className="text-muted-foreground">No hay datos de grupos disponibles</p>
+      </div>
+    )
   }
 
   return (

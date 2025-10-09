@@ -149,8 +149,9 @@ FORMATO EXACTO:
   }
 ]`
 
+    let completion
     try {
-      const completion = await groq.chat.completions.create({
+      completion = await groq.chat.completions.create({
         model: 'llama-3.3-70b-versatile',
         messages: [
           {

@@ -12,6 +12,16 @@ interface Rating {
   userId: string;
 }
 
+interface Comment {
+  id: string;
+  content: string;
+  author: {
+    id: string;
+    name?: string;
+  };
+  createdAt: string;
+}
+
 interface Movie {
   id: string;
   title: string;
@@ -20,7 +30,7 @@ interface Movie {
   imageUrl?: string;
   links?: string[];
   publisherId: string;
-  publisher?: { name?: string };
+  publisher?: { name?: string | null };
   ratings?: Rating[];
   _count?: {
     comments: number;

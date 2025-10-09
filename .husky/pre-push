@@ -1,6 +1,6 @@
 #!/bin/sh
 echo "🚨 Corriendo ESLint con correcciones automáticas antes del push..."
-npx eslint src/ --fix
+npx eslint src/ --ignore-pattern "src/generated/**" --fix
 STATUS=$?
 
 if [ $STATUS -ne 0 ]; then

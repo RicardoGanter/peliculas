@@ -29,13 +29,6 @@ export const getUserProfile = actionClient
               givenUserRatings: true,
             },
           },
-          comments: {
-            select: {
-              id: true,
-              createdAt: true,
-              likes: true,
-            },
-          },
           movieRatings: {
             orderBy: { createdAt: 'desc' },
             take: 5,
