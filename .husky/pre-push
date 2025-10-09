@@ -1,0 +1,11 @@
+#!/bin/sh
+echo "🚨 Corriendo ESLint con correcciones automáticas antes del push..."
+npx eslint src/ --ignore-pattern "src/generated/**" --fix
+STATUS=$?
+
+if [ $STATUS -ne 0 ]; then
+  echo "❌ Push cancelado: ESLint encontró errores."
+  exit 1
+fi
+
+echo "✅ ESLint pasó correctamente. Push permitido."

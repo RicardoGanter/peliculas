@@ -18,61 +18,29 @@ enum TagName {
   ROMANCE
 }
 
-model User {
-  id            String    @id @default(auto()) @map("_id") @db.ObjectId
-  name          String?
-  email         String    @unique
-  emailVerified DateTime?
-  image         String?
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
-  role          Role      @default(USER)
-  password      String
-  // Relations
-  accounts      Account[]
-  sessions      Session[]
-  comments      Comment[]
-  commentVotes  CommentVote[]
-  createdGroups Group[]   @relation("GroupCreator")
-  groupMembers  GroupMember[]
-  movieRatings  MovieRating[]
-  givenUserRatings    UserRating[] @relation("RatingGiver")
-  receivedUserRatings UserRating[] @relation("RatingReceiver")
-  
-  @@map("users")
-}
 
 enum Role {
   USER
   ADMIN
-} 
+}
 
-// model Group {
-//   id        String   @id @default(auto()) @map("_id") @db.ObjectId
-//   name      String
-//   isPrivate Boolean  @default(true)
-//   creatorId String   @db.ObjectId
-//   createdAt DateTime @default(now())
-//   updatedAt DateTime @updatedAt
-//   tags      String[]
-//   // Relations
-//   creator User          @relation("GroupCreator", fields: [creatorId], references: [id], onDelete: Cascade)
-//   members GroupMember[]
-//   movies  Movie[]
-  
-//   @@map("groups")
-// }
-  
+enum GroupType {
+  ABIERTO
+  INDEPENDIENTE
+  COMUNITARIO
+}
+
+
 model Group {
   id              String      @id @default(auto()) @map("_id") @db.ObjectId
   name            String
-  title           String
   description     String
   isPrivate       Boolean     @default(true)
   password        String
   passwordHint    String?
   backgroundColor String?
   backgroundImage String?
+  groupType       GroupType   @default(ABIERTO)
   creatorId       String      @db.ObjectId
   createdAt       DateTime    @default(now())
   updatedAt       DateTime    @updatedAt
@@ -81,6 +49,7 @@ model Group {
   members      GroupMember[]
   movies       Movie[]
   groupTags    GroupTag[]
+  invitations  GroupInvitation[]
 
   @@map("groups")
 }
@@ -104,19 +73,20 @@ model GroupTag {
 }
 
 model GroupMember {
-  id       String @id @default(auto()) @map("_id") @db.ObjectId
-  userId   String @db.ObjectId
-  groupId  String @db.ObjectId
-  role     Role   @default(USER)  // ← Asegúrate que esté aquí
-  joinedAt DateTime @default(now())
-  
+  id                  String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId              String   @db.ObjectId
+  groupId             String   @db.ObjectId
+  role                Role     @default(USER)
+  joinedAt            DateTime @default(now())
+  bannedUntil         DateTime?
+  isPermanentlyBanned Boolean  @default(false)
+
   user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
   group Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
-  
+
   @@unique([userId, groupId])
   @@map("group_members")
 }
-
 
 model Movie {
   id          String   @id @default(auto()) @map("_id") @db.ObjectId
@@ -124,16 +94,20 @@ model Movie {
   description String?
   year        Int?
   imageUrl    String?
+  imageFileId String?  // ImageKit file ID for deletion
+  links       String[]
   groupId     String   @db.ObjectId
   publisherId String   @db.ObjectId
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
-  
+
   // Relations
-  group    Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
-  comments Comment[]
-  ratings  MovieRating[]
-  
+  group     Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  publisher User  @relation(fields: [publisherId], references: [id], onDelete: Cascade)
+  comments  Comment[]
+  ratings   MovieRating[]
+  votes     MovieVote[]
+
   @@map("movies")
 }
 
@@ -144,13 +118,28 @@ model MovieRating {
   movieId String @db.ObjectId
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-  
+
   // Relations
   user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
   movie Movie @relation(fields: [movieId], references: [id], onDelete: Cascade)
-  
+
   @@unique([userId, movieId])
   @@map("movie_ratings")
+}
+
+model MovieVote {
+  id      String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId  String   @db.ObjectId
+  movieId String   @db.ObjectId
+  type    VoteType // "LIKE" or "DISLIKE"
+  createdAt DateTime @default(now())
+
+  // Relations
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  movie Movie @relation(fields: [movieId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, movieId])
+  @@map("movie_votes")
 }
 
 model UserRating {
@@ -210,7 +199,66 @@ enum VoteType {
   DISLIKE
 }
 
+model UserRecommendation {
+  id             String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId         String   @db.ObjectId
+  month          String   // Format: 'YYYY-MM'
+  recommendations Json     // Array of {title: string, description: string}
+  createdAt      DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, month])
+  @@map("user_recommendations")
+}
+
+model GroupInvitation {
+  id          String   @id @default(auto()) @map("_id") @db.ObjectId
+  email       String
+  groupId     String   @db.ObjectId
+  token       String   @unique
+  message     String?
+  expiresAt   DateTime
+  invitedById String   @db.ObjectId
+  createdAt   DateTime @default(now())
+  usedAt      DateTime?
+
+  group     Group @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  invitedBy User  @relation("GroupInvitationsSent", fields: [invitedById], references: [id], onDelete: Cascade)
+
+  @@map("group_invitations")
+}
+
 // NextAuth.js models
+
+
+model User {
+  id            String    @id @default(auto()) @map("_id") @db.ObjectId
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  image         String?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  role          Role      @default(USER)
+  password      String?
+  // Relations
+  accounts      Account[]
+  sessions      Session[]
+  comments      Comment[]
+  commentVotes  CommentVote[]
+  createdGroups Group[]   @relation("GroupCreator")
+  groupMembers  GroupMember[]
+  movieRatings  MovieRating[]
+  movieVotes    MovieVote[]
+  givenUserRatings    UserRating[] @relation("RatingGiver")
+  receivedUserRatings UserRating[] @relation("RatingReceiver")
+  userRecommendations UserRecommendation[]
+  publishedMovies Movie[]
+  sentInvitations GroupInvitation[] @relation("GroupInvitationsSent")
+
+  @@map("users")
+}
 model Account {
   id                String  @id @default(auto()) @map("_id") @db.ObjectId
   userId            String  @db.ObjectId

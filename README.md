@@ -10,6 +10,8 @@ Un template moderno y completo para aplicaciones Next.js con autenticación, das
 
 ### Instalación
 ```bash
+# recuerda que sin las .env no funcionara :o
+
 # Instalar dependencias
 pnpm i
 
@@ -79,11 +81,43 @@ pnpm start            # Servidor de producción
 
 # Base de datos
 pnpm db:generate      # Generar cliente Prisma
-pnpm db:push          # Sincronizar esquema
+pnpm db:push          # Sincroniza el esquema. ⚠️ Ojo, que Aplica los cambios en la base de datos real ☠️
 
 # Código
 pnpm lint             # Ejecutar ESLint
 ```
+
+## 🚀 Proceso de Commit y Push
+
+Para evitar problemas con el linting y mantener el código limpio, sigue estos pasos:
+
+### 1. Preparar los cambios
+```bash
+# Agregar archivos al staging
+git add .
+
+# O agregar archivos específicos
+git add archivo1.ts archivo2.tsx
+```
+
+### 2. Hacer commit
+```bash
+git commit -m "Descripción del commit"
+```
+**Nota:** Antes de completar el commit, se ejecutará automáticamente `lint-staged`, que corrige automáticamente los errores fixables con ESLint y verifica los restantes. Si quedan errores que no se pueden corregir automáticamente, se mostrarán las alertas y el commit se cancelará.
+
+### 3. Verificar y corregir si es necesario
+Si el commit falla por errores de ESLint:
+- Revisa los errores mostrados
+- Corrige manualmente los problemas
+- Vuelve a intentar el commit
+
+### 4. Hacer push
+```bash
+git push origin main
+```
+
+**Consejo:** Mantén commits pequeños y descriptivos para facilitar el proceso de revisión.
 
 ## 🧩 Extensiones VS Code Recomendadas
 
