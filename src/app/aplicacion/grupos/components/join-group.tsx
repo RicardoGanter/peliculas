@@ -73,7 +73,7 @@ export const JoinGroupButton = ({
 
   // Manejar submit del password
   const handlePasswordSubmit = () => {
-    if (!password.trim()) {return}
+    if (!password) {return}
     handleJoinGroup(group.id, password)
   }
 
@@ -170,7 +170,7 @@ export const JoinGroupButton = ({
             </Button>
             <Button 
               onClick={handlePasswordSubmit} 
-              disabled={!password.trim() || isLoading}
+              disabled={!password || isLoading}
             >
               {isLoading ? (
                 <div className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent" />
