@@ -35,9 +35,15 @@ export const authOptions: NextAuthOptions = {
       clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
     }),
   ],
-  session: { strategy: 'database', maxAge: 7 * 24 * 60 * 60 }, // 7 días, usar database para reducir cookies
+  session: { strategy: 'jwt', maxAge: 7 * 24 * 60 * 60 }, // 7 días, usar jwt para reducir DB calls
   pages: { signIn: '/' },
   callbacks: {
+    async jwt({ token, user }) {
+      if (user) {
+        token.hasGroup = (user as { hasGroup?: boolean }).hasGroup
+      }
+      return token
+    },
     async signIn({ user, account, profile, email, credentials }) {
       // Manejar cambios en el perfil OAuth (como cambio de imagen)
       if (account?.provider === 'google' && user.email) {
@@ -96,10 +102,11 @@ export const authOptions: NextAuthOptions = {
 
       return true
     },
-    async session({ session, user }) {
-      // Con estrategia database, user.id viene directamente de la DB
-      if (session.user && user?.id) {
-        session.user.id = user.id
+    async session({ session, token }) {
+      // Con estrategia jwt, usar token
+      if (session.user && token.sub) {
+        session.user.id = token.sub
+        session.user.hasGroup = token.hasGroup as boolean
       }
       return session
     },

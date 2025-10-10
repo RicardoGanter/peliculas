@@ -1,11 +1,9 @@
-import { ReactNode } from 'react'
-import { IconType } from 'react-icons/lib'
-import { SiPnpm, SiNextdotjs, SiTypescript, SiMongodb, SiTailwindcss, SiFirebase, SiVercel, SiGit } from 'react-icons/si'
+import { SiNextdotjs, SiTailwindcss, SiTypescript, SiMongodb, SiPnpm, SiFirebase, SiVercel, SiGit } from 'react-icons/si'
 import { FaShieldAlt } from 'react-icons/fa'
 
 export interface TechItem {
 	name: string
-	logo: IconType
+	logo: React.ComponentType<{ className?: string }>
 }
 
 export const techStackData: TechItem[] = [
@@ -31,7 +29,7 @@ export const techStackData: TechItem[] = [
   },
   {
     name: 'shadcn/ui',
-    logo: SiNextdotjs // Using Next.js as placeholder
+    logo: SiNextdotjs
   },
   {
     name: 'Firebase',
@@ -39,7 +37,7 @@ export const techStackData: TechItem[] = [
   },
   {
     name: 'Zod',
-    logo: FaShieldAlt // Using shield as placeholder
+    logo: FaShieldAlt
   },
   {
     name: 'Vercel',
@@ -51,6 +49,6 @@ export const techStackData: TechItem[] = [
   },
   {
     name: 'Turbopack',
-    logo: SiNextdotjs // Using Next.js as placeholder
+    logo: SiNextdotjs
   }
 ]

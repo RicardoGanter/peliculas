@@ -35,7 +35,7 @@ export const Roadmap = () => {
         {/* Roadmap Timeline */}
         <div className="relative max-w-6xl mx-auto">
           {/* Timeline Line - Centered */}
-          <div className="absolute left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-primary via-accent to-primary opacity-40 transform -translate-x-1/2"></div>
+          <div className="hidden sm:block absolute left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-primary via-accent to-primary opacity-40 transform -translate-x-1/2"></div>
 
           <div className="space-y-16">
             {roadmapItems.map((phase, index) => (
@@ -45,25 +45,25 @@ export const Roadmap = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: index * 0.15 }}
                 viewport={{ once: true }}
-                className={`relative flex items-center ${index % 2 === 0 ? 'flex-row' : 'flex-row-reverse'}`}
+                className={`relative flex items-center flex-col sm:flex-row ${index % 2 === 0 ? 'sm:flex-row' : 'sm:flex-row-reverse'}`}
               >
                 {/* Content Card */}
-                <div className={`w-5/12 ${index % 2 === 0 ? 'pr-8 text-right' : 'pl-8 text-left'}`}>
+                <div className={`w-full sm:w-5/12 ${index % 2 === 0 ? 'sm:pr-8 sm:text-right' : 'sm:pl-8 sm:text-left'} text-center sm:text-left`}>
                   <motion.div
                     whileHover={{ y: -5, scale: 1.02 }}
                     className="bg-card/90 backdrop-blur-lg p-6 rounded-2xl border border-border/50 shadow-xl"
                   >
-                    <div className="flex items-center justify-between mb-4">
-                      <h3 className={`text-xl font-bold text-card-foreground ${index % 2 === 0 ? 'order-2' : 'order-1'}`}>
-                        {phase.phase}
-                      </h3>
-                      <span className={`px-3 py-1 rounded-full text-xs font-medium order-1 ${index % 2 === 0 ? 'mr-3' : 'ml-3'} ${
+                    <div className="flex flex-col items-start mb-4 gap-2">
+                      <span className={`px-3 py-1 rounded-full text-xs font-medium self-start ${
                         phase.status === 'completed'
                           ? 'bg-green-500/20 text-green-300 border border-green-500/30'
                           : 'bg-blue-500/20 text-blue-300 border border-blue-500/30'
                       }`}>
                         {phase.status === 'completed' ? 'Completado' : 'Planificado'}
                       </span>
+                      <h3 className="text-xl font-bold text-card-foreground">
+                        {phase.phase}
+                      </h3>
                     </div>
 
                     <div className="space-y-3">
@@ -74,7 +74,7 @@ export const Roadmap = () => {
                           whileInView={{ opacity: 1, x: 0 }}
                           transition={{ duration: 0.4, delay: itemIndex * 0.1 }}
                           viewport={{ once: true }}
-                          className={`flex items-center space-x-3 p-3 bg-background/50 rounded-lg ${index % 2 === 0 ? 'flex-row-reverse space-x-reverse' : ''}`}
+                          className={`flex items-center space-x-3 p-3 bg-background/50 rounded-lg sm:flex-row ${index % 2 === 0 ? 'sm:flex-row-reverse sm:space-x-reverse' : ''}`}
                         >
                           {item.status === 'completed' ? (
                             <CheckCircle className="w-4 h-4 text-green-500 flex-shrink-0" />
@@ -107,7 +107,7 @@ export const Roadmap = () => {
                 </div>
 
                 {/* Spacer for symmetry */}
-                <div className="w-5/12"></div>
+                <div className="hidden sm:block w-5/12"></div>
               </motion.div>
             ))}
           </div>
@@ -126,7 +126,7 @@ export const Roadmap = () => {
 							 Objetivos de Producción
             </h3>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-							Características avanzadas para llevar FilmQuest al siguiente nivel
+							Características avanzadas para llevar PelisApp al siguiente nivel
             </p>
           </div>
 
@@ -166,7 +166,7 @@ export const Roadmap = () => {
               🚀 ¿Quieres ver el progreso en tiempo real?
             </h3>
             <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
-              Sigue mi viaje de desarrollo en GitHub y LinkedIn para ver cómo evoluciona FilmQuest
+              Sigue mi viaje de desarrollo en GitHub y LinkedIn para ver cómo evoluciona PelisApp
               de una idea a una aplicación full-stack de nivel producción.
             </p>
             <Link href={'https://github.com/RicardoGanter/peliculas.git'} target="_blank" rel="noopener noreferrer" className="flex flex-col sm:flex-row gap-4 justify-center">
