@@ -1,7 +1,6 @@
 'use client'
 
 import { motion } from 'framer-motion'
-
 import { Card, CardContent } from '@/components/ui/card'
 import { techStackData } from '@/data/tech-stack-data'
 
@@ -40,14 +39,8 @@ export const TechStack = () => {
               viewport={{ once: true }}
             >
               <Card className="group hover:shadow-lg transition-all duration-300">
-                <CardContent className="p-2 text-center"> 
+                <CardContent className="p-2 text-center">
                   <tech.logo className="mx-auto mb-4 grayscale group-hover:grayscale-0 fill-primary transition-all duration-300 w-14 h-14"/>
-                  {/* <Image
-                      src={tech.logo}
-                      alt={tech.name}
-                      fill
-                      className="object-contain grayscale group-hover:grayscale-0 transition-all duration-300"
-                    /> */} 
                   <h3 className="font-semibold text-sm text-card-foreground group-hover:text-primary transition-colors">
                     {tech.name}
                   </h3>

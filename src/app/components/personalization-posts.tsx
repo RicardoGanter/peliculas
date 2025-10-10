@@ -13,7 +13,7 @@ export const PersonalizationPosts = () => {
     title: movieData.title,
     description: movieData.description,
     year: 2024, // Agregar año mock
-    imageUrl: '/borrar.webp',
+    imageUrl: 'https://ik.imagekit.io/84rnikwub/ImgPelis/borrar.webp?updatedAt=1760051592335',
     links: [],
     publisherId: 'mock-user-1',
     publisher: { name: movieData.publisher },
@@ -58,6 +58,7 @@ export const PersonalizationPosts = () => {
           min={0}
           max={100}
           className="w-full accent-primary"
+          aria-label="Puntuación del post"
         />
       </div>
     </div>

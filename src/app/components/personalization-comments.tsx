@@ -97,6 +97,7 @@ export const PersonalizationComments = () => {
           className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
             showSpoiler ? 'bg-[var(--color-primary)]' : 'bg-[var(--color-muted)]'
           }`}
+          aria-label={showSpoiler ? 'Cambiar a modo normal' : 'Cambiar a modo spoiler'}
         >
           <span
             className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
@@ -124,6 +125,7 @@ export const PersonalizationComments = () => {
                   <button
                     onClick={() => setShowBadges(!showBadges)}
                     className="text-xs bg-[var(--color-muted)] hover:bg-[var(--color-accent)] text-[var(--color-muted-foreground)] hover:text-[var(--color-accent-foreground)] px-1 rounded transition-colors relative"
+                    aria-label={`Mostrar ${userBadges.length - 2} insignias más`}
                   >
                     +{userBadges.length - 2}
                     {showBadges && (
@@ -199,6 +201,7 @@ export const PersonalizationComments = () => {
           min={0}
           max={100}
           className="w-full accent-primary"
+          aria-label="Porcentaje de likes"
         />
         <div className="text-center">
           <p className="text-sm text-[var(--color-muted-foreground)]">

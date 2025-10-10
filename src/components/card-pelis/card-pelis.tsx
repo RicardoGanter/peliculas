@@ -1,7 +1,8 @@
 'use client'
 
-import { useState, useTransition, useEffect } from 'react'
+import { useState, useTransition, useEffect, useMemo } from 'react'
 import { useRouter } from 'next/navigation'
+import Image from 'next/image'
 import { Star, Film, ChevronUp, X, MessageCircle, Crown, Settings } from 'lucide-react'
 import { toast } from 'sonner'
 
@@ -11,18 +12,14 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, Di
 import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { Input } from '@/components/ui/input'
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
 import { ExternalLink } from 'lucide-react'
 import { rateMovieAction } from '@/server/pelis/rate-movie'
 import { deleteMovieAction } from '@/server/pelis/delete-movie'
 import { updateMovieAction } from '@/server/pelis/create-movie'
-import { getTopCommentAction } from '@/server/pelis/get-comments'
-
 import { renderWatchButton } from './dropdown-pelis'
 import { Comments } from './comment-pelis'
 import { Descripción } from './description-pelis'
-import { UserPelis } from './user-pelis'
 import { Button } from '../ui/button'
 
 interface Comment {
@@ -63,6 +60,7 @@ export const MovieCard = ({ movie, groupId, userId }: { movie: Movie; groupId?: 
   const router = useRouter()
   const [isExpanded, setIsExpanded] = useState(false)
   const [commentsOpen, setCommentsOpen] = useState(false)
+  const [hasOpenedComments, setHasOpenedComments] = useState(false)
   const [ratingHovered, setRatingHovered] = useState(false)
   const [userRating, setUserRating] = useState<number | null>(null)
   const [hoveredStar, setHoveredStar] = useState<number | null>(null)
@@ -79,32 +77,16 @@ export const MovieCard = ({ movie, groupId, userId }: { movie: Movie; groupId?: 
   const [editImageUrl, setEditImageUrl] = useState(movie.imageUrl || '')
   const [editLinks, setEditLinks] = useState<string[]>(movie.links || [])
   const [isUpdating, setIsUpdating] = useState(false)
-  const toggle = () => setIsExpanded(!isExpanded)
+  const [imageLoaded, setImageLoaded] = useState(false)
 
-  // TODO: Cargar top comment cuando se implemente correctamente
-  // Por ahora, no cargar dinámicamente para evitar errores de contexto
-  // useEffect(() => {
-  //   const loadTopComment = async () => {
-  //     if (movie._count?.comments && movie._count.comments > 0 && groupId) {
-  //       try {
-  //         const result = await getTopCommentAction({
-  //           movieId: movie.id,
-  //           groupId
-  //         })
-  //         if (result.data?.topComment) {
-  //           setTopComment(result.data.topComment)
-  //         }
-  //       } catch (error) {
-  //         console.error('Error loading top comment:', error)
-  //       }
-  //     }
-  //   }
-
-  //   loadTopComment()
-  // }, [movie.id, movie._count?.comments, groupId])
+  const toggle = () => {
+    setIsExpanded(!isExpanded)
+  }
 
   const handleRateMovie = async (rating: number) => {
-    if (!groupId) {return}
+    if (!groupId) {
+      return
+    }
 
     setIsRatingLoading(true)
     try {
@@ -117,7 +99,6 @@ export const MovieCard = ({ movie, groupId, userId }: { movie: Movie; groupId?: 
       if (result.data?.success) {
         if (result.data.action === 'removed') {
           setUserRating(null)
-          // Actualizar localmente el array de ratings removiendo la calificación del usuario
           if (movie.ratings) {
             const updatedRatings = movie.ratings.filter((r: Rating) => r.userId !== userId)
             movie.ratings = updatedRatings
@@ -125,14 +106,11 @@ export const MovieCard = ({ movie, groupId, userId }: { movie: Movie; groupId?: 
           toast.success('Calificación eliminada')
         } else if (result.data.rating) {
           setUserRating(result.data.rating)
-          // Actualizar el array de ratings localmente
           if (movie.ratings) {
             const existingIndex = movie.ratings.findIndex((r: Rating) => r.userId === userId)
             if (existingIndex >= 0) {
-              // Actualizar calificación existente
               movie.ratings[existingIndex].rating = result.data.rating
             } else {
-              // Agregar nueva calificación
               movie.ratings.push({ userId: userId!, rating: result.data.rating })
             }
           }
@@ -149,10 +127,8 @@ export const MovieCard = ({ movie, groupId, userId }: { movie: Movie; groupId?: 
     }
   }
 
-  // Calcular calificación promedio y estado del usuario
   useEffect(() => {
     if (movie.ratings && userId) {
-      // Filtrar la calificación del usuario actual
       const userRatingObj = movie.ratings.find((r: Rating) => r.userId === userId)
       if (userRatingObj) {
         setUserRating(userRatingObj.rating)
@@ -170,8 +146,6 @@ export const MovieCard = ({ movie, groupId, userId }: { movie: Movie; groupId?: 
 
   const displayRating = currentRating
 
-
-
   const handleDeleteMovie = async () => {
     if (deleteConfirmation !== movie.title) {
       toast.error('El título no coincide')
@@ -187,7 +161,6 @@ export const MovieCard = ({ movie, groupId, userId }: { movie: Movie; groupId?: 
       toast.success('Película eliminada exitosamente')
       setDeleteDialogOpen(false)
       setDeleteConfirmation('')
-      // Forzar recarga completa de la página
       window.location.reload()
     } catch (error) {
       console.error('Error deleting movie:', error)
@@ -203,15 +176,20 @@ export const MovieCard = ({ movie, groupId, userId }: { movie: Movie; groupId?: 
       const formData = new FormData()
       formData.append('movieId', movie.id)
       formData.append('title', editTitle)
-      if (editDescription) {formData.append('description', editDescription)}
-      if (editYear) {formData.append('year', editYear)}
-      if (editImageUrl) {formData.append('imageUrl', editImageUrl)}
+      if (editDescription) {
+        formData.append('description', editDescription)
+      }
+      if (editYear) {
+        formData.append('year', editYear)
+      }
+      if (editImageUrl) {
+        formData.append('imageUrl', editImageUrl)
+      }
       editLinks.forEach((link) => formData.append('links', link))
 
       await updateMovieAction(formData)
       toast.success('Película actualizada exitosamente')
       setEditDialogOpen(false)
-      // Forzar recarga completa de la página
       window.location.reload()
     } catch (error) {
       console.error('Error updating movie:', error)
@@ -235,297 +213,321 @@ export const MovieCard = ({ movie, groupId, userId }: { movie: Movie; groupId?: 
     setEditLinks(newLinks)
   }
 
-  return (
-    <div className="relative max-w-80"><Card className="overflow-hidden pt-0 gap-3 h-[480px] min-w-[320px]">
+  // Memoizar el componente Comments para evitar re-renders innecesarios
+  const MemoizedComments = useMemo(
+    () => (
+      <Comments
+        movieData={movie}
+        open={commentsOpen}
+        onOpenChange={setCommentsOpen}
+        movieId={movie.id}
+        groupId={groupId}
+        userId={userId}
+      />
+    ),
+    [commentsOpen, movie.id, groupId, userId]
+  )
 
-      {/* HEADER */}
-      <div
-        className={`relative w-full overflow-hidden rounded-t-lg
-            transition-[height] duration-600 ease-in-out
+  return (
+    <div className="relative max-w-80">
+      <Card className="overflow-hidden pt-0 gap-3 h-[480px] min-w-[320px]">
+        {/* HEADER */}
+        <div
+          className={`relative w-full overflow-hidden rounded-t-lg transition-all duration-500 ease-in-out bg-black
             ${isExpanded ? 'h-20' : 'h-90'}`}
-      >
-        {movie.imageUrl ? (
-          <img
-            src={movie.imageUrl}
-            alt={movie.title}
-            className="w-full h-full object-cover opacity-80 blur-[1px]"
-          />
-        ) : (
-          <div className="w-full h-full bg-secondary flex items-center justify-center">
-            <Film className="w-16 h-16 text-primary" />
-          </div>
-        )}
-        {userId === movie.publisherId && (
-          <div className="absolute top-2 left-3 flex gap-2">
-            <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
-              <AlertDialogTrigger asChild>
-                <Button variant={'destructive'} size={'sm'}>
-                  <X className="w-4 h-4" />
-                </Button>
-              </AlertDialogTrigger>
-              <AlertDialogContent>
-                <AlertDialogHeader>
-                  <AlertDialogTitle>Eliminar Película</AlertDialogTitle>
-                  <AlertDialogDescription>
-                    ¿Estás seguro que quieres eliminar <span className='text-primary'>{movie.title}</span> ? Esta acción no se puede deshacer y eliminará todos los comentarios, calificaciones y votos asociados.
-                  </AlertDialogDescription>
-                </AlertDialogHeader>
-                <div className="py-4">
-                  <label className="text-sm font-medium text-primary">
-                    Escribe el título de la película para confirmar:
-                  </label>
+        >
+          {movie.imageUrl ? (
+            <>
+              {!imageLoaded && (
+                <div className="absolute inset-0 bg-secondary/50 animate-pulse" />
+              )}
+              <Image
+                src={movie.imageUrl}
+                alt={movie.title}
+                fill
+                sizes="320px"
+                className={`object-cover blur-[1px] transition-opacity duration-300 ${
+                  imageLoaded ? 'opacity-80' : 'opacity-0'
+                }`}
+                priority
+                quality={70}
+                onLoad={() => setImageLoaded(true)}
+              />
+            </>
+          ) : (
+            <div className="w-full h-full bg-secondary flex items-center justify-center">
+              <Film className="w-16 h-16 text-primary" />
+            </div>
+          )}
+          {userId === movie.publisherId && (
+            <div className="absolute top-2 left-3 flex gap-2 z-10">
+              <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+                <AlertDialogTrigger asChild>
+                  <Button variant={'destructive'} size={'sm'}>
+                    <X className="w-4 h-4" />
+                  </Button>
+                </AlertDialogTrigger>
+                <AlertDialogContent>
+                  <AlertDialogHeader>
+                    <AlertDialogTitle>Eliminar Película</AlertDialogTitle>
+                    <AlertDialogDescription>
+                      ¿Estás seguro que quieres eliminar <span className='text-primary'>{movie.title}</span>? Esta acción no se puede deshacer y eliminará todos los comentarios, calificaciones y votos asociados.
+                    </AlertDialogDescription>
+                  </AlertDialogHeader>
+                  <div className="py-4">
+                    <label className="text-sm font-medium text-primary">
+                      Escribe el título de la película para confirmar:
+                    </label>
+                    <Input
+                      value={deleteConfirmation}
+                      onChange={(e) => setDeleteConfirmation(e.target.value)}
+                      placeholder={movie.title}
+                      className="mt-2"
+                    />
+                  </div>
+                  <AlertDialogFooter>
+                    <AlertDialogCancel disabled={isDeleting}>Cancelar</AlertDialogCancel>
+                    <AlertDialogAction
+                      onClick={handleDeleteMovie}
+                      disabled={isDeleting || deleteConfirmation !== movie.title}
+                      className="bg-destructive hover:bg-destructive/90"
+                    >
+                      {isDeleting ? 'Eliminando...' : 'Eliminar'}
+                    </AlertDialogAction>
+                  </AlertDialogFooter>
+                </AlertDialogContent>
+              </AlertDialog>
+              <Button variant={'outline'} size={'sm'} onClick={() => setEditDialogOpen(true)}>
+                <Settings className="w-4 h-4" />
+              </Button>
+            </div>
+          )}
+
+          {/* Edit Dialog */}
+          <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
+            <DialogContent className="max-w-md">
+              <DialogHeader>
+                <DialogTitle>Editar Película</DialogTitle>
+                <DialogDescription>
+                  Modifica los detalles de la película.
+                </DialogDescription>
+              </DialogHeader>
+              <div className="space-y-4">
+                <div>
+                  <Label>Título</Label>
                   <Input
-                    value={deleteConfirmation}
-                    onChange={(e) => setDeleteConfirmation(e.target.value)}
-                    placeholder={movie.title}
-                    className="mt-2"
+                    value={editTitle}
+                    onChange={(e) => setEditTitle(e.target.value)}
                   />
                 </div>
-                <AlertDialogFooter>
-                  <AlertDialogCancel disabled={isDeleting}>Cancelar</AlertDialogCancel>
-                  <AlertDialogAction
-                    onClick={handleDeleteMovie}
-                    disabled={isDeleting || deleteConfirmation !== movie.title}
-                    className="bg-destructive hover:bg-destructive/90"
-                  >
-                    {isDeleting ? 'Eliminando...' : 'Eliminar'}
-                  </AlertDialogAction>
-                </AlertDialogFooter>
-              </AlertDialogContent>
-            </AlertDialog>
-            <Button variant={'outline'} size={'sm'} onClick={() => setEditDialogOpen(true)}>
-              <Settings className="w-4 h-4" />
-            </Button>
-          </div>
-        )}
-
-        {/* Edit Dialog */}
-        <Dialog open={editDialogOpen} onOpenChange={setEditDialogOpen}>
-          <DialogContent className="max-w-md">
-            <DialogHeader>
-              <DialogTitle>Editar Película</DialogTitle>
-              <DialogDescription>
-                Modifica los detalles de la película.
-              </DialogDescription>
-            </DialogHeader>
-            <div className="space-y-4">
-              <div>
-                <Label>Título</Label>
-                <Input
-                  value={editTitle}
-                  onChange={(e) => setEditTitle(e.target.value)}
-                />
+                <div>
+                  <Label>Descripción</Label>
+                  <Textarea
+                    value={editDescription}
+                    onChange={(e) => setEditDescription(e.target.value)}
+                    rows={3}
+                  />
+                </div>
+                <div>
+                  <Label>Año</Label>
+                  <Input
+                    type="number"
+                    value={editYear}
+                    onChange={(e) => setEditYear(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <Label>URL de Imagen</Label>
+                  <Input
+                    value={editImageUrl}
+                    onChange={(e) => setEditImageUrl(e.target.value)}
+                  />
+                </div>
+                <div>
+                  <Label>Enlaces</Label>
+                  {editLinks.map((link, index) => (
+                    <div key={index} className="flex gap-2 mb-2">
+                      <Input
+                        placeholder="https://..."
+                        value={link}
+                        onChange={(e) => updateEditLink(index, e.target.value)}
+                      />
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => removeEditLink(index)}
+                      >
+                        <X className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  ))}
+                  <Button type="button" variant="outline" onClick={addEditLink}>
+                    Agregar Enlace
+                  </Button>
+                </div>
               </div>
-              <div>
-                <Label>Descripción</Label>
-                <Textarea
-                  value={editDescription}
-                  onChange={(e) => setEditDescription(e.target.value)}
-                  rows={3}
-                />
-              </div>
-              <div>
-                <Label>Año</Label>
-                <Input
-                  type="number"
-                  value={editYear}
-                  onChange={(e) => setEditYear(e.target.value)}
-                />
-              </div>
-              <div>
-                <Label>URL de Imagen</Label>
-                <Input
-                  value={editImageUrl}
-                  onChange={(e) => setEditImageUrl(e.target.value)}
-                />
-              </div>
-              <div>
-                <Label>Enlaces</Label>
-                {editLinks.map((link, index) => (
-                  <div key={index} className="flex gap-2 mb-2">
-                    <Input
-                      placeholder="https://..."
-                      value={link}
-                      onChange={(e) => updateEditLink(index, e.target.value)}
-                    />
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => removeEditLink(index)}
-                    >
-                      <X className="w-4 h-4" />
-                    </Button>
-                  </div>
-                ))}
-                <Button type="button" variant="outline" onClick={addEditLink}>
-                  Agregar Enlace
+              <DialogFooter>
+                <Button variant="outline" onClick={() => setEditDialogOpen(false)}>
+                  Cancelar
                 </Button>
+                <Button onClick={handleUpdateMovie} disabled={isUpdating}>
+                  {isUpdating ? 'Actualizando...' : 'Actualizar'}
+                </Button>
+              </DialogFooter>
+            </DialogContent>
+          </Dialog>
+          <div className="absolute top-2 right-3 z-10">
+            <div
+              className="bg-black/70 backdrop-blur-sm px-3 py-1.5 rounded-lg h-7 flex items-center"
+              onMouseEnter={() => setRatingHovered(true)}
+              onMouseLeave={() => setRatingHovered(false)}
+            >
+              {ratingHovered ? (
+                <div className="flex items-center gap-1">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <button
+                      key={star}
+                      className={`transition-all duration-200 cursor-pointer ${
+                        userRating && star <= userRating ? 'scale-105' : ''
+                      }`}
+                      onMouseEnter={() => setHoveredStar(star)}
+                      onMouseLeave={() => setHoveredStar(null)}
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        handleRateMovie(star)
+                        setRatingHovered(false)
+                        setHoveredStar(null)
+                      }}
+                      disabled={isRatingLoading}
+                      aria-label={`Calificar con ${star} estrella${star !== 1 ? 's' : ''}`}
+                    >
+                      <Star
+                        className={`w-4 h-4 transition-colors ${
+                          star <= (hoveredStar || userRating || 0)
+                            ? 'fill-yellow-400 text-yellow-400'
+                            : 'text-gray-300'
+                        }`}
+                      />
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <div className="flex items-center gap-1 cursor-pointer">
+                  {userRating && <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />}
+                  <span className="text-white font-medium text-sm">
+                    {displayRating > 0 ? displayRating.toFixed(1) : 'N/A'}
+                  </span>
+                </div>
+              )}
+            </div>
+          </div>
+          {/* TÍTULO + PUBLISHER + LIKE/DISLIKE */}
+          <div className="absolute bottom-0 left-0 right-0 z-10">
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent" />
+            <div className="relative z-10 p-4 flex justify-between items-start">
+              <div>
+                <h3 className="text-lg font-bold text-white leading-tight">
+                  {movie.title}
+                </h3>
+                <div className="flex items-center gap-3 text-sm text-gray-200 mt-1">
+                  {movie.publisherId === userId ? (
+                    <div className="flex items-center gap-1">
+                      <Crown className="w-4 h-4 text-yellow-400" />
+                      <span>Tú</span>
+                    </div>
+                  ) : (
+                    <span>{movie.publisher?.name || 'Usuario'}</span>
+                  )}
+                </div>
               </div>
             </div>
-            <DialogFooter>
-              <Button variant="outline" onClick={() => setEditDialogOpen(false)}>
-                Cancelar
-              </Button>
-              <Button onClick={handleUpdateMovie} disabled={isUpdating}>
-                {isUpdating ? 'Actualizando...' : 'Actualizar'}
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
-        <div className="absolute top-2 right-3">
-          <div
-            className="bg-black/70 backdrop-blur-sm px-3 py-1.5 rounded-lg h-7 flex items-center"
-            onMouseEnter={() => setRatingHovered(true)}
-            onMouseLeave={() => setRatingHovered(false)}
-          >
-            {ratingHovered ? (
-              <div className="flex items-center gap-1">
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <button
-                    key={star}
-                    className={`transition-all duration-200 cursor-pointer ${
-                      userRating && star <= userRating ? 'scale-105' : ''
-                    }`}
-                    onMouseEnter={() => setHoveredStar(star)}
-                    onMouseLeave={() => setHoveredStar(null)}
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      handleRateMovie(star)
-                      setRatingHovered(false)
-                      setHoveredStar(null)
-                    }}
-                    disabled={isRatingLoading}
-                  >
-                    <Star
-                      className={`w-4 h-4 transition-colors ${
-                        star <= (hoveredStar || userRating || 0)
-                          ? 'fill-yellow-400 text-yellow-400'
-                          : 'text-gray-300'
-                      }`}
-                    />
-                  </button>
-                ))}
+          </div>
+        </div>
+
+        {/* CHEVRON siempre abajo */}
+        <div
+          className="absolute left-1/2 bottom-0 transform -translate-x-1/2 z-20 cursor-pointer transition-transform duration-300"
+          onClick={toggle}
+        >
+          <ChevronUp
+            className={`w-6 h-6 text-primary transition-transform duration-300 ${
+              isExpanded ? 'rotate-180' : 'rotate-0'
+            }`}
+          />
+        </div>
+        <CardContent className="flex-1 flex flex-col">
+          <div className="space-y-2 mb-3">
+            {movie.createdAt && (
+              <div className="text-sm text-muted-foreground">
+                <span className="font-medium text-primary">Publicado:</span> {new Date(movie.createdAt).toLocaleDateString('es-ES', {
+                  year: 'numeric',
+                  month: 'short',
+                  day: 'numeric'
+                })}
               </div>
-            ) : (
-              <div className="flex items-center gap-1 cursor-pointer">
-                {userRating && <Star className="w-4 h-4 fill-yellow-400 text-yellow-400" />}
-                <span className="text-white font-medium text-sm">
-                  {displayRating > 0 ? displayRating.toFixed(1) : 'N/A'}
-                </span>
+            )}
+            {movie.year && (
+              <div className="text-sm text-muted-foreground">
+                <span className="font-medium text-primary">Año:</span> {movie.year}
               </div>
             )}
           </div>
-        </div>
-        {/* TÍTULO + PUBLISHER + LIKE/DISLIKE */}
-        <div className="absolute bottom-0 left-0 right-0">
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent" />
-          <div className="relative z-10 p-4 flex justify-between items-start">
-            <div>
-              <h3 className="text-lg font-bold text-white leading-tight">
-                {movie.title}
-              </h3>
-              <div className="flex items-center gap-3 text-sm text-gray-200 mt-1">
-                {movie.publisherId === userId ? (
-                  <div className="flex items-center gap-1">
-                    <Crown className="w-4 h-4 text-yellow-400" />
-                    <span>Tú</span>
-                  </div>
-                ) : (
-                  <span>{movie.publisher?.name || 'Usuario'}</span>
+          <div
+            className={`flex-1 overflow-hidden transition-all duration-500 ease-in-out ${
+              isExpanded 
+                ? 'max-h-[500px] opacity-100' 
+                : 'max-h-0 opacity-0'
+            }`}
+            style={{
+              transitionProperty: 'max-height, opacity',
+              transitionDelay: isExpanded ? '0ms, 0ms' : '0ms, 0ms'
+            }}
+          >
+            <div className={`transition-opacity duration-500 ease-in-out ${
+              isExpanded ? 'opacity-100' : 'opacity-0'
+            }`}>
+              <Descripción movieData={movie} />
+              <div className="pt-2 pb-4 space-y-4">
+                <div className="flex flex-col gap-3">
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      setCommentsOpen(true)
+                      setHasOpenedComments(true)
+                      setIsExpanded(true)
+                    }}
+                  >
+                    <MessageCircle className="w-4 h-4 mr-2" />
+                    Ver comentarios ({movie._count?.comments ?? movie.comments?.length ?? 0})
+                  </Button>
+                </div>
+                
+                {renderWatchButton({ movieData: movie })}
+                {movie.links && movie.links.length > 0 && (
+                  <Select onValueChange={(value) => window.open(value, '_blank')}>
+                    <SelectTrigger className="w-full">
+                      <div className="flex items-center gap-1">
+                        <ExternalLink className="w-3 h-3" />
+                        <SelectValue placeholder={`Ver enlaces ${movie.links.length}`} />
+                      </div>
+                    </SelectTrigger>
+                    <SelectContent>
+                      {movie.links.map((link, index) => (
+                        <SelectItem key={index} value={link}>
+                          Enlace {index + 1}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
                 )}
               </div>
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* CHEVRON siempre abajo */}
-      <div
-        className="absolute left-1/2 bottom-0 transform -translate-x-1/2 z-20 cursor-pointer transition-transform duration-400"
-        onClick={toggle}
-      >
-        <ChevronUp
-          className={`w-6 h-6 text-primary transition-transform ${
-            isExpanded ? 'rotate-180' : 'rotate-0'
-          }`}
-        />
-      </div>
-      <CardContent className="flex-1 flex flex-col">
-        <div className="space-y-2 mb-3">
-          {movie.createdAt && (
-            <div className="text-sm text-muted-foreground">
-              <span className="font-medium text-primary">Publicado:</span> {new Date(movie.createdAt).toLocaleDateString('es-ES', {
-                year: 'numeric',
-                month: 'short',
-                day: 'numeric'
-              })}
-            </div>
-          )}
-          {movie.year && (
-            <div className="text-sm text-muted-foreground">
-              <span className="font-medium text-primary">Año:</span> {movie.year}
-            </div>
-          )}
-        </div>
-        <div
-          className={`flex-1 overflow-hidden transition-all duration-500 ease-in-out
-              ${isExpanded ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'}`}
-        >
-          <Descripción movieData={movie} />
-          <div className="pt-2 pb-4 space-y-4">
-            <div className="flex flex-col gap-3">
-              {/* {((movie._count?.comments ?? movie.comments?.length ?? 0) > 0) && (
-                <div className="flex items-center gap-2 text-xs font-semibold text-muted-foreground">
-                  <span>Comentarios</span>
-                  <span className="text-primary">{movie._count?.comments ?? movie.comments?.length ?? 0}</span>
-                </div>
-              )} */}
-              <div className="max-h-[200px] overflow-y-auto space-y-3">
-                {/* TODO: Mostrar preview del top comment cuando se implemente correctamente */}
-              </div>
-              <Button
-                variant="outline"
-                onClick={() => {
-                  setCommentsOpen(true)
-                  setIsExpanded(true)
-                }}
-              >
-                <MessageCircle className="w-4 h-4 mr-2" />
-                Ver comentarios ({movie._count?.comments ?? movie.comments?.length ?? 0})
-              </Button>
-            </div>
-            <Comments
-              movieData={movie}
-              open={commentsOpen}
-              onOpenChange={setCommentsOpen}
-              movieId={movie.id}
-              groupId={groupId}
-              userId={userId}
-            />
-            
-            {renderWatchButton({ movieData: movie })}
-            {movie.links && movie.links.length > 0 && ( 
-              <Select onValueChange={(value) => window.open(value, '_blank')}>
-                <SelectTrigger className="w-full">
-                  <div className="flex items-center gap-1">
-                    <ExternalLink className="w-3 h-3" />
-                    <SelectValue placeholder={`Ver enlaces ${movie.links.length}`} />
-                  </div>
-                </SelectTrigger>
-                <SelectContent>
-                  {movie.links.map((link, index) => (
-                    <SelectItem key={index} value={link}>
-                      Enlace {index + 1}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select> 
-            )}
-          </div>
-        </div>
-      </CardContent>
-    </Card>
+        </CardContent>
+      </Card>
+      {/* Renderizar Comments solo cuando se ha abierto al menos una vez */}
+      {hasOpenedComments && MemoizedComments}
     </div>
   )
 }

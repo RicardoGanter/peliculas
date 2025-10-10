@@ -79,7 +79,7 @@ export const Sidebar = () => {
         <div className="hidden lg:block">
           <Popover>
             <PopoverTrigger asChild>
-              <Button variant="ghost" size="icon" className="rounded-full bg-secondary text-primary-foreground">
+              <Button variant="ghost" size="icon" className="rounded-full bg-secondary text-primary-foreground" aria-label="Menú de usuario">
                 <User className="h-5 w-5" />
               </Button>
             </PopoverTrigger>
@@ -175,6 +175,7 @@ export const Sidebar = () => {
               variant="ghost"
               size="icon"
               className="lg:hidden text-foreground"
+              aria-label="Abrir menú móvil"
             >
               <Menu className="h-5 w-5" />
             </Button>

@@ -116,7 +116,7 @@ export default function LoginForm() {
     //   <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6 w-full max-w-sm">
     <div className="space-y-6 w-full max-w-sm">
       <div className="text-center space-y-1">
-        <h2 className="text-2xl font-bold">Accede o Regístrate</h2>
+        <h2 className="text-2xl font-bold text-secondary-foreground">Accede o Regístrate</h2>
         <p className="text-sm text-muted-foreground">
           {/* Te enviaremos un enlace seguro. Si no tienes cuenta, la crearemos automáticamente. */}
           Inicia sesión con Google.
@@ -169,7 +169,7 @@ export default function LoginForm() {
       <Button
         variant="outline"
         className="w-full flex gap-2 items-center justify-center"
-        onClick={() => signIn('google', { callbackUrl: '/dashboard' })}
+        onClick={() => signIn('google', { callbackUrl: '/aplicacion' })}
       >
         <FcGoogle className="h-5 w-5" />
         Iniciar sesión con Google

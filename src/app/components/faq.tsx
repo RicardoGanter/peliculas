@@ -32,7 +32,7 @@ export const Faq = () => {
             Preguntas Frecuentes
           </h2>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-            Todo lo que necesitas saber sobre FilmQuest
+            Todo lo que necesitas saber sobre PelisApp
           </p>
         </motion.div>
 
