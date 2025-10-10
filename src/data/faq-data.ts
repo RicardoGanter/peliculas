@@ -25,8 +25,8 @@ export const faqData: FAQItem[] = [
     answer: 'Los rangos van desde Bronce hasta global elite. Cada rango desbloquea nuevas funcionalidades, estilos visuales y privilegios en la comunidad.'
   },
   {
-    question: '¿Es gratis usar FilmQuest?',
-    answer: 'Sí, FilmQuest es completamente gratuito.'
+    question: '¿Es gratis usar PelisApp?',
+    answer: 'Sí, PelisApp es completamente gratuito.'
   },
   {
     question: '¿Puedo crear grupos temáticos?',

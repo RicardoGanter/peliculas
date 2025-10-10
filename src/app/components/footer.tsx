@@ -19,7 +19,7 @@ export const Footer = () => {
         <div className="grid md:grid-cols-4 gap-8 mb-8">
           <div className="md:col-span-2">
             <h3 className="text-2xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent mb-4">
-              FilmQuest
+              PelisApp
             </h3>
             <p className="text-muted-foreground max-w-md">
               La plataforma definitiva para cinéfilos que buscan compartir, descubrir y competir con sus películas favoritas.
@@ -29,7 +29,7 @@ export const Footer = () => {
         <div className="border-t border-border/50 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <p className="text-muted-foreground text-sm">
-              © 2025 FilmQuest - Proyecto Portfolio de Desarrollo Full-Stack
+              © 2025 PelisApp - Proyecto Portfolio de Desarrollo Full-Stack
             </p>
             <div className="flex items-center space-x-4">
               <Button variant="secondary" size="sm" asChild>

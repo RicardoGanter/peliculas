@@ -1,7 +1,7 @@
 export const siteConfig = {
-  name: 'FilmQuest',
+  name: 'PelisApp',
   description: 'La plataforma definitiva para cinéfilos que buscan compartir, descubrir y competir con sus películas favoritas',
-  url: 'https://filmquest.dev',
+  url: 'https://PelisApp.dev',
   ogImage: '/og-image.jpg',
   links: {
     github: 'https://github.com',
