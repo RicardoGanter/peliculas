@@ -6,7 +6,6 @@ import { useEffect, useState } from 'react'
 import { RedirectButton } from './redirectButton'
 import { Logo } from '@/components/ui/logo'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
-import { Button } from '@/components/ui/button'
 
 export const Navbar = () => {
   const [headerVisible, setHeaderVisible] = useState(true)
