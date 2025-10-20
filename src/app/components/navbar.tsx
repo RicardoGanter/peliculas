@@ -1,136 +1,73 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { useEffect, useState } from 'react'
-
+import { Link as ScrollLink } from 'react-scroll'
 import { RedirectButton } from './redirectButton'
 import { Logo } from '@/components/ui/logo'
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
+import { Button } from '@/components/ui/button'
+import { Menu } from 'lucide-react'
 
 export const Navbar = () => {
-  const [headerVisible, setHeaderVisible] = useState(true)
-  const [lastScrollY, setLastScrollY] = useState(0)
-
-  useEffect(() => {
-    const handleScroll = () => {
-      setHeaderVisible(window.scrollY < lastScrollY || window.scrollY < 100)
-      setLastScrollY(window.scrollY)
-    }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [lastScrollY])
-
-  const navItems = ['Inicio', 'Explorar', 'Desafíos', 'Clasificación']
-
+  const navItems = ['Inicio', 'Características', 'Roadmap', 'Dudas']
   return (
-    <motion.header
-      animate={{ y: headerVisible ? 0 : '-100%' }}
-      transition={{ duration: 0.3, ease: 'easeInOut' }}
-      className="sticky top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-xl shadow-lg "
-    >
-      <div className="max-w-7xl mx-auto px-6 md:px-16">
-        <div className="flex items-center justify-between py-3">
-          {/* Logo */}
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-            className="cursor-pointer"
-          >
+    <>
+      <div className="fixed top-0 left-0 w-screen h-2 md:h-20 pointer-events-none z-40 backdrop-blur-xl" />
+      <header className="z-50 sticky top-1 md:top-6 left-0 mx-1 lg:mx-20 bg-background/70 rounded-full backdrop-blur-xl shadow-lg border border-primary">
+        <div className="ml-6 lg:ml-15 mr-2">
+          <div className="flex items-center justify-between py-2 mx-0">
             <Logo />
-          </motion.div>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
-            {navItems.map((item, index) => (
-              <motion.a
-                key={item}
-                href={item === 'Inicio' ? '#' : `#${item.toLowerCase()}`}
-                onClick={(e) => {
-                  if (item === 'Inicio') {
-                    e.preventDefault()
-                    window.scrollTo({ top: 0, behavior: 'smooth' })
-                  } else {
-                    e.preventDefault()
-                    const sectionId = item.toLowerCase()
-                    const element = document.getElementById(sectionId)
-                    if (element) {
-                      element.scrollIntoView({ behavior: 'smooth' })
-                    }
-                  }
-                }}
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-                className="text-foreground hover:text-primary transition-colors duration-200 font-medium relative group cursor-pointer"
-              >
-                {item}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-primary group-hover:w-full transition-all duration-200" />
-              </motion.a>
-            ))}
-          </nav>
-
-          {/* Desktop CTA */}
-          <div className="hidden md:block">
+            {/* Desktop Navigation */}
+            <nav className="hidden md:flex items-center space-x-4 lg:space-x-8">
+              {navItems.map((item) => (
+                <ScrollLink
+                  key={item}
+                  to={item.toLowerCase()}
+                  smooth={true}
+                  duration={500}
+                  offset={-80}
+                  className="text-foreground hover:text-primary text-xl font-light cursor-pointer transition-colors duration-200"
+                >
+                  {item}
+                </ScrollLink>
+              ))}
+            </nav>
             <RedirectButton />
+            {/* Mobile Menu */}
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="outline" size="sm" className="md:hidden mr-9">
+                  <Menu />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-80 overflow-y-auto p-4">
+                <SheetHeader>
+                  <SheetTitle className="sr-only">Menú de navegación</SheetTitle>
+                </SheetHeader>
+                <div className="flex flex-col h-full">
+                  <div className="mb-6">
+                    <Logo />
+                  </div>
+                  <div className="space-y-4 flex-1">
+                    {navItems.map((item) => (
+                      <ScrollLink
+                        key={item}
+                        to={item.toLowerCase()}
+                        smooth={true}
+                        duration={500}
+                        offset={-80}
+                        className="block text-primary-foreground font-medium py-2 cursor-pointer"
+                      >
+                        {item}
+                      </ScrollLink>
+                    ))}
+                  </div>
+                  <RedirectButton className="block w-full" />
+                </div>
+              </SheetContent>
+            </Sheet>
           </div>
-
-          {/* Mobile Menu Button */}
-          <Sheet>
-            <SheetTrigger asChild>
-              <motion.button
-                whileTap={{ scale: 0.95 }}
-                className="md:hidden p-2 rounded-lg bg-card/50 hover:bg-card/70 transition-colors text-primary-foreground"
-              >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                </svg>
-              </motion.button>
-            </SheetTrigger>
-            <SheetContent side="right" className="w-80 overflow-y-auto">
-              <SheetHeader>
-                <SheetTitle className="sr-only">Menú de navegación</SheetTitle>
-              </SheetHeader>
-              <div className="flex flex-col h-full">
-                {/* Logo */}
-                <div className="mb-6">
-                  <Logo />
-                </div>
-
-                {/* Navigation */}
-                <div className="space-y-4 flex-1">
-                  {navItems.map((item) => (
-                    <a
-                      key={item}
-                      href={item === 'Inicio' ? '#' : `#${item.toLowerCase()}`}
-                      onClick={(e) => {
-                        if (item === 'Inicio') {
-                          e.preventDefault()
-                          window.scrollTo({ top: 0, behavior: 'smooth' })
-                        } else {
-                          e.preventDefault()
-                          const sectionId = item.toLowerCase()
-                          const element = document.getElementById(sectionId)
-                          if (element) {
-                            element.scrollIntoView({ behavior: 'smooth' })
-                          }
-                        }
-                      }}
-                      className="block text-primary-foreground font-medium py-2"
-                    >
-                      {item}
-                    </a>
-                  ))}
-                </div>
-
-                {/* CTA */}
-                <div className="border-t border-border/50 pt-4">
-                  <RedirectButton />
-                </div>
-              </div>
-            </SheetContent>
-          </Sheet>
         </div>
-      </div>
-    </motion.header>
+      </header>
+    </>
   )
 }

@@ -11,9 +11,9 @@ const buttonVariants = cva(
         default: 
           'bg-gradient-to-br from-primary/80 via-primary to-purple-600/80 text-primary-foreground shadow-[0_0_30px_rgba(168,85,247,0.3),inset_0_1px_0_rgba(255,255,255,0.1)] border border-primary/40 backdrop-blur-md hover:shadow-[0_0_40px_rgba(168,85,247,0.5),inset_0_1px_0_rgba(255,255,255,0.2)] hover:border-primary/60 active:shadow-[0_0_20px_rgba(168,85,247,0.3),inset_0_2px_8px_rgba(0,0,0,0.3)]',
         destructive: 
-          'border-2 border-destructive bg-transparent backdrop-blur-sm text-destructive hover:bg-gradient-to-r hover:from-destructive/10 hover:via-destructive/20 hover:to-destructive/10 hover:shadow-[inset_0_0_20px_rgba(239,68,68,0.2)] active:bg-destructive/5 active:shadow-[inset_0_2px_8px_rgba(239,68,68,0.3)]',
+          'border-1 border-destructive bg-transparent backdrop-blur-sm text-destructive hover:bg-gradient-to-r hover:from-destructive/10 hover:via-destructive/20 hover:to-destructive/10 hover:shadow-[inset_0_0_20px_rgba(239,68,68,0.2)] active:bg-destructive/5 active:shadow-[inset_0_2px_8px_rgba(239,68,68,0.3)]',
         outline: 
-          'border-2 border-primary bg-transparent backdrop-blur-sm text-primary hover:bg-gradient-to-r hover:from-primary/10 hover:via-primary/20 hover:to-primary/10 hover:shadow-[inset_0_0_20px_rgba(168,85,247,0.2)] active:bg-primary/5 active:shadow-[inset_0_2px_8px_rgba(168,85,247,0.3)]',
+          'border-1 border-primary bg-transparent backdrop-blur-sm text-primary hover:bg-gradient-to-r hover:from-primary/10 hover:via-primary/20 hover:to-primary/10 hover:shadow-[inset_0_0_20px_rgba(168,85,247,0.2)] active:bg-primary/5 active:shadow-[inset_0_2px_8px_rgba(168,85,247,0.3)]',
         secondary: 
           'bg-gradient-to-br from-zinc-700 via-zinc-600 to-zinc-700 text-white backdrop-blur-md border border-zinc-500/30 shadow-[0_4px_20px_rgba(0,0,0,0.4)] hover:shadow-[0_6px_30px_rgba(168,85,247,0.2)] hover:border-primary/40 before:absolute before:inset-0 before:bg-gradient-to-t before:from-primary/10 before:to-transparent before:opacity-0 hover:before:opacity-100 before:transition-opacity before:duration-300 active:shadow-[inset_0_2px_8px_rgba(0,0,0,0.5)]',
         ghost: 
@@ -48,7 +48,7 @@ function Button({
   const Comp = asChild ? Slot : 'button'
   return (
     <Comp
-      data-slot="button"
+      data-slot={asChild ? undefined : 'button'}
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
     />

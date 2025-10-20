@@ -1,49 +1,24 @@
 'use client'
 
 import { motion } from 'framer-motion'
-
 import { RedirectButton } from './redirectButton'
+import { FontInriaSerif, FontPoppins } from '@/fonts/fonts'
+import { slideBottomToTop, slideLeftToRight } from '@/components/frame-motion-animation/slide'
 
-export const HeroSection = () => {
-  return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Floating elements */}
-      <div className="relative z-10 flex items-center gap-12 px-6 md:px-16 max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-          className="flex-1 text-center md:text-left"
-        >
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-5xl md:text-7xl font-extrabold leading-tight text-secondary "
-          >
-            Comparte Tus
-            <br/>
-            <span className="text-5xl md:text-7xl font-extrabold leading-tight text-primary">
-              Películas Favoritas
-            </span>
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-xl md:text-2xl font-medium mb-8 text-secondary-foreground/80 max-w-2xl"
-          >
-            Sube de nivel tu experiencia cinematográfica con misiones, logros y recompensas exclusivas.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-          >
-            <RedirectButton/>
-          </motion.div>
-        </motion.div>
-      </div>
-    </section>
-  )
-}
+export const HeroSection = ({ id }: { id?: string }) => (
+  <section id={id} className="min-h-screen flex flex-col items-start justify-center mx-2 lg:ml-32">
+    <div className="text-center md:text-left">
+      <motion.h1 {...slideLeftToRight(0.2)} viewport={{ once: true, amount: 0.5 }} className={`${FontPoppins.className} text-5xl md:text-6xl font-bold text-primary mb-8`}>
+        Comparte Tus<br />Películas Favoritas
+      </motion.h1>
+
+      <motion.p {...slideBottomToTop(0.3)} viewport={{ once: true, amount: 0.5 }} className={`${FontInriaSerif.className} text-xl md:text-3xl mb-8 text-secondary-foreground/80 max-w-2xl`}>
+        Descubre películas con amigos, comparte recomendaciones personalizadas por IA, y vive experiencias cinematográficas en comunidad.
+      </motion.p>
+
+      <motion.div {...slideBottomToTop(0.4)} viewport={{ once: true, amount: 0.5 }} >
+        <RedirectButton className='py-2' />
+      </motion.div>
+    </div>
+  </section>
+)

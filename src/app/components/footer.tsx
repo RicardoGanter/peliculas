@@ -3,24 +3,21 @@
 import { motion } from 'framer-motion'
 import { Github, Linkedin } from 'lucide-react'
 import Link from 'next/link'
-
+import { slideBottomToTop } from '@/components/frame-motion-animation/slide'
 import { Button } from '@/components/ui/button'
+import { Logo } from '@/components/ui/logo'
 
 export const Footer = () => {
   return (
     <motion.footer
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6 }}
-      viewport={{ once: true }}
+      {...slideBottomToTop(0)}
+      viewport={{ once: true, amount: 0.5 }}
       className="relative z-10 bg-gradient-to-t from-background/80 to-background/60 backdrop-blur-lg border-t border-border/50 mt-24 mx-12"
     >
       <div className="max-w-7xl mx-auto px-6 md:px-16 py-12">
         <div className="grid md:grid-cols-4 gap-8 mb-8">
           <div className="md:col-span-2">
-            <h3 className="text-2xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent mb-4">
-              PelisApp
-            </h3>
+            <Logo/>
             <p className="text-muted-foreground max-w-md">
               La plataforma definitiva para cinéfilos que buscan compartir, descubrir y competir con sus películas favoritas.
             </p>

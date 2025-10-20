@@ -20,7 +20,7 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: 'https',
-        hostname: 'https://ik.imagekit.io/84rnikwub/',
+        hostname: 'm.media-amazon.com',
       },
     ],
   },
