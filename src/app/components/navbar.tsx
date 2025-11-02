@@ -1,14 +1,14 @@
-'use client'
+"use client"
 
-import { Link as ScrollLink } from 'react-scroll'
-import { RedirectButton } from './redirectButton'
-import { Logo } from '@/components/ui/logo'
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
-import { Button } from '@/components/ui/button'
-import { Menu } from 'lucide-react'
+import { Link as ScrollLink } from "react-scroll"
+import { RedirectButton } from "./redirectButton"
+import { Logo } from "@/components/ui/logo"
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import { Button } from "@/components/ui/button"
+import { Menu } from "lucide-react"
 
 export const Navbar = () => {
-  const navItems = ['Inicio', 'Características', 'Roadmap', 'Dudas']
+  const navItems = ["Inicio", "Características", "Roadmap", "Dudas"]
   return (
     <>
       <div className="fixed top-0 left-0 w-screen h-2 md:h-20 pointer-events-none z-40 backdrop-blur-xl" />

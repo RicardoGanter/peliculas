@@ -1,12 +1,12 @@
-'use client'
+"use client"
 
-import { motion } from 'framer-motion'
-import { CheckCircle, Sparkles, Clock, ArrowRight } from 'lucide-react'
-import { Dialog, DialogContent, DialogTrigger, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { Card, CardContent, CardHeader } from '@/components/ui/card'
-import { roadmapItems, type RoadmapItem } from '@/data/roadmap-data'
-import { FontPoppins } from '@/fonts/fonts'
-import { slideLeftToRight } from '@/components/frame-motion-animation/slide'
+import { motion } from "framer-motion"
+import { CheckCircle, Sparkles, Clock, ArrowRight } from "lucide-react"
+import { Dialog, DialogContent, DialogTrigger, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Card, CardContent, CardHeader } from "@/components/ui/card"
+import { roadmapItems, type RoadmapItem } from "@/data/roadmap-data"
+import { FontPoppins } from "@/fonts/fonts"
+import { slideLeftToRight } from "@/components/frame-motion-animation/slide"
 
 interface StatusIconProps {
   status: string
@@ -17,31 +17,31 @@ interface StatusIconProps {
 const StatusIcon = ({ status, color, size = 6 }: StatusIconProps) => {
   const className = `w-${size} h-${size}`
   const props = { className, style: { color } }
-  if (status === 'completed') {return <CheckCircle {...props} />}
-  if (status === 'in-progress') {return <Sparkles {...props} />}
+  if (status === "completed") {return <CheckCircle {...props} />}
+  if (status === "in-progress") {return <Sparkles {...props} />}
   return <Clock {...props} />
 }
 
-const calculateProgress = (items: RoadmapItem['items']) => {
-  const completed = items.filter((item) => item.status === 'completed').length
+const calculateProgress = (items: RoadmapItem["items"]) => {
+  const completed = items.filter((item) => item.status === "completed").length
   return Math.round((completed / items.length) * 100)
 }
 
-const getPhaseStatus = (items: RoadmapItem['items']) => {
-  const completed = items.filter((item) => item.status === 'completed').length
-  const inProgress = items.filter((item) => item.status === 'in-progress').length
-  if (completed === items.length) {{return 'completed'}}
-  return inProgress > 0 || completed > 0 ? 'in-progress' : 'upcoming'
+const getPhaseStatus = (items: RoadmapItem["items"]) => {
+  const completed = items.filter((item) => item.status === "completed").length
+  const inProgress = items.filter((item) => item.status === "in-progress").length
+  if (completed === items.length) {{return "completed"}}
+  return inProgress > 0 || completed > 0 ? "in-progress" : "upcoming"
 }
 
 const getStatusLabel = (status: string) => {
-  const labels = { completed: 'Completado', 'in-progress': 'En progreso', planned: 'Planeado', upcoming: 'Próximo' }
+  const labels = { completed: "Completado", "in-progress": "En progreso", planned: "Planeado", upcoming: "Próximo" }
   return labels[status as keyof typeof labels] || status
 }
 
 const getItemColor = (itemStatus: string, phaseColor: string) => {
-  if (itemStatus === 'completed') {return phaseColor}
-  return itemStatus === 'in-progress' ? '#eab308' : '#6b7280'
+  if (itemStatus === "completed") {return phaseColor}
+  return itemStatus === "in-progress" ? "#eab308" : "#6b7280"
 }
 
 export const Roadmap = ({ id }: { id?: string }) => {
@@ -63,14 +63,14 @@ export const Roadmap = ({ id }: { id?: string }) => {
           {roadmapItems.map((phase, index) => {
             const progress = calculateProgress(phase.items)
             const phaseStatus = getPhaseStatus(phase.items)
-            const phaseName = phase.phase.replace(/Fase \d+: /, '')
+            const phaseName = phase.phase.replace(/Fase \d+: /, "")
 
             return (
               <div key={phase.phase} className="relative">
                 <motion.div {...slideLeftToRight(index * 0.1)} viewport={{ once: true }}>
                   <Dialog>
                     <DialogTrigger asChild>
-                      <Card className="cursor-pointer transition-all hover:shadow-xl border-2" style={{ borderColor: phaseStatus === 'completed' ? phase.colorHex : 'transparent' }}>
+                      <Card className="cursor-pointer transition-all hover:shadow-xl border-2" style={{ borderColor: phaseStatus === "completed" ? phase.colorHex : "transparent" }}>
                         <CardHeader className="pb-3">
                           <div className="flex items-center gap-3">
                             <StatusIcon status={phaseStatus} color={phase.colorHex} />
@@ -80,7 +80,7 @@ export const Roadmap = ({ id }: { id?: string }) => {
                         <CardContent>
                           <div className="space-y-2">
                             <div className="flex justify-between text-sm text-muted-foreground">
-                              <span>{phase.items.filter((item) => item.status === 'completed').length} / {phase.items.length}</span>
+                              <span>{phase.items.filter((item) => item.status === "completed").length} / {phase.items.length}</span>
                               <span>{progress}%</span>
                             </div>
                             <div className="w-full h-2 bg-muted rounded-full overflow-hidden">
@@ -115,7 +115,7 @@ export const Roadmap = ({ id }: { id?: string }) => {
                       <div className="space-y-2 mb-6">
                         <div className="flex justify-between text-sm text-muted-foreground">
                           <span>Progreso</span>
-                          <span>{phase.items.filter((item) => item.status === 'completed').length} / {phase.items.length}</span>
+                          <span>{phase.items.filter((item) => item.status === "completed").length} / {phase.items.length}</span>
                         </div>
                         <div className="w-full h-2 bg-muted rounded-full overflow-hidden">
                           <motion.div initial={{ width: 0 }} animate={{ width: `${progress}%` }} transition={{ duration: 0.6 }} className="h-full rounded-full" style={{ backgroundColor: phase.colorHex }} />
@@ -127,10 +127,10 @@ export const Roadmap = ({ id }: { id?: string }) => {
                         <h3 className="text-sm font-semibold text-muted-foreground uppercase tracking-wide">Tareas Incluidas</h3>
                         <div className="space-y-2">
                           {phase.items.map((item) => (
-                            <div key={item.name} className={`flex items-center gap-3 p-3 rounded-lg ${item.status === 'completed' ? 'bg-muted border border-border' : item.status === 'planned' ? 'bg-muted/50 border border-border/50 opacity-70' : 'bg-muted border border-border'}`}>
+                            <div key={item.name} className={`flex items-center gap-3 p-3 rounded-lg ${item.status === "completed" ? "bg-muted border border-border" : item.status === "planned" ? "bg-muted/50 border border-border/50 opacity-70" : "bg-muted border border-border"}`}>
                               <StatusIcon status={item.status} color={getItemColor(item.status, phase.colorHex)} />
                               <div className="flex-1">
-                                <p className={`text-sm font-medium ${item.status === 'planned' ? 'text-muted-foreground' : 'text-foreground'}`}>
+                                <p className={`text-sm font-medium ${item.status === "planned" ? "text-muted-foreground" : "text-foreground"}`}>
                                   {item.name}
                                 </p>
                                 <p className="text-xs text-muted-foreground">{getStatusLabel(item.status)}</p>
@@ -146,16 +146,16 @@ export const Roadmap = ({ id }: { id?: string }) => {
                 {/* Arrows */}
                 {index < roadmapItems.length - 1 && (
                   <>
-                    <motion.div animate={{ y: [0, 3, 0], opacity: [0.7, 1, 0.7] }} transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }} className="md:hidden flex justify-center mt-4">
+                    <motion.div animate={{ y: [0, 3, 0], opacity: [0.7, 1, 0.7] }} transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }} className="md:hidden flex justify-center mt-4">
                       <ArrowRight className="w-5 h-5 text-primary rotate-90" />
                     </motion.div>
                     {index % 2 === 0 && index < roadmapItems.length - 1 && (
-                      <motion.div animate={{ x: [0, 3, 0], opacity: [0.7, 1, 0.7] }} transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }} className="hidden md:flex lg:hidden absolute top-1/2 -right-6 transform -translate-y-1/2 z-10">
+                      <motion.div animate={{ x: [0, 3, 0], opacity: [0.7, 1, 0.7] }} transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }} className="hidden md:flex lg:hidden absolute top-1/2 -right-6 transform -translate-y-1/2 z-10">
                         <ArrowRight className="w-5 h-5 text-primary" />
                       </motion.div>
                     )}
                     {index % 3 !== 2 && (
-                      <motion.div animate={{ x: [0, 3, 0], opacity: [0.7, 1, 0.7] }} transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }} className="hidden lg:flex absolute top-1/2 -right-6 transform -translate-y-1/2 z-10">
+                      <motion.div animate={{ x: [0, 3, 0], opacity: [0.7, 1, 0.7] }} transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }} className="hidden lg:flex absolute top-1/2 -right-6 transform -translate-y-1/2 z-10">
                         <ArrowRight className="w-5 h-5 text-primary" />
                       </motion.div>
                     )}

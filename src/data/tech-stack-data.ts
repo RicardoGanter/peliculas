@@ -1,5 +1,5 @@
-import { SiNextdotjs, SiTailwindcss, SiTypescript, SiMongodb, SiPnpm, SiFirebase, SiVercel, SiGit } from 'react-icons/si'
-import { FaShieldAlt } from 'react-icons/fa'
+import { SiNextdotjs, SiTailwindcss, SiTypescript, SiMongodb, SiPnpm, SiFirebase, SiVercel, SiGit } from "react-icons/si"
+import { FaShieldAlt } from "react-icons/fa"
 
 export interface TechItem {
 	name: string
@@ -8,47 +8,47 @@ export interface TechItem {
 
 export const techStackData: TechItem[] = [
   {
-    name: 'Next.js',
+    name: "Next.js",
     logo: SiNextdotjs
   },
   {
-    name: 'Tailwind CSS',
+    name: "Tailwind CSS",
     logo: SiTailwindcss
   },
   {
-    name: 'TypeScript',
+    name: "TypeScript",
     logo: SiTypescript
   },
   {
-    name: 'Prisma + MongoDB',
+    name: "Prisma + MongoDB",
     logo: SiMongodb
   },
   {
-    name: 'PNPM',
+    name: "PNPM",
     logo: SiPnpm
   },
   {
-    name: 'shadcn/ui',
+    name: "shadcn/ui",
     logo: SiNextdotjs
   },
   {
-    name: 'Firebase',
+    name: "Firebase",
     logo: SiFirebase
   },
   {
-    name: 'Zod',
+    name: "Zod",
     logo: FaShieldAlt
   },
   {
-    name: 'Vercel',
+    name: "Vercel",
     logo: SiVercel
   },
   {
-    name: 'Git',
+    name: "Git",
     logo: SiGit
   },
   {
-    name: 'Turbopack',
+    name: "Turbopack",
     logo: SiNextdotjs
   }
 ]

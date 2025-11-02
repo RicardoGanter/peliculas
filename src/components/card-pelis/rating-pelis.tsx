@@ -1,7 +1,7 @@
-'use client'
+"use client"
 
-import { useState } from 'react'
-import { Star } from 'lucide-react'
+import { useState } from "react"
+import { Star } from "lucide-react"
 
 interface MovieRating {
   rating: number
@@ -53,15 +53,15 @@ export const Rating = ({ movieData, onRate }: RatingProps) => {
                 <Star
                   className={`w-5 h-5 transition-colors ${
                     star <= (hoveredRating || displayRating)
-                      ? 'fill-yellow-400 text-yellow-400'
-                      : 'text-gray-300 hover:text-yellow-400'
+                      ? "fill-yellow-400 text-yellow-400"
+                      : "text-gray-300 hover:text-yellow-400"
                   }`}
                 />
               </button>
             ))}
           </div>
           <span className="text-sm font-medium">
-            {displayRating > 0 ? displayRating.toFixed(1) : 'Sin calificar'}
+            {displayRating > 0 ? displayRating.toFixed(1) : "Sin calificar"}
           </span>
         </div>
       </div>

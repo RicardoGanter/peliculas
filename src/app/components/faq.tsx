@@ -1,20 +1,20 @@
-'use client'
+"use client"
 
-import { motion } from 'framer-motion'
+import { motion } from "framer-motion"
 
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from '@/components/ui/accordion'
-import { faqData } from '@/data/faq-data'
-import { FontPoppins } from '@/fonts/fonts'
+} from "@/components/ui/accordion"
+import { faqData } from "@/data/faq-data"
+import { FontPoppins } from "@/fonts/fonts"
 
 export const Faq = ({ id }: { id?: string }) => {
   return (
     <motion.section
-      id={id || 'clasificación'}
+      id={id || "clasificación"}
       initial={{ opacity: 0, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}

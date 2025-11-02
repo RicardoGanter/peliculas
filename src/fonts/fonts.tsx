@@ -1,15 +1,15 @@
-import { Inter, Poppins, Inria_Serif } from 'next/font/google'
+import { Inter, Poppins, Inria_Serif } from "next/font/google"
 
 export const FontPoppins = Poppins({
-  subsets: ['latin'],
-  weight: ['400', '600'], // elige los que usarás
+  subsets: ["latin"],
+  weight: ["400", "600"], // elige los que usarás
 })
 
 export const FontInter = Inter({
-  subsets: ['latin'],
+  subsets: ["latin"],
 })
 
 export const FontInriaSerif = Inria_Serif({
-  subsets: ['latin'],
-  weight: ['400', '700'],
+  subsets: ["latin"],
+  weight: ["400", "700"],
 })

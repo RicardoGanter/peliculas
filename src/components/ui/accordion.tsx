@@ -1,9 +1,9 @@
-'use client'
+"use client"
 
-import * as React from 'react'
-import * as AccordionPrimitive from '@radix-ui/react-accordion'
-import { ChevronDownIcon } from 'lucide-react'
-import { cn } from '@/lib/utils'
+import * as React from "react"
+import * as AccordionPrimitive from "@radix-ui/react-accordion"
+import { ChevronDownIcon } from "lucide-react"
+import { cn } from "@/lib/utils"
 
 function Accordion({
   ...props
@@ -18,7 +18,7 @@ function AccordionItem({
   return (
     <AccordionPrimitive.Item
       data-slot="accordion-item"
-      className={cn('border-b border-primary/20 last:border-b-0', className)}
+      className={cn("border-b border-primary/20 last:border-b-0", className)}
       {...props}
     />
   )
@@ -34,7 +34,7 @@ function AccordionTrigger({
       <AccordionPrimitive.Trigger
         data-slot="accordion-trigger"
         className={cn(
-          'focus-visible:border-ring focus-visible:ring-ring/50 flex flex-1 items-start justify-between gap-4 rounded-lg py-4 text-left text-sm font-semibold transition-all outline-none hover:text-primary focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 [&[data-state=open]>svg]:rotate-180 [&[data-state=open]>svg]:text-primary',
+          "focus-visible:border-ring focus-visible:ring-ring/50 flex flex-1 items-start justify-between gap-4 rounded-lg py-4 text-left text-sm font-semibold transition-all outline-none hover:text-primary focus-visible:ring-2 disabled:pointer-events-none disabled:opacity-50 [&[data-state=open]>svg]:rotate-180 [&[data-state=open]>svg]:text-primary",
           className
         )}
         {...props}
@@ -57,7 +57,7 @@ function AccordionContent({
       className="data-[state=closed]:animate-accordion-up data-[state=open]:animate-accordion-down overflow-hidden text-sm transition-all"
       {...props}
     >
-      <div className={cn('pt-0 pb-4 text-muted-foreground', className)}>{children}</div>
+      <div className={cn("pt-0 pb-4 text-muted-foreground", className)}>{children}</div>
     </AccordionPrimitive.Content>
   )
 }

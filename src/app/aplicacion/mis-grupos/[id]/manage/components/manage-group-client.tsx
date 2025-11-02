@@ -1,30 +1,30 @@
-'use client'
+"use client"
 
-import { useState, useEffect } from 'react'
-import { Users, Settings, ChevronRight, Crown, Search, Ban, ArrowLeft, UserPlus, Mail } from 'lucide-react'
-import { useRouter } from 'next/navigation'
-import Link from 'next/link'
-import { useAction } from 'next-safe-action/hooks'
-import { toast } from 'sonner'
-import { motion } from 'framer-motion'
+import { useState, useEffect } from "react"
+import { Users, Settings, ChevronRight, Crown, Search, Ban, ArrowLeft, UserPlus, Mail } from "lucide-react"
+import { useRouter } from "next/navigation"
+import Link from "next/link"
+import { useAction } from "next-safe-action/hooks"
+import { toast } from "sonner"
+import { motion } from "framer-motion"
 
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Button } from '@/components/ui/button'
-import { Badge } from '@/components/ui/badge'
-import { Input } from '@/components/ui/input'
-import { Textarea } from '@/components/ui/textarea'
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { DeleteGroup } from '@/app/aplicacion/grupos/components/delete-group'
-import { kickMemberAction } from '@/server/groups/group/kick-member'
-type BanDuration = '1h' | '24h' | '7d' | '30d' | 'permanent'
-import { banMemberAction } from '@/server/groups/group/ban-member'
-import { assignLeaderAction } from '@/server/groups/group/assign-leader'
-import { inviteMembersAction } from '@/server/groups/update-group-basic'
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
+import { Input } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/textarea"
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { DeleteGroup } from "@/app/aplicacion/grupos/components/delete-group"
+import { kickMemberAction } from "@/server/groups/group/kick-member"
+type BanDuration = "1h" | "24h" | "7d" | "30d" | "permanent"
+import { banMemberAction } from "@/server/groups/group/ban-member"
+import { assignLeaderAction } from "@/server/groups/group/assign-leader"
+import { inviteMembersAction } from "@/server/groups/update-group-basic"
 
-import { EditGroupBasicDialog } from './edit-group-basic-dialog'
-import { MemberActionsDropdown } from './member-actions-dropdown'
-import { MemberActionsDialogs } from './member-actions-dialogs'
-import { Label } from '@/components/ui/label'
+import { EditGroupBasicDialog } from "./edit-group-basic-dialog"
+import { MemberActionsDropdown } from "./member-actions-dropdown"
+import { MemberActionsDialogs } from "./member-actions-dialogs"
+import { Label } from "@/components/ui/label"
 
 interface Group {
   id: string
@@ -83,29 +83,29 @@ export const ManageGroupClient = ({ group, sessionUserId: initialSessionUserId, 
     if (debouncedSearch !== initialSearchTerm) {
       const params = new URLSearchParams()
       if (debouncedSearch.trim()) {
-        params.set('search', debouncedSearch.trim())
+        params.set("search", debouncedSearch.trim())
       }
       router.push(`/aplicacion/mis-grupos/${group.id}/manage?${params.toString()}`)
     }
   }, [debouncedSearch, initialSearchTerm, group.id, router])
 
   // Verificar si es un placeholder (datos de carga)
-  const isLoading = group.name === 'Cargando...' || !group.members
+  const isLoading = group.name === "Cargando..." || !group.members
   const [showAllMembers, setShowAllMembers] = useState(false)
   const [banDialogOpen, setBanDialogOpen] = useState(false)
   const [selectedMemberForBan, setSelectedMemberForBan] = useState<{ id: string; name: string } | null>(null)
   const [kickDialogOpen, setKickDialogOpen] = useState(false)
   const [assignLeaderDialogOpen, setAssignLeaderDialogOpen] = useState(false)
   const [inviteDialogOpen, setInviteDialogOpen] = useState(false)
-  const [selectedMemberForAction, setSelectedMemberForAction] = useState<{ id: string; name: string; action: 'kick' | 'assign' } | null>(null)
+  const [selectedMemberForAction, setSelectedMemberForAction] = useState<{ id: string; name: string; action: "kick" | "assign" } | null>(null)
   const [isKickLoading, setIsKickLoading] = useState(false)
-  const [inviteMessage, setInviteMessage] = useState('')
+  const [inviteMessage, setInviteMessage] = useState("")
   const [generatedLink, setGeneratedLink] = useState<{inviteUrl: string, message: string} | null>(null)
 
   const { execute: executeKick } = useAction(kickMemberAction, {
     onSuccess: (result) => {
-      console.log('Kick success:', result)
-      toast.success(result.data || 'Miembro expulsado exitosamente')
+      console.log("Kick success:", result)
+      toast.success(result.data || "Miembro expulsado exitosamente")
       // revalidatePath should handle the data refresh automatically
       // Close dialog and reset state after successful action
       setKickDialogOpen(false)
@@ -113,8 +113,8 @@ export const ManageGroupClient = ({ group, sessionUserId: initialSessionUserId, 
       setIsKickLoading(false)
     },
     onError: (error) => {
-      console.error('Kick error:', error)
-      toast.error(error.error.serverError || 'Error al expulsar miembro')
+      console.error("Kick error:", error)
+      toast.error(error.error.serverError || "Error al expulsar miembro")
       setIsKickLoading(false)
       // Keep dialog open on error so user can try again
     }
@@ -131,7 +131,7 @@ export const ManageGroupClient = ({ group, sessionUserId: initialSessionUserId, 
       }
     },
     onError: (error) => {
-      toast.error(error.error.serverError || 'Error al banear miembro')
+      toast.error(error.error.serverError || "Error al banear miembro")
       // Keep dialog open on error so user can try again
     }
   })
@@ -146,7 +146,7 @@ export const ManageGroupClient = ({ group, sessionUserId: initialSessionUserId, 
       }
     },
     onError: (error) => {
-      toast.error(error.error.serverError || 'Error al asignar líder')
+      toast.error(error.error.serverError || "Error al asignar líder")
       // Keep dialog open on error so user can try again
     }
   })
@@ -158,11 +158,11 @@ export const ManageGroupClient = ({ group, sessionUserId: initialSessionUserId, 
           inviteUrl: result.data.inviteUrl,
           message: result.data.message
         })
-        toast.success('Enlace de invitación generado exitosamente')
+        toast.success("Enlace de invitación generado exitosamente")
       }
     },
     onError: (error) => {
-      toast.error(error.error.serverError || 'Error al generar enlace de invitación')
+      toast.error(error.error.serverError || "Error al generar enlace de invitación")
     }
   })
 
@@ -199,14 +199,14 @@ export const ManageGroupClient = ({ group, sessionUserId: initialSessionUserId, 
     setSearchTerm(value)
   }
 
-  const handleRemoveMember = (memberId: string, action: 'kick' | 'ban') => {
-    if (action === 'kick') {
+  const handleRemoveMember = (memberId: string, action: "kick" | "ban") => {
+    if (action === "kick") {
       const member = members.find((m) => m.userId === memberId)
       if (member) {
-        setSelectedMemberForAction({ id: memberId, name: member.user.name || member.user.email, action: 'kick' })
+        setSelectedMemberForAction({ id: memberId, name: member.user.name || member.user.email, action: "kick" })
         setKickDialogOpen(true)
       }
-    } else if (action === 'ban') {
+    } else if (action === "ban") {
       const member = members.find((m) => m.userId === memberId)
       if (member) {
         setSelectedMemberForBan({ id: memberId, name: member.user.name || member.user.email })
@@ -218,13 +218,13 @@ export const ManageGroupClient = ({ group, sessionUserId: initialSessionUserId, 
   const handleAssignLeader = (memberId: string) => {
     const member = members.find((m) => m.userId === memberId)
     if (member) {
-      setSelectedMemberForAction({ id: memberId, name: member.user.name || member.user.email, action: 'assign' })
+      setSelectedMemberForAction({ id: memberId, name: member.user.name || member.user.email, action: "assign" })
       setAssignLeaderDialogOpen(true)
     }
   }
 
   const handleKickConfirm = () => {
-    if (selectedMemberForAction?.action === 'kick') {
+    if (selectedMemberForAction?.action === "kick") {
       setIsKickLoading(true)
       executeKick({ groupId: group.id, memberId: selectedMemberForAction.id })
       // Dialog will be closed in onSuccess callback
@@ -232,7 +232,7 @@ export const ManageGroupClient = ({ group, sessionUserId: initialSessionUserId, 
   }
 
   const handleAssignLeaderConfirm = () => {
-    if (selectedMemberForAction?.action === 'assign') {
+    if (selectedMemberForAction?.action === "assign") {
       executeAssignLeader({ groupId: group.id, newLeaderId: selectedMemberForAction.id })
       // Dialog will be closed in onSuccess callback
     }
@@ -347,7 +347,7 @@ export const ManageGroupClient = ({ group, sessionUserId: initialSessionUserId, 
                     </div>
                     <div>
                       <label className="text-sm font-medium">Descripción</label>
-                      <p className="text-sm text-muted-foreground">{group.description || 'Sin descripción'}</p>
+                      <p className="text-sm text-muted-foreground">{group.description || "Sin descripción"}</p>
                     </div>
                     <div>
                       <label className="text-sm font-medium">Tipo</label>
@@ -355,7 +355,7 @@ export const ManageGroupClient = ({ group, sessionUserId: initialSessionUserId, 
                     </div>
                     <div>
                       <label className="text-sm font-medium">Privado</label>
-                      <p className="text-sm text-muted-foreground">{group.isPrivate ? 'Sí' : 'No'}</p>
+                      <p className="text-sm text-muted-foreground">{group.isPrivate ? "Sí" : "No"}</p>
                     </div>
                   </>
                 )}
@@ -471,8 +471,8 @@ export const ManageGroupClient = ({ group, sessionUserId: initialSessionUserId, 
                             className="w-full justify-between transition-all duration-200 hover:bg-primary/5"
                             onClick={handleViewAllMembers}
                           >
-                            {showAllMembers ? 'Mostrar menos' : `Ver todos los miembros (${totalMembers})`}
-                            <ChevronRight className={`w-4 h-4 transition-transform duration-200 ${showAllMembers ? 'rotate-90' : ''}`} />
+                            {showAllMembers ? "Mostrar menos" : `Ver todos los miembros (${totalMembers})`}
+                            <ChevronRight className={`w-4 h-4 transition-transform duration-200 ${showAllMembers ? "rotate-90" : ""}`} />
                           </Button>
                         </div>
                       )}
@@ -619,7 +619,7 @@ export const ManageGroupClient = ({ group, sessionUserId: initialSessionUserId, 
                       variant="outline"
                       onClick={() => {
                         navigator.clipboard.writeText(generatedLink.inviteUrl)
-                        toast.success('Enlace copiado al portapapeles')
+                        toast.success("Enlace copiado al portapapeles")
                       }}
                     >
                       Copiar
@@ -640,7 +640,7 @@ export const ManageGroupClient = ({ group, sessionUserId: initialSessionUserId, 
                   variant="outline"
                   onClick={() => {
                     setInviteDialogOpen(false)
-                    setInviteMessage('')
+                    setInviteMessage("")
                   }}
                 >
                   Cancelar
@@ -651,14 +651,14 @@ export const ManageGroupClient = ({ group, sessionUserId: initialSessionUserId, 
                   className="flex items-center gap-2"
                 >
                   <UserPlus className="w-4 h-4" />
-                  {isInvitingMembers ? 'Generando...' : 'Generar Enlace'}
+                  {isInvitingMembers ? "Generando..." : "Generar Enlace"}
                 </Button>
               </>
             ) : (
               <Button
                 onClick={() => {
                   setInviteDialogOpen(false)
-                  setInviteMessage('')
+                  setInviteMessage("")
                   setGeneratedLink(null)
                 }}
               >

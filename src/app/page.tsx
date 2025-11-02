@@ -1,10 +1,10 @@
-import { Navbar } from './components/navbar'
-import { HeroSection } from './components/hero-section'
-import { Features } from './components/features'
-import { Roadmap } from './components/roadmap'
-import { Faq } from './components/faq'
-import { TechStack } from './components/tech-stack'
-import { Footer } from './components/footer'
+import { Navbar } from "./components/navbar"
+import { HeroSection } from "./components/hero-section"
+import { Features } from "./components/features"
+import { Roadmap } from "./components/roadmap"
+import { Faq } from "./components/faq"
+import { TechStack } from "./components/tech-stack"
+import { Footer } from "./components/footer"
 
 const page = () => {
   return (

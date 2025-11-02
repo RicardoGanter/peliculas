@@ -1,22 +1,22 @@
-'use server'
+"use server"
 
-import { z } from 'zod'
-import { prisma } from '@/lib/prisma'
-import { actionClient } from '@/lib/safe-actions'
-import { auth } from '@/lib/auth'
+import { z } from "zod"
+import { prisma } from "@/lib/prisma"
+import { actionClient } from "@/lib/safe-actions"
+import { auth } from "@/lib/auth"
 
 const updateUserSchema = z.object({
-  name: z.string().min(1, 'El nombre es requerido').max(100, 'El nombre es demasiado largo'),
+  name: z.string().min(1, "El nombre es requerido").max(100, "El nombre es demasiado largo"),
   image: z.string().optional().refine((val) => {
-    if (!val || val === '') { return true } // Allow empty/null
+    if (!val || val === "") { return true } // Allow empty/null
     try {
       const url = new URL(val)
       // Allow HTTP/HTTPS URLs (including ImageKit URLs)
-      return url.protocol === 'http:' || url.protocol === 'https:'
+      return url.protocol === "http:" || url.protocol === "https:"
     } catch {
       return false
     }
-  }, 'La URL de la imagen debe ser una URL válida (HTTP/HTTPS)'),
+  }, "La URL de la imagen debe ser una URL válida (HTTP/HTTPS)"),
 })
 
 export const updateUserAction = actionClient
@@ -24,12 +24,12 @@ export const updateUserAction = actionClient
   .action(async ({ parsedInput }) => {
     const session = await auth()
     if (!session?.user?.id) {
-      throw new Error('Usuario no autenticado')
+      throw new Error("Usuario no autenticado")
     }
 
     const { name, image } = parsedInput
 
-    console.log('Server: Updating user with:', { name, image: image?.substring(0, 50) + '...' })
+    console.log("Server: Updating user with:", { name, image: image?.substring(0, 50) + "..." })
 
     try {
       const updatedUser = await prisma.user.update({
@@ -46,10 +46,10 @@ export const updateUserAction = actionClient
         },
       })
 
-      console.log('Server: User updated successfully:', { name: updatedUser.name, image: updatedUser.image?.substring(0, 50) + '...' })
+      console.log("Server: User updated successfully:", { name: updatedUser.name, image: updatedUser.image?.substring(0, 50) + "..." })
       return { success: true, user: updatedUser }
     } catch (error) {
-      console.error('Error updating user:', error)
-      throw new Error('Error al actualizar el perfil')
+      console.error("Error updating user:", error)
+      throw new Error("Error al actualizar el perfil")
     }
   })

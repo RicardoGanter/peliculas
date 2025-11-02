@@ -1,14 +1,14 @@
-import { prisma } from '@/lib/prisma'
-import { actionClient } from '@/lib/safe-actions'
+import { prisma } from "@/lib/prisma"
+import { actionClient } from "@/lib/safe-actions"
 
-import { searchParamsSchema } from '../schema/schema-group'
+import { searchParamsSchema } from "../schema/schema-group"
 
 // Define tag names to avoid importing from generated Prisma (prevents browser bundling issues)
 const TAG_NAMES = [
-  'TERROR', 'COMEDIA', 'DRAMA', 'ACCION', 'CIENCIA_FICCION', 'ROMANCE',
-  'ANIMACION', 'DOCUMENTAL', 'SUSPENSE', 'AVENTURA', 'FANTASIA', 'MISTERIO',
-  'CRIMEN', 'BELICO', 'WESTERN', 'MUSICAL', 'BIOGRAFIA', 'DEPORTES',
-  'FAMILIAR', 'HISTORICO', 'THRILLER', 'HORROR', 'SUPERHEROES', 'NOIR'
+  "TERROR", "COMEDIA", "DRAMA", "ACCION", "CIENCIA_FICCION", "ROMANCE",
+  "ANIMACION", "DOCUMENTAL", "SUSPENSE", "AVENTURA", "FANTASIA", "MISTERIO",
+  "CRIMEN", "BELICO", "WESTERN", "MUSICAL", "BIOGRAFIA", "DEPORTES",
+  "FAMILIAR", "HISTORICO", "THRILLER", "HORROR", "SUPERHEROES", "NOIR"
 ] as const
 
 export const getGroupsAction = actionClient
@@ -17,8 +17,8 @@ export const getGroupsAction = actionClient
     const { search, tags, groupType, page, limit, userId } = parsedInput
 
     // Parse group types from comma-separated string
-    const groupTypesArray = groupType ? groupType.split(',').filter((type) =>
-      ['NEUTRAL', 'ANARCHIST', 'COMMUNIST'].includes(type)
+    const groupTypesArray = groupType ? groupType.split(",").filter((type) =>
+      ["NEUTRAL", "ANARCHIST", "COMMUNIST"].includes(type)
     ) : []
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const where: Record<string, any> = {}
@@ -27,20 +27,20 @@ export const getGroupsAction = actionClient
         {
           name: {
             contains: search,
-            mode: 'insensitive'
+            mode: "insensitive"
           }
         },
         {
           description: {
             contains: search,
-            mode: 'insensitive'
+            mode: "insensitive"
           }
         }
       ]
     }
     if (tags) {
       const tagArray = tags
-        .split(',')
+        .split(",")
         .filter((tag) => TAG_NAMES.includes(tag as typeof TAG_NAMES[number]))
       if (tagArray.length > 0) {
         where.groupTags = {
@@ -93,7 +93,7 @@ export const getGroupsAction = actionClient
           }
         },
         orderBy: {
-          createdAt: 'desc'
+          createdAt: "desc"
         },
         skip,
         take: limit

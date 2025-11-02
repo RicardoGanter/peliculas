@@ -1,12 +1,12 @@
-'use server'
+"use server"
 
-import { z } from 'zod'
-import { revalidatePath } from 'next/cache'
+import { z } from "zod"
+import { revalidatePath } from "next/cache"
 
-import { actionClient } from '@/lib/safe-actions'
-import { prisma } from '@/lib/prisma'
-import { auth } from '@/lib/auth'
-import { deleteImageAction } from '../images/upload-image'
+import { actionClient } from "@/lib/safe-actions"
+import { prisma } from "@/lib/prisma"
+import { auth } from "@/lib/auth"
+import { deleteImageAction } from "../images/upload-image"
 
 const deleteMovieSchema = z.object({
   movieId: z.string(),
@@ -17,7 +17,7 @@ export const deleteMovieAction = actionClient
   .inputSchema(deleteMovieSchema)
   .action(async ({ parsedInput }) => {
     const session = await auth()
-    if (!session?.user?.id) {throw new Error('No autorizado')}
+    if (!session?.user?.id) {throw new Error("No autorizado")}
 
     const { movieId, title } = parsedInput
 
@@ -26,21 +26,21 @@ export const deleteMovieAction = actionClient
       include: { group: true }
     })
 
-    if (!movie) {throw new Error('Película no encontrada')}
+    if (!movie) {throw new Error("Película no encontrada")}
 
-    if (movie.publisherId !== session.user.id) {throw new Error('No autorizado - solo el creador puede eliminar')}
+    if (movie.publisherId !== session.user.id) {throw new Error("No autorizado - solo el creador puede eliminar")}
 
-    if (movie.title !== title) {throw new Error('Título no coincide')}
+    if (movie.title !== title) {throw new Error("Título no coincide")}
 
     // Delete image from ImageKit if it exists
     if (movie.imageFileId) {
       try {
-        console.log('Deleting movie image from ImageKit:', movie.imageFileId)
+        console.log("Deleting movie image from ImageKit:", movie.imageFileId)
         await deleteImageAction({ fileId: movie.imageFileId })
-        console.log('Movie image deleted successfully from ImageKit')
+        console.log("Movie image deleted successfully from ImageKit")
       } catch (error) {
-        console.error('Error deleting movie image from ImageKit:', error)
-        // Don't throw error here, continue with movie deletion
+        console.error("Error deleting movie image from ImageKit:", error)
+        // Don"t throw error here, continue with movie deletion
         // The image might already be deleted or there might be a temporary issue
       }
     }
@@ -68,5 +68,5 @@ export const deleteMovieAction = actionClient
     await prisma.movie.delete({ where: { id: movieId } })
 
     revalidatePath(`/aplicacion/grupos/${movie.groupId}`)
-    revalidatePath('/aplicacion')
+    revalidatePath("/aplicacion")
   })

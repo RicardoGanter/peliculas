@@ -1,20 +1,20 @@
-'use client'
+"use client"
 
-import { useState, useEffect, useCallback } from 'react'
-import { ThumbsUp, ThumbsDown, Reply, MessageCircle, Send, ChevronDown, ChevronUp } from 'lucide-react'
-import { toast } from 'sonner'
-import { useTransition } from 'react'
+import { useState, useEffect, useCallback } from "react"
+import { ThumbsUp, ThumbsDown, Reply, MessageCircle, Send, ChevronDown, ChevronUp } from "lucide-react"
+import { toast } from "sonner"
+import { useTransition } from "react"
 
-import { createCommentAction } from '@/server/pelis/create-comment'
-import { createReplyAction } from '@/server/pelis/create-reply'
-import { voteCommentAction } from '@/server/pelis/vote-comment'
-import { getCommentsAction } from '@/server/pelis/get-comments'
+import { createCommentAction } from "@/server/pelis/create-comment"
+import { createReplyAction } from "@/server/pelis/create-reply"
+import { voteCommentAction } from "@/server/pelis/vote-comment"
+import { getCommentsAction } from "@/server/pelis/get-comments"
 
-import { Avatar, AvatarFallback, AvatarImage } from '../ui/avatar'
-import { Card, CardContent, CardHeader } from '../ui/card'
-import { Textarea } from '../ui/textarea'
-import { Button } from '../ui/button'
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from '../ui/sheet'
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar"
+import { Card, CardContent, CardHeader } from "../ui/card"
+import { Textarea } from "../ui/textarea"
+import { Button } from "../ui/button"
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from "../ui/sheet"
 
 interface Comment {
     id?: string | number
@@ -26,13 +26,13 @@ interface Comment {
     dislikes?: number
     voteCounts?: { likes: number; dislikes: number }
     replies?: Comment[]
-    userVote?: 'like' | 'dislike' | null
+    userVote?: "like" | "dislike" | null
 }
 
 interface CommentItemProps {
    comment: Comment
    onReply: (commentId: string | number, content: string) => void
-   onVote: (commentId: string | number, voteType: 'like' | 'dislike') => void
+   onVote: (commentId: string | number, voteType: "like" | "dislike") => void
    level?: number
 }
 
@@ -55,7 +55,7 @@ interface ApiComment {
   content: string
   createdAt: Date
   voteCounts: { likes: number; dislikes: number }
-  userVote: 'LIKE' | 'DISLIKE'
+  userVote: "LIKE" | "DISLIKE"
   replies: ApiReply[]
   likes: number
 }
@@ -66,42 +66,42 @@ interface ApiReply {
   content: string
   createdAt: Date
   voteCounts: { likes: number; dislikes: number }
-  userVote: 'LIKE' | 'DISLIKE'
+  userVote: "LIKE" | "DISLIKE"
   likes: number
 }
 
 function CommentItem({ comment, onReply, onVote, level = 0 }: CommentItemProps) {
   const [showReplyForm, setShowReplyForm] = useState(false)
-  const [replyContent, setReplyContent] = useState('')
+  const [replyContent, setReplyContent] = useState("")
   const [showReplies, setShowReplies] = useState(false)
 
   const handleReply = () => {
     if (replyContent.trim() && comment.id) {
       onReply(comment.id, replyContent)
-      setReplyContent('')
+      setReplyContent("")
       setShowReplyForm(false)
     }
   }
 
   const formatDate = (dateString?: string) => {
-    if (!dateString) {return 'Ahora'}
+    if (!dateString) {return "Ahora"}
     const date = new Date(dateString)
-    return date.toLocaleDateString('es-ES', {
-      year: 'numeric',
-      month: 'short',
-      day: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
+    return date.toLocaleDateString("es-ES", {
+      year: "numeric",
+      month: "short",
+      day: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
     })
   }
 
   return (
-    <div className={`${level > 0 ? 'ml-4 border-l-2 border-purple-500/30 pl-3' : ''}`}>
+    <div className={`${level > 0 ? "ml-4 border-l-2 border-purple-500/30 pl-3" : ""}`}>
       <Card className="mb-2 bg-gradient-to-br from-gray-800 to-gray-900 border-gray-700 hover:border-purple-500/50 transition-colors">
         <CardHeader className="pb-2 px-3 pt-1">
           <div className="flex items-start gap-2">
             <Avatar className="w-8 h-8 ring-1 ring-purple-500/30">
-              <AvatarImage src={comment.avatarUrl || '/placeholder.svg'} alt={comment.user} />
+              <AvatarImage src={comment.avatarUrl || "/placeholder.svg"} alt={comment.user} />
               <AvatarFallback className="bg-purple-900/50 text-purple-200 text-xs">
                 {comment.user.charAt(0)}
               </AvatarFallback>
@@ -112,11 +112,11 @@ function CommentItem({ comment, onReply, onVote, level = 0 }: CommentItemProps) 
                 <span className="text-xs text-gray-500 flex-shrink-0">{formatDate(comment.createdAt)}</span>
                 {comment.userVote && (
                   <span className={`text-xs px-2 py-0.5 rounded-full flex-shrink-0 ${
-                    comment.userVote === 'like'
-                      ? 'bg-green-900/30 text-green-400'
-                      : 'bg-red-900/30 text-red-400'
+                    comment.userVote === "like"
+                      ? "bg-green-900/30 text-green-400"
+                      : "bg-red-900/30 text-red-400"
                   }`}>
-                    {comment.userVote === 'like' ? 'Te gusta' : 'No te gusta'}
+                    {comment.userVote === "like" ? "Te gusta" : "No te gusta"}
                   </span>
                 )}
               </div>
@@ -130,9 +130,9 @@ function CommentItem({ comment, onReply, onVote, level = 0 }: CommentItemProps) 
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => comment.id && onVote(comment.id, 'like')}
+                onClick={() => comment.id && onVote(comment.id, "like")}
                 className={`flex items-center gap-1 px-2 py-1 h-8 hover:bg-green-900/30 ${
-                  comment.userVote === 'like' ? 'text-green-400 bg-green-900/20' : 'text-gray-400 hover:text-green-400'
+                  comment.userVote === "like" ? "text-green-400 bg-green-900/20" : "text-gray-400 hover:text-green-400"
                 }`}
               >
                 <ThumbsUp className="w-3 h-3" />
@@ -141,9 +141,9 @@ function CommentItem({ comment, onReply, onVote, level = 0 }: CommentItemProps) 
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => comment.id && onVote(comment.id, 'dislike')}
+                onClick={() => comment.id && onVote(comment.id, "dislike")}
                 className={`flex items-center gap-1 px-2 py-1 h-8 hover:bg-red-900/30 ${
-                  comment.userVote === 'dislike' ? 'text-red-400 bg-red-900/20' : 'text-gray-400 hover:text-red-400'
+                  comment.userVote === "dislike" ? "text-red-400 bg-red-900/20" : "text-gray-400 hover:text-red-400"
                 }`}
               >
                 <ThumbsDown className="w-3 h-3" />
@@ -244,31 +244,31 @@ export const Comments = ({ movieData, open, onOpenChange, movieId, groupId, user
       if (result.comments) {
         const formattedComments = result.comments.map((comment: ApiComment) => ({
           id: comment.id,
-          user: comment.author.name || 'Usuario',
+          user: comment.author.name || "Usuario",
           text: comment.content,
           avatarUrl: comment.author.image || undefined,
           createdAt: comment.createdAt.toISOString(),
           likes: comment.likes,
           dislikes: comment.voteCounts.dislikes,
           voteCounts: comment.voteCounts,
-          userVote: comment.userVote === 'LIKE' ? 'like' as const : comment.userVote === 'DISLIKE' ? 'dislike' as const : null,
+          userVote: comment.userVote === "LIKE" ? "like" as const : comment.userVote === "DISLIKE" ? "dislike" as const : null,
           replies: comment.replies.map((reply: ApiReply) => ({
             id: reply.id,
-            user: reply.author.name || 'Usuario',
+            user: reply.author.name || "Usuario",
             text: reply.content,
             avatarUrl: reply.author.image || undefined,
             createdAt: reply.createdAt.toISOString(),
             likes: reply.likes,
             dislikes: reply.voteCounts.dislikes,
             voteCounts: reply.voteCounts,
-            userVote: reply.userVote === 'LIKE' ? 'like' as const : reply.userVote === 'DISLIKE' ? 'dislike' as const : null,
+            userVote: reply.userVote === "LIKE" ? "like" as const : reply.userVote === "DISLIKE" ? "dislike" as const : null,
             replies: []
           }))
         }))
         setComments(formattedComments as Comment[])
       }
     } catch (error) {
-      toast.error('Error al cargar comentarios')
+      toast.error("Error al cargar comentarios")
     } finally {
       setLoading(false)
     }
@@ -281,7 +281,7 @@ export const Comments = ({ movieData, open, onOpenChange, movieId, groupId, user
     }
   }, [open, movieId, groupId, userId, loadComments])
 
-  const [newComment, setNewComment] = useState('')
+  const [newComment, setNewComment] = useState("")
   const [isPending, startTransition] = useTransition()
 
   const handleAddComment = async () => {
@@ -297,11 +297,11 @@ export const Comments = ({ movieData, open, onOpenChange, movieId, groupId, user
         if (result.success) {
           // Recargar todos los comentarios después de crear uno nuevo
           await loadComments()
-          setNewComment('')
-          toast.success('Comentario agregado')
+          setNewComment("")
+          toast.success("Comentario agregado")
         }
       } catch (error) {
-        toast.error('Error al agregar comentario')
+        toast.error("Error al agregar comentario")
       }
     })
   }
@@ -322,7 +322,7 @@ export const Comments = ({ movieData, open, onOpenChange, movieId, groupId, user
         if (result.success) {
           const newReply: Comment = {
             id: result.reply.id,
-            user: result.reply.author?.name || 'Usuario',
+            user: result.reply.author?.name || "Usuario",
             text: result.reply.content, // content is already mapped to text
             avatarUrl: undefined,
             createdAt: result.reply.createdAt,
@@ -344,15 +344,15 @@ export const Comments = ({ movieData, open, onOpenChange, movieId, groupId, user
               return comment
             })
           )
-          toast.success('Respuesta agregada')
+          toast.success("Respuesta agregada")
         }
       } catch (error) {
-        toast.error('Error al agregar respuesta')
+        toast.error("Error al agregar respuesta")
       }
     })
   }
 
-  const handleVote = async (commentId: string | number, voteType: 'like' | 'dislike') => {
+  const handleVote = async (commentId: string | number, voteType: "like" | "dislike") => {
     if (!movieId || !groupId || !userId) {return}
 
     startTransition(async () => {
@@ -362,7 +362,7 @@ export const Comments = ({ movieData, open, onOpenChange, movieId, groupId, user
           movieId,
           groupId,
           userId,
-          voteType: voteType === 'like' ? 'LIKE' : 'DISLIKE'
+          voteType: voteType === "like" ? "LIKE" : "DISLIKE"
         })
 
         if (result.success) {
@@ -376,8 +376,8 @@ export const Comments = ({ movieData, open, onOpenChange, movieId, groupId, user
                     likes: result.counts.likes,
                     dislikes: result.counts.dislikes,
                     voteCounts: result.counts,
-                    userVote: result.userVote === 'LIKE' ? 'like' :
-                      result.userVote === 'DISLIKE' ? 'dislike' : null,
+                    userVote: result.userVote === "LIKE" ? "like" :
+                      result.userVote === "DISLIKE" ? "dislike" : null,
                   }
                 }
                 return {
@@ -390,20 +390,20 @@ export const Comments = ({ movieData, open, onOpenChange, movieId, groupId, user
           )
 
           toast.success(
-            result.action === 'created' ? 'Voto registrado' :
-              result.action === 'removed' ? 'Voto eliminado' :
-                'Voto cambiado'
+            result.action === "created" ? "Voto registrado" :
+              result.action === "removed" ? "Voto eliminado" :
+                "Voto cambiado"
           )
         }
       } catch (error) {
-        toast.error('Error al registrar el voto')
+        toast.error("Error al registrar el voto")
       }
     })
   }
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
-      <SheetContent side='right' >
+      <SheetContent side="right" >
         <SheetHeader className="px-6 py-4 border-b border-primary">
           <SheetTitle className="text-purple-300">{movieData.title}</SheetTitle>
         </SheetHeader>

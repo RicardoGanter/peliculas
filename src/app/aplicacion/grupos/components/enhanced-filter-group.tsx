@@ -1,46 +1,46 @@
-'use client'
+"use client"
 
-import { useEffect, useState } from 'react'
-import { Check, X, Filter, Users, Crown, Zap } from 'lucide-react'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useEffect, useState } from "react"
+import { Check, X, Filter, Users, Crown, Zap } from "lucide-react"
+import { useRouter, useSearchParams } from "next/navigation"
 
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Badge } from '@/components/ui/badge'
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Badge } from "@/components/ui/badge"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
   DropdownMenuSeparator,
-} from '@/components/ui/dropdown-menu'
-import { TagName } from '@/generated/prisma'
-import { getHasGroupAction } from '@/server/groups/get-hasGroup'
+} from "@/components/ui/dropdown-menu"
+import { TagName } from "@/generated/prisma"
+import { getHasGroupAction } from "@/server/groups/get-hasGroup"
 
-import { CreateGroupDialog } from './create-group'
+import { CreateGroupDialog } from "./create-group"
 
 const generos = Object.values(TagName)
 
-type GroupType = 'NEUTRAL' | 'ANARCHIST' | 'COMMUNIST'
+type GroupType = "NEUTRAL" | "ANARCHIST" | "COMMUNIST"
 
 const groupTypes: { value: GroupType; label: string; icon: React.ReactNode; color: string }[] = [
   {
-    value: 'NEUTRAL',
-    label: 'Neutral',
+    value: "NEUTRAL",
+    label: "Neutral",
     icon: <Users className="w-4 h-4" />,
-    color: 'bg-blue-500'
+    color: "bg-blue-500"
   },
   {
-    value: 'ANARCHIST',
-    label: 'Anárquico',
+    value: "ANARCHIST",
+    label: "Anárquico",
     icon: <Zap className="w-4 h-4" />,
-    color: 'bg-red-500'
+    color: "bg-red-500"
   },
   {
-    value: 'COMMUNIST',
-    label: 'Comunista',
+    value: "COMMUNIST",
+    label: "Comunista",
     icon: <Crown className="w-4 h-4" />,
-    color: 'bg-green-500'
+    color: "bg-green-500"
   }
 ]
 
@@ -48,20 +48,20 @@ export const EnhancedFilterGroup = ({ currentUserId }: { currentUserId?: string 
   const [selectedGeneros, setSelectedGeneros] = useState<string[]>([])
   const [selectedGroupTypes, setSelectedGroupTypes] = useState<GroupType[]>([])
   const [debouncedSearch, setDebouncedSearch] = useState<string>()
-  const [searchTerm, setSearchTerm] = useState('')
+  const [searchTerm, setSearchTerm] = useState("")
   const [hasGroup, setHasGroup] = useState(false)
 
   const router = useRouter()
   const searchParams = useSearchParams()
 
   useEffect(() => {
-    const generosFromUrl: string[] = searchParams.get('generos')?.split(',') || []
-    const groupTypesFromUrl: string[] = searchParams.get('type')?.split(',') || []
-    const searchFromUrl = searchParams.get('search') || ''
+    const generosFromUrl: string[] = searchParams.get("generos")?.split(",") || []
+    const groupTypesFromUrl: string[] = searchParams.get("type")?.split(",") || []
+    const searchFromUrl = searchParams.get("search") || ""
 
     // Filter only valid group types
     const validGroupTypes = groupTypesFromUrl.filter((type: string) =>
-      ['NEUTRAL', 'ANARCHIST', 'COMMUNIST'].includes(type)
+      ["NEUTRAL", "ANARCHIST", "COMMUNIST"].includes(type)
     ) as GroupType[]
 
     setSelectedGeneros(generosFromUrl)
@@ -85,7 +85,7 @@ export const EnhancedFilterGroup = ({ currentUserId }: { currentUserId?: string 
             setHasGroup(result.data.hasGroup)
           }
         } catch (error) {
-          console.error('Error fetching hasGroup:', error)
+          console.error("Error fetching hasGroup:", error)
         }
       }
     }
@@ -97,9 +97,9 @@ export const EnhancedFilterGroup = ({ currentUserId }: { currentUserId?: string 
 
   useEffect(() => {
     const params = new URLSearchParams()
-    if (debouncedSearch) {params.set('search', debouncedSearch)}
-    if (selectedGeneros.length > 0) {params.set('generos', selectedGeneros.join(','))}
-    if (selectedGroupTypes.length > 0) {params.set('type', selectedGroupTypes.join(','))}
+    if (debouncedSearch) {params.set("search", debouncedSearch)}
+    if (selectedGeneros.length > 0) {params.set("generos", selectedGeneros.join(","))}
+    if (selectedGroupTypes.length > 0) {params.set("type", selectedGroupTypes.join(","))}
     router.push(`?${params.toString()}`)
   }, [debouncedSearch, selectedGeneros, selectedGroupTypes])
 
@@ -209,7 +209,7 @@ export const EnhancedFilterGroup = ({ currentUserId }: { currentUserId?: string 
           <CreateGroupDialog
             currentUserId={currentUserId}
             onGroupCreated={() => {
-              console.log('onGroupCreated called, setting hasGroup to true')
+              console.log("onGroupCreated called, setting hasGroup to true")
               setHasGroup(true)
             }}
           />

@@ -1,10 +1,10 @@
-'use client'
+"use client"
 
-import { useState, useRef, useCallback, useEffect } from 'react'
-import AvatarEditor from 'react-avatar-editor'
-import { Upload, X, ZoomIn, ZoomOut } from 'lucide-react'
-import { Button } from './button'
-import { Card } from './card'
+import { useState, useRef, useCallback, useEffect } from "react"
+import AvatarEditor from "react-avatar-editor"
+import { Upload, X, ZoomIn, ZoomOut } from "lucide-react"
+import { Button } from "./button"
+import { Card } from "./card"
 
 interface ImageEditorProps {
   onSave: (imageData: string) => void
@@ -12,7 +12,7 @@ interface ImageEditorProps {
 }
 
 export function ImageEditor({ onSave, onCancel }: ImageEditorProps) {
-  const [image, setImage] = useState<string | File>('')
+  const [image, setImage] = useState<string | File>("")
   const [scale, setScale] = useState(1)
   const [position, setPosition] = useState({ x: 0.5, y: 0.5 })
   const [isDragOver, setIsDragOver] = useState(false)
@@ -31,7 +31,7 @@ export function ImageEditor({ onSave, onCancel }: ImageEditorProps) {
   }, [image, scale, position.x, position.y])
 
   const handleFileSelect = useCallback((file: File) => {
-    if (file && file.type.startsWith('image/')) {
+    if (file && file.type.startsWith("image/")) {
       setImage(file)
       setScale(1)
       setPosition({ x: 0.5, y: 0.5 })
@@ -76,31 +76,31 @@ export function ImageEditor({ onSave, onCancel }: ImageEditorProps) {
           }
           reader.readAsDataURL(blob)
         }
-      }, 'image/png', 0.9)
+      }, "image/png", 0.9)
     }
   }
 
   // Generate local preview (data URL) for editing
   const generatePreview = () => {
-    console.log('generatePreview called')
+    console.log("generatePreview called")
     if (editorRef.current && image) {
-      console.log('Getting canvas from editor')
+      console.log("Getting canvas from editor")
       const canvas = editorRef.current.getImageScaledToCanvas()
       canvas.toBlob((blob: Blob | null) => {
         if (blob) {
-          console.log('Blob created, generating data URL preview')
+          console.log("Blob created, generating data URL preview")
           const reader = new FileReader()
           reader.onload = () => {
-            console.log('Preview data URL generated:', reader.result?.toString().substring(0, 50) + '...')
+            console.log("Preview data URL generated:", reader.result?.toString().substring(0, 50) + "...")
             onSave(reader.result as string) // This is just preview, not saved yet
           }
           reader.readAsDataURL(blob)
         } else {
-          console.log('No blob created')
+          console.log("No blob created")
         }
-      }, 'image/png', 0.9)
+      }, "image/png", 0.9)
     } else {
-      console.log('No editor ref or image:', { hasRef: !!editorRef.current, hasImage: !!image })
+      console.log("No editor ref or image:", { hasRef: !!editorRef.current, hasImage: !!image })
     }
   }
 
@@ -108,38 +108,38 @@ export function ImageEditor({ onSave, onCancel }: ImageEditorProps) {
   const uploadToImageKit = async (): Promise<string> => {
     return new Promise((resolve, reject) => {
       if (editorRef.current && image) {
-        console.log('Uploading final image to ImageKit')
+        console.log("Uploading final image to ImageKit")
         const canvas = editorRef.current.getImageScaledToCanvas()
         canvas.toBlob(async (blob: Blob | null) => {
           if (blob) {
             const formData = new FormData()
-            formData.append('file', blob, 'profile-image.png')
+            formData.append("file", blob, "profile-image.png")
 
             try {
-              const response = await fetch('/api/upload-image', {
-                method: 'POST',
+              const response = await fetch("/api/upload-image", {
+                method: "POST",
                 body: formData,
               })
 
               const result = await response.json()
 
               if (result.success) {
-                console.log('Image uploaded to ImageKit:', result.url)
+                console.log("Image uploaded to ImageKit:", result.url)
                 resolve(result.url)
               } else {
-                console.error('Upload failed:', result.error)
-                reject(new Error(result.error || 'Upload failed'))
+                console.error("Upload failed:", result.error)
+                reject(new Error(result.error || "Upload failed"))
               }
             } catch (error) {
-              console.error('Upload error:', error)
+              console.error("Upload error:", error)
               reject(error)
             }
           } else {
-            reject(new Error('No blob created'))
+            reject(new Error("No blob created"))
           }
-        }, 'image/png', 0.9)
+        }, "image/png", 0.9)
       } else {
-        reject(new Error('No editor or image'))
+        reject(new Error("No editor or image"))
       }
     })
   }
@@ -159,8 +159,8 @@ export function ImageEditor({ onSave, onCancel }: ImageEditorProps) {
         <Card
           className={`border-2 border-dashed transition-colors cursor-pointer ${
             isDragOver
-              ? 'border-primary bg-primary/5'
-              : 'border-muted-foreground/25 hover:border-primary/50'
+              ? "border-primary bg-primary/5"
+              : "border-muted-foreground/25 hover:border-primary/50"
           }`}
           onDrop={handleDrop}
           onDragOver={handleDragOver}
@@ -208,7 +208,7 @@ export function ImageEditor({ onSave, onCancel }: ImageEditorProps) {
                 variant="destructive"
                 size="icon"
                 className="absolute -top-2 -right-2 w-8 h-8 rounded-full"
-                onClick={() => setImage('')}
+                onClick={() => setImage("")}
               >
                 <X className="w-4 h-4" />
               </Button>

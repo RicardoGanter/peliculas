@@ -1,18 +1,18 @@
-'use server'
+"use server"
 
-import { z } from 'zod'
-import { revalidatePath } from 'next/cache'
+import { z } from "zod"
+import { revalidatePath } from "next/cache"
 
-import { actionClient } from '@/lib/safe-actions'
-import { auth } from '@/lib/auth'
-import { prisma } from '@/lib/prisma'
-import { Prisma } from '@/generated/prisma'
+import { actionClient } from "@/lib/safe-actions"
+import { auth } from "@/lib/auth"
+import { prisma } from "@/lib/prisma"
+import { Prisma } from "@/generated/prisma"
 
 
 const banMemberSchema = z.object({
   groupId: z.string(),
   memberId: z.string(),
-  duration: z.enum(['1h', '24h', '7d', '30d', 'permanent']).optional(),
+  duration: z.enum(["1h", "24h", "7d", "30d", "permanent"]).optional(),
   deleteContent: z.boolean().optional()
 })
 
@@ -20,9 +20,9 @@ export const banMemberAction = actionClient
   .inputSchema(banMemberSchema)
   .action(async ({ parsedInput }) => {
     const session = await auth()
-    if (!session?.user?.id) {throw new Error('No autorizado')}
+    if (!session?.user?.id) {throw new Error("No autorizado")}
 
-    const { groupId, memberId, duration = 'permanent', deleteContent = false } = parsedInput
+    const { groupId, memberId, duration = "permanent", deleteContent = false } = parsedInput
 
     // Verificar que el usuario sea el líder del grupo
     const group = await prisma.group.findUnique({
@@ -30,31 +30,31 @@ export const banMemberAction = actionClient
       select: { creatorId: true }
     })
 
-    if (!group) {throw new Error('Grupo no encontrado')}
-    if (group.creatorId !== session.user.id) {throw new Error('Solo el líder puede banear miembros')}
+    if (!group) {throw new Error("Grupo no encontrado")}
+    if (group.creatorId !== session.user.id) {throw new Error("Solo el líder puede banear miembros")}
 
     // No permitir banear al líder
-    if (memberId === session.user.id) {throw new Error('No puedes banearte a ti mismo')}
+    if (memberId === session.user.id) {throw new Error("No puedes banearte a ti mismo")}
 
     // Calcular bannedUntil basado en la duración
     let bannedUntil: Date | null = null
     let isPermanentlyBanned = false
 
-    if (duration === 'permanent') {
+    if (duration === "permanent") {
       isPermanentlyBanned = true
     } else {
       const now = new Date()
       switch (duration) {
-      case '1h':
+      case "1h":
         bannedUntil = new Date(now.getTime() + 60 * 60 * 1000)
         break
-      case '24h':
+      case "24h":
         bannedUntil = new Date(now.getTime() + 24 * 60 * 60 * 1000)
         break
-      case '7d':
+      case "7d":
         bannedUntil = new Date(now.getTime() + 7 * 24 * 60 * 60 * 1000)
         break
-      case '30d':
+      case "30d":
         bannedUntil = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000)
         break
       }
@@ -128,6 +128,6 @@ export const banMemberAction = actionClient
     revalidatePath(`/aplicacion/mis-grupos/${groupId}/manage`)
     return {
       success: true,
-      message: isPermanentlyBanned ? 'Miembro baneado permanentemente' : `Miembro baneado hasta ${bannedUntil?.toISOString()}`
+      message: isPermanentlyBanned ? "Miembro baneado permanentemente" : `Miembro baneado hasta ${bannedUntil?.toISOString()}`
     }
   })

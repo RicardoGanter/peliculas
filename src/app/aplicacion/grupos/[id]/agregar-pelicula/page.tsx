@@ -1,12 +1,12 @@
-import { redirect } from 'next/navigation'
+import { redirect } from "next/navigation"
 
-import { auth } from '@/lib/auth'
-import { getMyGroupsAction } from '@/server/groups/get-my-groups'
+import { auth } from "@/lib/auth"
+import { getMyGroupsAction } from "@/server/groups/get-my-groups"
 
-import { AddMovieForm } from '../../agregar-pelicula/components/add-movie-form'
-import { Button } from '@/components/ui/button'
-import Link from 'next/link'
-import { ArrowLeft } from 'lucide-react'
+import { AddMovieForm } from "../../agregar-pelicula/components/add-movie-form"
+import { Button } from "@/components/ui/button"
+import Link from "next/link"
+import { ArrowLeft } from "lucide-react"
 
 interface Group {
   id: string
@@ -19,7 +19,7 @@ const AddMovieWithGroupPage = async ({ params }: { params: Promise<{ id: string 
   const session = await auth()
 
   if (!session?.user?.id) {
-    redirect('/login')
+    redirect("/login")
   }
 
   // Fetch groups on the server side
@@ -34,7 +34,7 @@ const AddMovieWithGroupPage = async ({ params }: { params: Promise<{ id: string 
       }))
     }
   } catch (error) {
-    console.error('Error fetching groups:', error)
+    console.error("Error fetching groups:", error)
   }
 
   return (

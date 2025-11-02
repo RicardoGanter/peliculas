@@ -1,16 +1,16 @@
-'only server'
-import { z } from 'zod'
+"only server"
+import { z } from "zod"
 
-import { prisma } from '@/lib/prisma'
-import { actionClient } from '@/lib/safe-actions'
-import { auth } from '@/lib/auth'
+import { prisma } from "@/lib/prisma"
+import { actionClient } from "@/lib/safe-actions"
+import { auth } from "@/lib/auth"
 
 // Define constants to avoid importing from generated Prisma (prevents browser bundling issues)
-const GROUP_TYPES = ['ABIERTO', 'INDEPENDIENTE', 'COMUNITARIO'] as const
+const GROUP_TYPES = ["ABIERTO", "INDEPENDIENTE", "COMUNITARIO"] as const
 
 const updateGroupSchema = z.object({
   groupId: z.string(),
-  name: z.string().min(1, 'El nombre es requerido'),
+  name: z.string().min(1, "El nombre es requerido"),
   description: z.string().optional(),
   isPrivate: z.boolean(),
   password: z.string().optional(),
@@ -28,7 +28,7 @@ export const updateGroupAction = actionClient
     // Get user from session
     const session = await auth()
     if (!session?.user?.id) {
-      throw new Error('No autorizado')
+      throw new Error("No autorizado")
     }
 
     // Verify the user is the creator
@@ -38,11 +38,11 @@ export const updateGroupAction = actionClient
     })
 
     if (!group) {
-      throw new Error('Grupo no encontrado')
+      throw new Error("Grupo no encontrado")
     }
 
     if (group.creatorId !== session.user.id) {
-      throw new Error('Solo el creador del grupo puede editarlo')
+      throw new Error("Solo el creador del grupo puede editarlo")
     }
 
     const updatedGroup = await prisma.group.update({

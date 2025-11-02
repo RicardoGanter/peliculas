@@ -1,15 +1,15 @@
-'use client'
+"use client"
 
-import { useState, useEffect } from 'react'
-import { useParams, useRouter } from 'next/navigation'
-import { useAction } from 'next-safe-action/hooks'
-import { CheckCircle, XCircle, Clock, Users, Film, Mail, Loader2 } from 'lucide-react'
-import { toast } from 'sonner'
+import { useState, useEffect } from "react"
+import { useParams, useRouter } from "next/navigation"
+import { useAction } from "next-safe-action/hooks"
+import { CheckCircle, XCircle, Clock, Users, Film, Mail, Loader2 } from "lucide-react"
+import { toast } from "sonner"
 
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Badge } from '@/components/ui/badge'
-import { acceptInvitationAction, getInvitationDetails } from '@/server/groups/accept-invitation'
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
+import { acceptInvitationAction, getInvitationDetails } from "@/server/groups/accept-invitation"
 
 interface InvitationDetails {
   id: string
@@ -53,7 +53,7 @@ export default function AcceptInvitationPage() {
       }
     },
     onError: (error) => {
-      toast.error(error.error.serverError || 'Error al aceptar la invitación')
+      toast.error(error.error.serverError || "Error al aceptar la invitación")
     }
   })
 
@@ -62,13 +62,13 @@ export default function AcceptInvitationPage() {
       try {
         const details = await getInvitationDetails(token)
         if (!details) {
-          setError('Invitación no encontrada')
+          setError("Invitación no encontrada")
         } else {
           setInvitation(details)
         }
       } catch (err) {
-        console.error('Error fetching invitation:', err)
-        setError('Error al cargar la invitación')
+        console.error("Error fetching invitation:", err)
+        setError("Error al cargar la invitación")
       } finally {
         setLoading(false)
       }
@@ -106,9 +106,9 @@ export default function AcceptInvitationPage() {
           </CardHeader>
           <CardContent className="text-center">
             <p className="text-secondary-foreground mb-4">
-              {error || 'Esta invitación no existe o ha expirado.'}
+              {error || "Esta invitación no existe o ha expirado."}
             </p>
-            <Button onClick={() => router.push('/')} variant="outline">
+            <Button onClick={() => router.push("/")} variant="outline">
               Ir al inicio
             </Button>
           </CardContent>
@@ -132,7 +132,7 @@ export default function AcceptInvitationPage() {
             )}
           </div>
           <CardTitle className="text-2xl">
-            {isExpired || isUsed ? 'Invitación no disponible' : '¡Has sido invitado a un grupo!'}
+            {isExpired || isUsed ? "Invitación no disponible" : "¡Has sido invitado a un grupo!"}
           </CardTitle>
         </CardHeader>
 
@@ -208,7 +208,7 @@ export default function AcceptInvitationPage() {
                 <p className="text-sm text-secondary-foreground">
                   <span className="font-medium">
                     {invitation.invitedBy.name || invitation.invitedBy.email}
-                  </span>{' '}
+                  </span>{" "}
                   te ha invitado a unirte a este grupo.
                 </p>
               </div>
@@ -234,7 +234,7 @@ export default function AcceptInvitationPage() {
                 </Button>
                 <Button
                   variant="outline"
-                  onClick={() => router.push('/')}
+                  onClick={() => router.push("/")}
                   className="flex-1"
                 >
                   Más tarde
@@ -245,7 +245,7 @@ export default function AcceptInvitationPage() {
 
           {(isExpired || isUsed) && (
             <div className="text-center pt-4">
-              <Button onClick={() => router.push('/')} variant="outline">
+              <Button onClick={() => router.push("/")} variant="outline">
                 Ir al inicio
               </Button>
             </div>

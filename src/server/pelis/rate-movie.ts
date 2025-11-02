@@ -1,10 +1,10 @@
-'use server'
+"use server"
 
-import { z } from 'zod'
+import { z } from "zod"
 
-import { actionClient } from '@/lib/safe-actions'
-import { prisma } from '@/lib/prisma'
-import { auth } from '@/lib/auth'
+import { actionClient } from "@/lib/safe-actions"
+import { prisma } from "@/lib/prisma"
+import { auth } from "@/lib/auth"
 
 const rateMovieSchema = z.object({
   movieId: z.string(),
@@ -17,7 +17,7 @@ export const rateMovieAction = actionClient
   .action(async ({ parsedInput }) => {
     const session = await auth()
     if (!session?.user?.id) {
-      throw new Error('No autorizado')
+      throw new Error("No autorizado")
     }
 
     const { movieId, groupId, rating } = parsedInput
@@ -33,7 +33,7 @@ export const rateMovieAction = actionClient
     })
 
     if (!membership) {
-      throw new Error('No eres miembro de este grupo')
+      throw new Error("No eres miembro de este grupo")
     }
 
     // Verificar que la película pertenezca al grupo
@@ -43,7 +43,7 @@ export const rateMovieAction = actionClient
     })
 
     if (!movie || movie.groupId !== groupId) {
-      throw new Error('Película no encontrada en este grupo')
+      throw new Error("Película no encontrada en este grupo")
     }
 
     // Verificar si el usuario ya tiene una calificación para esta película
@@ -57,7 +57,7 @@ export const rateMovieAction = actionClient
     })
 
     let result
-    let action: 'created' | 'updated' | 'removed' = 'created'
+    let action: "created" | "updated" | "removed" = "created"
 
     if (existingRating) {
       if (existingRating.rating === rating) {
@@ -71,7 +71,7 @@ export const rateMovieAction = actionClient
           }
         })
         result = { rating: null }
-        action = 'removed'
+        action = "removed"
       } else {
         // Si es diferente, actualizarla
         const updatedRating = await prisma.movieRating.update({
@@ -84,7 +84,7 @@ export const rateMovieAction = actionClient
           data: { rating }
         })
         result = { rating: updatedRating.rating }
-        action = 'updated'
+        action = "updated"
       }
     } else {
       // Si no existe, crearla
@@ -96,7 +96,7 @@ export const rateMovieAction = actionClient
         }
       })
       result = { rating: newRating.rating }
-      action = 'created'
+      action = "created"
     }
 
     return {

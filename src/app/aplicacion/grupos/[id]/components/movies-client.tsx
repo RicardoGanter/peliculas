@@ -1,11 +1,11 @@
-'use client'
+"use client"
 
-import { useState, useMemo, useEffect } from 'react'
-import { useSearchParams } from 'next/navigation'
+import { useState, useMemo, useEffect } from "react"
+import { useSearchParams } from "next/navigation"
 
-import { MovieCard } from '@/components/card-pelis/card-pelis'
+import { MovieCard } from "@/components/card-pelis/card-pelis"
 
-import { MovieFilters } from './movie-filters'
+import { MovieFilters } from "./movie-filters"
 
 interface Rating {
   rating: number;
@@ -39,7 +39,7 @@ interface Movie {
   };
   comments?: Comment[];
   createdAt?: string;
-  votes?: { type: 'LIKE' | 'DISLIKE' }[];
+  votes?: { type: "LIKE" | "DISLIKE" }[];
   voteCounts?: { likes: number; dislikes: number };
 }
 
@@ -55,12 +55,12 @@ export const MoviesClient = ({ initialMovies, groupId, userId }: MoviesClientPro
 
   // Get current filters from URL
   const currentFilters = useMemo(() => {
-    const search = searchParams.get('search') || ''
-    const ratingMin = searchParams.get('ratingMin')
-    const ratingMax = searchParams.get('ratingMax')
-    const likesMin = searchParams.get('likesMin')
-    const likesMax = searchParams.get('likesMax')
-    const sort = searchParams.get('sort') || 'createdAt'
+    const search = searchParams.get("search") || ""
+    const ratingMin = searchParams.get("ratingMin")
+    const ratingMax = searchParams.get("ratingMax")
+    const likesMin = searchParams.get("likesMin")
+    const likesMax = searchParams.get("likesMax")
+    const sort = searchParams.get("sort") || "createdAt"
 
     return {
       search,
@@ -96,17 +96,17 @@ export const MoviesClient = ({ initialMovies, groupId, userId }: MoviesClientPro
     // Sort
     filtered.sort((a, b) => {
       switch (currentFilters.sortBy) {
-      case 'createdAt':
+      case "createdAt":
         return new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()
-      case 'createdAt_asc':
+      case "createdAt_asc":
         return new Date(a.createdAt || 0).getTime() - new Date(b.createdAt || 0).getTime()
-      case 'title':
+      case "title":
         return a.title.localeCompare(b.title)
-      case 'title_desc':
+      case "title_desc":
         return b.title.localeCompare(a.title)
-      case 'likes_desc':
+      case "likes_desc":
         return (b.voteCounts?.likes || 0) - (a.voteCounts?.likes || 0)
-      case 'likes_asc':
+      case "likes_asc":
         return (a.voteCounts?.likes || 0) - (b.voteCounts?.likes || 0)
       default:
         return 0
@@ -134,8 +134,8 @@ export const MoviesClient = ({ initialMovies, groupId, userId }: MoviesClientPro
         <div className="text-center py-12">
           <p className="text-muted-foreground">
             {movies.length === 0
-              ? 'No hay películas en este grupo aún.'
-              : 'No se encontraron películas con los filtros aplicados.'
+              ? "No hay películas en este grupo aún."
+              : "No se encontraron películas con los filtros aplicados."
             }
           </p>
         </div>

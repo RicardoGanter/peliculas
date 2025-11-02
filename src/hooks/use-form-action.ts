@@ -1,5 +1,5 @@
-import { useTransition } from 'react'
-import { toast } from 'sonner' // o tu sistema de notificaciones
+import { useTransition } from "react"
+import { toast } from "sonner" // o tu sistema de notificaciones
 
 type ActionResult = {
   success: boolean
@@ -26,8 +26,8 @@ export function useFormAction() {
           toast.error(result.message)
         }
       } catch (error) {
-        toast.error('Error inesperado')
-        console.error('Action error:', error)
+        toast.error("Error inesperado")
+        console.error("Action error:", error)
       }
     })
   }

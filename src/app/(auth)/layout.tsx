@@ -1,6 +1,6 @@
-import { redirect } from 'next/navigation'
-import { getServerSession } from 'next-auth'
-import { authOptions } from '@/lib/auth-options'
+import { redirect } from "next/navigation"
+import { getServerSession } from "next-auth"
+import { authOptions } from "@/lib/auth-options"
 
 const layout = async({
   children,
@@ -9,7 +9,7 @@ const layout = async({
 }) =>  {
   const session = await getServerSession(authOptions)
   if (session) {
-    return redirect('/aplicacion')
+    return redirect("/aplicacion")
   }
   return (
     <div className="h-screen my-auto flex flex-col items-center justify-center">

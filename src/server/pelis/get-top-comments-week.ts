@@ -1,11 +1,11 @@
-import z from 'zod'
+import z from "zod"
 
-import { actionClient } from '@/lib/safe-actions'
-import { prisma } from '@/lib/prisma'
-import { auth } from '@/lib/auth'
+import { actionClient } from "@/lib/safe-actions"
+import { prisma } from "@/lib/prisma"
+import { auth } from "@/lib/auth"
 
 export const getTopCommentsWeekSchema = z.object({
-  userId: z.string().min(1, 'User ID es requerido'),
+  userId: z.string().min(1, "User ID es requerido"),
   limit: z.number().int().min(1).max(10).default(10)
 })
 
@@ -14,14 +14,14 @@ export const getTopCommentsWeekAction = actionClient
   .action(async ({ parsedInput }) => {
     const session = await auth()
     if (!session?.user?.id) {
-      throw new Error('No autorizado')
+      throw new Error("No autorizado")
     }
 
     const { userId, limit } = parsedInput
 
     // Verificar que el userId coincida con el de la sesión
     if (userId !== session.user.id) {
-      throw new Error('Usuario no autorizado')
+      throw new Error("Usuario no autorizado")
     }
 
     // Obtener IDs de grupos del usuario
@@ -72,7 +72,7 @@ export const getTopCommentsWeekAction = actionClient
 
     // Obtener conteos de votos por comentario
     const voteCountsByComment = await prisma.commentVote.groupBy({
-      by: ['commentId', 'type'],
+      by: ["commentId", "type"],
       where: {
         commentId: { in: allComments.map((c) => c.id) }
       },
@@ -84,8 +84,8 @@ export const getTopCommentsWeekAction = actionClient
     // Crear mapa de conteos de votos
     const voteCountsMap: { [key: string]: { likes: number; dislikes: number } } = {}
     allComments.forEach((comment) => {
-      const likes = voteCountsByComment.find((v) => v.commentId === comment.id && v.type === 'LIKE')?._count.type || 0
-      const dislikes = voteCountsByComment.find((v) => v.commentId === comment.id && v.type === 'DISLIKE')?._count.type || 0
+      const likes = voteCountsByComment.find((v) => v.commentId === comment.id && v.type === "LIKE")?._count.type || 0
+      const dislikes = voteCountsByComment.find((v) => v.commentId === comment.id && v.type === "DISLIKE")?._count.type || 0
       voteCountsMap[comment.id] = { likes, dislikes }
     })
 

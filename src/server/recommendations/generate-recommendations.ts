@@ -1,14 +1,14 @@
-import z from 'zod'
-import OpenAI from 'openai'
-import { PrismaClient } from '@/generated/prisma'
-import { actionClient } from '@/lib/safe-actions'
-import { auth } from '@/lib/auth'
+import z from "zod"
+import OpenAI from "openai"
+import { PrismaClient } from "@/generated/prisma"
+import { actionClient } from "@/lib/safe-actions"
+import { auth } from "@/lib/auth"
 
 const prisma = new PrismaClient()
 
 const groq = new OpenAI({
   apiKey: process.env.GROQ_API_KEY,
-  baseURL: 'https://api.groq.com/openai/v1',
+  baseURL: "https://api.groq.com/openai/v1",
 })
 
 const MIN_INTERACTIONS = 2
@@ -16,17 +16,17 @@ const MIN_INTERACTIONS = 2
 // Utils -------------------------------
 const getCurrentMonth = () => {
   const now = new Date()
-  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`
+  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`
 }
 
 const normalize = (title: string) =>
   title
     .toLowerCase()
-    .replace(/\(\d{4}\)/g, '')
-    .replace(/^(.+),\s*(the|a|an|el|la|los|las)$/i, '$2 $1')
-    .replace(/^(the|a|an|el|la|los|las|un|una|unos|unas)\s+/i, '')
-    .replace(/[,.:;'"!?]/g, '')
-    .replace(/\s+/g, ' ')
+    .replace(/\(\d{4}\)/g, "")
+    .replace(/^(.+),\s*(the|a|an|el|la|los|las)$/i, "$2 $1")
+    .replace(/^(the|a|an|el|la|los|las|un|una|unos|unas)\s+/i, "")
+    .replace(/[,.:;""!?]/g, "")
+    .replace(/\s+/g, " ")
     .trim()
 
 const uniqueTitles = (titles: string[]) => {
@@ -51,7 +51,7 @@ export const generateRecommendationsAction = actionClient
   .action(async ({ parsedInput }) => {
     const session = await auth()
     if (!session?.user?.id || parsedInput.userId !== session.user.id) {
-      throw new Error('No autorizado')
+      throw new Error("No autorizado")
     }
 
     const { userId, forceRefresh = false } = parsedInput
@@ -90,7 +90,7 @@ export const generateRecommendationsAction = actionClient
         const userMovies = await tx.movie.findMany({
           where: { publisherId: userId },
           select: { title: true },
-          orderBy: { createdAt: 'desc' },
+          orderBy: { createdAt: "desc" },
           take: 15,
         })
 
@@ -108,7 +108,7 @@ export const generateRecommendationsAction = actionClient
         const ratingsRaw = await tx.movieRating.findMany({
           where: { userId, rating: { gte: 4 } },
           include: { movie: { select: { title: true } } },
-          orderBy: { rating: 'desc' },
+          orderBy: { rating: "desc" },
           take: 10,
         })
 
@@ -125,10 +125,10 @@ export const generateRecommendationsAction = actionClient
     const prompt = `Analiza estos gustos cinematográficos y recomienda 5 películas similares.
 
 PELÍCULAS FAVORITAS:
-${topRatings.slice(0, 10).join(', ')}
+${topRatings.slice(0, 10).join(", ")}
 
 PELÍCULAS QUE YA VIO (NO recomendar):
-${existingMovies.slice(0, 30).join(', ')}
+${existingMovies.slice(0, 30).join(", ")}
 
 REGLAS:
 1. Devuelve SOLO un array JSON, sin texto adicional
@@ -152,13 +152,13 @@ FORMATO EXACTO:
     let completion
     try {
       completion = await groq.chat.completions.create({
-        model: 'llama-3.3-70b-versatile',
+        model: "llama-3.3-70b-versatile",
         messages: [
           {
-            role: 'system',
-            content: 'Eres un crítico de cine experto con conocimiento profundo del cine mundial. Das recomendaciones detalladas y fundamentadas. Responde ÚNICAMENTE con JSON válido, sin markdown ni explicaciones adicionales.'
+            role: "system",
+            content: "Eres un crítico de cine experto con conocimiento profundo del cine mundial. Das recomendaciones detalladas y fundamentadas. Responde ÚNICAMENTE con JSON válido, sin markdown ni explicaciones adicionales."
           },
-          { role: 'user', content: prompt }
+          { role: "user", content: prompt }
         ],
         max_tokens: 800,
         temperature: 1,
@@ -167,28 +167,28 @@ FORMATO EXACTO:
       const raw = completion.choices[0]?.message?.content
       
       if (!raw) {
-        console.error('Groq devolvió respuesta vacía')
+        console.error("Groq devolvió respuesta vacía")
         return { recommendations: [] }
       }
 
       // Sanitizar respuesta
       const cleaned = raw.trim()
-        .replace(/```json\n?/g, '')
-        .replace(/```\n?/g, '')
-        .replace(/^\*\*.*?\*\*\n?/gm, '')
+        .replace(/```json\n?/g, "")
+        .replace(/```\n?/g, "")
+        .replace(/^\*\*.*?\*\*\n?/gm, "")
 
       // Extraer solo el array JSON
       const jsonMatch = cleaned.match(/\[[\s\S]*\]/)
       
       if (!jsonMatch) {
-        console.error('No se encontró JSON en respuesta:', raw)
+        console.error("No se encontró JSON en respuesta:", raw)
         return { recommendations: [] }
       }
 
       const parsed = JSON.parse(jsonMatch[0])
 
       if (!Array.isArray(parsed)) {
-        console.error('Respuesta no es array:', parsed)
+        console.error("Respuesta no es array:", parsed)
         return { recommendations: [] }
       }
 
@@ -196,8 +196,8 @@ FORMATO EXACTO:
       const validated = parsed
         .filter((rec) => 
           rec && 
-          typeof rec.title === 'string' && 
-          typeof rec.description === 'string' &&
+          typeof rec.title === "string" && 
+          typeof rec.description === "string" &&
           rec.title.length > 0 &&
           rec.description.length > 0
         )
@@ -217,7 +217,7 @@ FORMATO EXACTO:
         })
 
       if (validated.length === 0) {
-        console.error('Ninguna recomendación válida tras filtrado')
+        console.error("Ninguna recomendación válida tras filtrado")
         return { recommendations: [] }
       }
 
@@ -233,9 +233,9 @@ FORMATO EXACTO:
       return { recommendations: validated }
 
     } catch (err) {
-      console.error('Error generando recomendaciones:', err)
+      console.error("Error generando recomendaciones:", err)
       if (err instanceof SyntaxError) {
-        console.error('Respuesta que causó error:', 
+        console.error("Respuesta que causó error:", 
           completion?.choices[0]?.message?.content
         )
       }

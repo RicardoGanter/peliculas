@@ -1,9 +1,9 @@
 // lib/safe-actions.ts
-import { createSafeActionClient } from 'next-safe-action'
- 
-import { prisma } from '@/lib/prisma'
+import { createSafeActionClient } from "next-safe-action"
 
-import { auth } from './auth'
+import { prisma } from "@/lib/prisma"
+
+import { auth } from "./auth"
 
 //medium, hacer funcional privateActionClient
 
@@ -17,7 +17,7 @@ export const privateActionClient = createSafeActionClient()
     const session = await auth()
 
     if (!session?.user?.email) {
-      throw new Error('No autorizado: No se encontró sesión activa')
+      throw new Error("No autorizado: No se encontró sesión activa")
     }
 
     // Buscamos el usuario en la base de datos
@@ -27,7 +27,7 @@ export const privateActionClient = createSafeActionClient()
     })
 
     if (!user) {
-      throw new Error('Usuario no encontrado o sesión expirada')
+      throw new Error("Usuario no encontrado o sesión expirada")
     }
 
     // Retornamos con la estructura correcta

@@ -1,16 +1,16 @@
 // lib/auth-actions.ts
-import { cookies } from 'next/headers'
+import { cookies } from "next/headers"
 
-import { actionClient } from './safe-actions'
-import { prisma } from './prisma'
+import { actionClient } from "./safe-actions"
+import { prisma } from "./prisma"
 
 export const privateActionClient = actionClient.use(async ({ next }) => {
   const cookieStore = await cookies()
-  const sessionToken = cookieStore.get('next-auth.session-token')?.value ||
-                      cookieStore.get('__Secure-next-auth.session-token')?.value
+  const sessionToken = cookieStore.get("next-auth.session-token")?.value ||
+                      cookieStore.get("__Secure-next-auth.session-token")?.value
   
   if (!sessionToken) {
-    throw new Error('Unauthorized')
+    throw new Error("Unauthorized")
   }
 
   // Buscar usuario en DB
@@ -20,7 +20,7 @@ export const privateActionClient = actionClient.use(async ({ next }) => {
   })
 
   if (!session?.user) {
-    throw new Error('Invalid session')
+    throw new Error("Invalid session")
   }
 
   return next({ ctx: { user: session.user } }) // ✅ Inyecta user automáticamente

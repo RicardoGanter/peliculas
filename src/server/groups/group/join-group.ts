@@ -1,12 +1,12 @@
-'use server'
+"use server"
 
-import { z } from 'zod'
-import bcrypt from 'bcryptjs'
-import { revalidatePath } from 'next/cache'
+import { z } from "zod"
+import bcrypt from "bcryptjs"
+import { revalidatePath } from "next/cache"
 
-import { actionClient } from '@/lib/safe-actions'
-import { auth } from '@/lib/auth'
-import { prisma } from '@/lib/prisma'
+import { actionClient } from "@/lib/safe-actions"
+import { auth } from "@/lib/auth"
+import { prisma } from "@/lib/prisma"
 
 const joinGroupSchema = z.object({
   groupId: z.string(),
@@ -17,8 +17,8 @@ export const joinGroupAction = actionClient
   .inputSchema(joinGroupSchema)
   .action(async ({ parsedInput }) => {
     const session = await auth()
-    if (!session?.user?.email) {
-      throw new Error('No autorizado')
+    if (!session?.user?.id) {
+      throw new Error("No autorizado")
     }
 
     const { groupId, password } = parsedInput
@@ -29,16 +29,17 @@ export const joinGroupAction = actionClient
       include: { members: true }
     })
     if (!group) {
-      throw new Error('Grupo no encontrado')
+      throw new Error("Grupo no encontrado")
     }
 
     // Obtener usuario actual
     const user = await prisma.user.findUnique({
-      where: { email: session.user.email }
+      where: { id: session.user.id }
     })
 
     if (!user) {
-      throw new Error('Usuario no encontrado')
+      console.error("Usuario no encontrado para id:", session.user.id)
+      throw new Error("Usuario no encontrado")
     }
 
     // Verificar si ya es miembro
@@ -52,20 +53,20 @@ export const joinGroupAction = actionClient
     })
 
     if (existingMember) {
-      throw new Error('Ya eres miembro del grupo')
+      throw new Error("Ya eres miembro del grupo")
     }
 
     // Si es grupo privado, validar contraseña
     if (group.isPrivate) {
       if (!password) {
-        throw new Error('Contraseña requerida')
+        throw new Error("Contraseña requerida")
       }
 
       // Comparar contraseña encriptada
       const isPasswordValid = await bcrypt.compare(password, group.password)
 
       if (!isPasswordValid) {
-        throw new Error('Contraseña incorrecta')
+        throw new Error("Contraseña incorrecta")
       }
     }
 
@@ -77,6 +78,6 @@ export const joinGroupAction = actionClient
       }
     })
 
-    revalidatePath('/aplicacion/grupos')
-    return { success: true, message: 'Te has unido al grupo exitosamente' }
+    revalidatePath("/aplicacion/grupos")
+    return { success: true, message: "Te has unido al grupo exitosamente" }
   })

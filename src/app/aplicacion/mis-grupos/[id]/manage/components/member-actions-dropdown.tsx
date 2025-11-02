@@ -1,17 +1,17 @@
-'use client'
+"use client"
 
-import { MoreVertical, Crown, UserMinus, Ban } from 'lucide-react'
+import { MoreVertical, Crown, UserMinus, Ban } from "lucide-react"
 
-import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu'
-import { Button } from '@/components/ui/button'
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
+import { Button } from "@/components/ui/button"
 
 interface MemberActionsDropdownProps {
   memberId: string
   memberName: string
   isBanned: boolean
   onAssignLeader: (memberId: string) => void
-  onKick: (memberId: string, action: 'kick') => void
-  onBan: (memberId: string, action: 'ban') => void
+  onKick: (memberId: string, action: "kick") => void
+  onBan: (memberId: string, action: "ban") => void
 }
 
 export const MemberActionsDropdown = ({
@@ -38,14 +38,14 @@ export const MemberActionsDropdown = ({
           Dar líder
         </DropdownMenuItem>
         <DropdownMenuItem
-          onClick={() => onKick(memberId, 'kick')}
+          onClick={() => onKick(memberId, "kick")}
           className="cursor-pointer text-orange-600"
         >
           <UserMinus className="w-4 h-4 mr-2" />
           Expulsar
         </DropdownMenuItem>
         <DropdownMenuItem
-          onClick={() => onBan(memberId, 'ban')}
+          onClick={() => onBan(memberId, "ban")}
           className="cursor-pointer text-red-600"
         >
           <Ban className="w-4 h-4 mr-2" />

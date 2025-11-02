@@ -1,21 +1,22 @@
-'use client'
+"use client"
 
-import { useState, useEffect } from 'react'
-import { useAction } from 'next-safe-action/hooks'
-import { toast } from 'sonner'
-import { Edit, AlertTriangle, Palette, Eye, Shield, Zap, Crown, User, Users, Calendar, Lock, Check, X } from 'lucide-react'
-import { HexColorPicker } from 'react-colorful'
+import { useState, useEffect } from "react"
+import { useAction } from "next-safe-action/hooks"
+import { toast } from "sonner"
+import { Edit, AlertTriangle, Palette, Eye, Shield, Zap, Crown, User, Users, Calendar, Lock, Check, X } from "lucide-react"
+import { GROUP_COLORS, GroupColorKey } from "@/lib/group-colors"
 
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Textarea } from '@/components/ui/textarea'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { updateGroupBasicAction } from '@/server/groups/update-group-basic'
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
-import { Alert, AlertDescription } from '@/components/ui/alert'
-import { Badge } from '@/components/ui/badge'
-import { GroupType } from '@/generated/prisma'
-import { Label } from '@/components/ui/label'
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Textarea } from "@/components/ui/textarea"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { updateGroupBasicAction } from "@/server/groups/update-group-basic"
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
+import { Alert, AlertDescription } from "@/components/ui/alert"
+import { Badge } from "@/components/ui/badge"
+import { GroupType } from "@/generated/prisma"
+import { Label } from "@/components/ui/label"
+import { GroupCardPreview } from "@/components/card-pelis/group-card-preview"
 
 interface EditGroupBasicDialogProps {
   group: {
@@ -34,46 +35,45 @@ export const EditGroupBasicDialog = ({ group, onSuccess }: EditGroupBasicDialogP
   const [open, setOpen] = useState(false)
   const [formData, setFormData] = useState({
     name: group.name,
-    description: group.description || '',
+    description: group.description || "",
     groupType: group.groupType as GroupType,
-    backgroundColor: group.backgroundColor || '',
-    password: group.password || '',
-    passwordHint: group.passwordHint || '',
+    backgroundColor: (group.backgroundColor as GroupColorKey) || "BLUE",
+    password: group.password || "",
+    passwordHint: group.passwordHint || "",
   })
-  const [showPreview, setShowPreview] = useState(false)
   const [isEditingPassword, setIsEditingPassword] = useState(false)
   const [isEditingHint, setIsEditingHint] = useState(false)
   const [passwordData, setPasswordData] = useState({
-    currentPassword: '',
-    newPassword: '',
-    confirmPassword: '',
-    newHint: '',
+    currentPassword: "",
+    newPassword: "",
+    confirmPassword: "",
+    newHint: "",
   })
   const [hintData, setHintData] = useState({
-    newHint: '',
+    newHint: "",
   })
-  const [passwordError, setPasswordError] = useState('')
+  const [passwordError, setPasswordError] = useState("")
 
   // Update form data when group prop changes
   useEffect(() => {
     setFormData({
       name: group.name,
-      description: group.description || '',
+      description: group.description || "",
       groupType: group.groupType as GroupType,
-      backgroundColor: group.backgroundColor || '',
-      password: group.password || '',
-      passwordHint: group.passwordHint || '',
+      backgroundColor: (group.backgroundColor as GroupColorKey) || "BLUE",
+      password: group.password || "",
+      passwordHint: group.passwordHint || "",
     })
   }, [group])
 
   const { execute, isPending } = useAction(updateGroupBasicAction, {
     onSuccess: () => {
-      toast.success('Grupo actualizado exitosamente')
+      toast.success("Grupo actualizado exitosamente")
       setOpen(false)
       onSuccess?.()
     },
     onError: (error) => {
-      toast.error(error.error.serverError || 'Error al actualizar el grupo')
+      toast.error(error.error.serverError || "Error al actualizar el grupo")
     }
   })
 
@@ -86,7 +86,7 @@ export const EditGroupBasicDialog = ({ group, onSuccess }: EditGroupBasicDialogP
   }
 
   const handleInputChange = (field: string, value: string) => {
-    if (field === 'groupType') {
+    if (field === "groupType") {
       setFormData((prev) => ({
         ...prev,
         [field]: value as GroupType
@@ -104,25 +104,25 @@ export const EditGroupBasicDialog = ({ group, onSuccess }: EditGroupBasicDialogP
       ...prev,
       [field]: value
     }))
-    setPasswordError('')
+    setPasswordError("")
   }
 
   const handlePasswordSubmit = () => {
     // Validate current password
     if (passwordData.currentPassword !== formData.password) {
-      setPasswordError('La contraseña actual es incorrecta')
+      setPasswordError("La contraseña actual es incorrecta")
       return
     }
 
     // Validate new password
     if (passwordData.newPassword.length < 4) {
-      setPasswordError('La nueva contraseña debe tener al menos 4 caracteres')
+      setPasswordError("La nueva contraseña debe tener al menos 4 caracteres")
       return
     }
 
     // Validate password confirmation
     if (passwordData.newPassword !== passwordData.confirmPassword) {
-      setPasswordError('Las contraseñas nuevas no coinciden')
+      setPasswordError("Las contraseñas nuevas no coinciden")
       return
     }
 
@@ -136,23 +136,23 @@ export const EditGroupBasicDialog = ({ group, onSuccess }: EditGroupBasicDialogP
     // Reset password editing state
     setIsEditingPassword(false)
     setPasswordData({
-      currentPassword: '',
-      newPassword: '',
-      confirmPassword: '',
-      newHint: '',
+      currentPassword: "",
+      newPassword: "",
+      confirmPassword: "",
+      newHint: "",
     })
-    setPasswordError('')
+    setPasswordError("")
   }
 
   const handleCancelPasswordEdit = () => {
     setIsEditingPassword(false)
     setPasswordData({
-      currentPassword: '',
-      newPassword: '',
-      confirmPassword: '',
-      newHint: '',
+      currentPassword: "",
+      newPassword: "",
+      confirmPassword: "",
+      newHint: "",
     })
-    setPasswordError('')
+    setPasswordError("")
   }
 
   const handleHintInputChange = (field: string, value: string) => {
@@ -172,14 +172,14 @@ export const EditGroupBasicDialog = ({ group, onSuccess }: EditGroupBasicDialogP
     // Reset hint editing state
     setIsEditingHint(false)
     setHintData({
-      newHint: '',
+      newHint: "",
     })
   }
 
   const handleCancelHintEdit = () => {
     setIsEditingHint(false)
     setHintData({
-      newHint: '',
+      newHint: "",
     })
   }
 
@@ -204,9 +204,13 @@ export const EditGroupBasicDialog = ({ group, onSuccess }: EditGroupBasicDialogP
             <Input
               id="name"
               value={formData.name}
-              onChange={(e) => handleInputChange('name', e.target.value)}
+              onChange={(e) => handleInputChange("name", e.target.value)}
+              maxLength={50}
               required
             />
+            <div className="text-xs text-muted-foreground">
+              {formData.name.length}/50 caracteres
+            </div>
           </div>
 
           <div className="space-y-2">
@@ -214,9 +218,13 @@ export const EditGroupBasicDialog = ({ group, onSuccess }: EditGroupBasicDialogP
             <Textarea
               id="description"
               value={formData.description}
-              onChange={(e) => handleInputChange('description', e.target.value)}
+              onChange={(e) => handleInputChange("description", e.target.value)}
+              maxLength={250}
               rows={3}
             />
+            <div className="text-xs text-muted-foreground">
+              {formData.description.length}/250 caracteres
+            </div>
           </div>
 
           {/* Password Hint Section */}
@@ -232,7 +240,7 @@ export const EditGroupBasicDialog = ({ group, onSuccess }: EditGroupBasicDialogP
                   className="flex items-center gap-2"
                 >
                   <Edit className="w-4 h-4" />
-                  {formData.passwordHint ? 'Editar Pista' : 'Agregar Pista'}
+                  {formData.passwordHint ? "Editar Pista" : "Agregar Pista"}
                 </Button>
               ) : (
                 <Button
@@ -252,7 +260,7 @@ export const EditGroupBasicDialog = ({ group, onSuccess }: EditGroupBasicDialogP
               <div className="flex items-center gap-2 p-3 bg-muted/50 rounded-lg">
                 <Edit className="w-4 h-4 text-muted-foreground" />
                 <span className="text-sm text-muted-foreground">
-                  {formData.passwordHint ? `Pista actual: "${formData.passwordHint}"` : 'Sin pista configurada'}
+                  {formData.passwordHint ? `Pista actual: "${formData.passwordHint}"` : "Sin pista configurada"}
                 </span>
               </div>
             ) : (
@@ -262,7 +270,7 @@ export const EditGroupBasicDialog = ({ group, onSuccess }: EditGroupBasicDialogP
                   <Input
                     id="newHint"
                     value={hintData.newHint}
-                    onChange={(e) => handleHintInputChange('newHint', e.target.value)}
+                    onChange={(e) => handleHintInputChange("newHint", e.target.value)}
                     placeholder="Escribe una pista para recordar la contraseña"
                   />
                   <p className="text-xs text-muted-foreground">
@@ -326,7 +334,7 @@ export const EditGroupBasicDialog = ({ group, onSuccess }: EditGroupBasicDialogP
               <div className="flex items-center gap-2 p-3 bg-muted/50 rounded-lg">
                 <Lock className="w-4 h-4 text-muted-foreground" />
                 <span className="text-sm text-muted-foreground">
-                  {formData.password ? 'Contraseña configurada' : 'Sin contraseña'}
+                  {formData.password ? "Contraseña configurada" : "Sin contraseña"}
                 </span>
               </div>
             ) : (
@@ -337,7 +345,7 @@ export const EditGroupBasicDialog = ({ group, onSuccess }: EditGroupBasicDialogP
                     id="currentPassword"
                     type="password"
                     value={passwordData.currentPassword}
-                    onChange={(e) => handlePasswordInputChange('currentPassword', e.target.value)}
+                    onChange={(e) => handlePasswordInputChange("currentPassword", e.target.value)}
                     placeholder="Ingresa tu contraseña actual"
                   />
                 </div>
@@ -349,7 +357,7 @@ export const EditGroupBasicDialog = ({ group, onSuccess }: EditGroupBasicDialogP
                       id="newPassword"
                       type="password"
                       value={passwordData.newPassword}
-                      onChange={(e) => handlePasswordInputChange('newPassword', e.target.value)}
+                      onChange={(e) => handlePasswordInputChange("newPassword", e.target.value)}
                       placeholder="Nueva contraseña"
                     />
                   </div>
@@ -359,7 +367,7 @@ export const EditGroupBasicDialog = ({ group, onSuccess }: EditGroupBasicDialogP
                       id="confirmPassword"
                       type="password"
                       value={passwordData.confirmPassword}
-                      onChange={(e) => handlePasswordInputChange('confirmPassword', e.target.value)}
+                      onChange={(e) => handlePasswordInputChange("confirmPassword", e.target.value)}
                       placeholder="Confirma la nueva contraseña"
                     />
                   </div>
@@ -370,7 +378,7 @@ export const EditGroupBasicDialog = ({ group, onSuccess }: EditGroupBasicDialogP
                   <Input
                     id="newHint"
                     value={passwordData.newHint}
-                    onChange={(e) => handlePasswordInputChange('newHint', e.target.value)}
+                    onChange={(e) => handlePasswordInputChange("newHint", e.target.value)}
                     placeholder="Nueva pista para recordar la contraseña"
                   />
                 </div>
@@ -409,7 +417,7 @@ export const EditGroupBasicDialog = ({ group, onSuccess }: EditGroupBasicDialogP
 
           <div className="space-y-2">
             <Label htmlFor="groupType" className="text-sm font-medium">Tipo de Grupo</Label>
-            <Select value={formData.groupType} onValueChange={(value) => handleInputChange('groupType', value)}>
+            <Select value={formData.groupType} onValueChange={(value) => handleInputChange("groupType", value)}>
               <SelectTrigger>
                 <SelectValue placeholder="Selecciona un tipo" />
               </SelectTrigger>
@@ -421,7 +429,7 @@ export const EditGroupBasicDialog = ({ group, onSuccess }: EditGroupBasicDialogP
             </Select>
 
             {/* Warning para tipo independiente */}
-            {formData.groupType === 'INDEPENDIENTE' && (
+            {formData.groupType === "INDEPENDIENTE" && (
               <Alert className="border-orange-200 bg-orange-50">
                 <AlertTriangle className="h-4 w-4 text-orange-600" />
                 <AlertDescription className="text-orange-800">
@@ -434,134 +442,43 @@ export const EditGroupBasicDialog = ({ group, onSuccess }: EditGroupBasicDialogP
 
           {/* Sección de Background */}
           <div className="space-y-4 border-t pt-4">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <Palette className="w-4 h-4 text-primary" />
-                <Label className="text-sm font-medium">Personalización del Grupo</Label>
-              </div>
-              <Button
-                type="button"
-                variant={showPreview ? 'default' : 'outline'}
-                size="sm"
-                onClick={() => setShowPreview(!showPreview)}
-                className="flex items-center gap-2"
-              >
-                <Eye className="w-4 h-4" />
-                {showPreview ? 'Ocultar' : 'Mostrar'} Preview
-              </Button>
-            </div>
-
-            <div className="space-y-4">
-              <HexColorPicker
-                color={formData.backgroundColor}
-                onChange={(color) => handleInputChange('backgroundColor', color)}
-                className="w-full max-w-xs mx-auto"
-              />
-              <div className="flex items-center gap-2 w-full max-w-xs mx-auto">
-                <div
-                  className="w-8 h-8 rounded border-2 border-gray-300"
-                  style={{ backgroundColor: formData.backgroundColor }}
-                />
-                <Input
-                  value={formData.backgroundColor}
-                  onChange={(e) => {
-                    let value = e.target.value
-                    // Remove any existing # and add it at the beginning
-                    value = value.replace(/^#/, '')
-                    // Limit to 6 characters
-                    value = value.slice(0, 6)
-                    // Add # at the beginning
-                    value = '#' + value
-                    handleInputChange('backgroundColor', value)
-                  }}
-                  placeholder="#000000"
-                  className="flex-1 font-mono"
-                  maxLength={7} // # + 6 characters
-                />
-              </div>
+            <div className="flex items-center gap-2">
+              <Palette className="w-4 h-4 text-primary" />
+              <Label className="text-sm font-medium">Personalización del Grupo</Label>
             </div>
 
             {/* Preview del grupo */}
-            {showPreview && (
-              <div className="space-y-2">
-                <label className="text-sm font-medium">Vista Previa del Grupo</label>
-                <div className="text-xs text-muted-foreground mb-2">Preview activado - Cambios en tiempo real</div>
-                <div className="max-w-md mx-auto border rounded-lg p-4 bg-muted/30">
-                  <div className="group relative" key={`${formData.name}-${formData.description}-${formData.groupType}-${formData.backgroundColor}`}>
-                    {/* Always show the preview card */}
-                    <div
-                      className={`relative overflow-hidden rounded-3xl border-2 bg-card transition-all duration-300 ${formData.backgroundColor ? '' : 'border-blue-200'}`}
-                      style={formData.backgroundColor ? { borderColor: formData.backgroundColor } : {}}
-                    >
-                      {/* Header decorativo con color del tipo de grupo */}
-                      <div
-                        className={`h-4 ${formData.backgroundColor ? '' : 'bg-gradient-to-r from-blue-50 to-blue-100'}`}
-                        style={formData.backgroundColor ? { backgroundColor: formData.backgroundColor } : {}}
-                      />
-
-                      {/* Contenido principal */}
-                      <div className="relative p-6">
-                        {/* Badge de tipo de grupo */}
-                        <div className="flex items-center justify-between mb-4">
-                          <Badge
-                            variant="secondary"
-                            className="flex items-center gap-2 px-3 py-1 shadow-sm"
-                          >
-                            {formData.groupType === 'INDEPENDIENTE' ? (
-                              <Zap className="w-5 h-5" />
-                            ) : formData.groupType === 'COMUNITARIO' ? (
-                              <Crown className="w-5 h-5" />
-                            ) : (
-                              <Shield className="w-5 h-5" />
-                            )}
-                            <span className="font-medium">
-                              {formData.groupType === 'INDEPENDIENTE' ? 'Independiente' :
-                                formData.groupType === 'COMUNITARIO' ? 'Comunitario' : 'Abierto'}
-                            </span>
-                          </Badge>
-                        </div>
-
-                        <div className="space-y-3">
-                          <h3 className="text-xl font-bold text-card-foreground line-clamp-2">
-                            {formData.name || 'Nombre del Grupo'}
-                          </h3>
-                          <p className="text-muted-foreground line-clamp-2 leading-relaxed">
-                            {formData.description || 'Sin descripción disponible'}
-                          </p>
-                        </div>
-
-                        {/* Info del grupo mejorada */}
-                        <div className="space-y-3 mb-6">
-                          <div className="flex items-center gap-3 text-sm">
-                            <div className="p-2 rounded-full bg-blue-50 shadow-sm">
-                              <User className="h-3 w-3 text-blue-700" />
-                            </div>
-                            <span className="text-muted-foreground">Por <span className="font-medium text-foreground">Tú</span></span>
-                          </div>
-
-                          <div className="flex items-center gap-3 text-sm">
-                            <div className="p-2 rounded-full bg-blue-50 shadow-sm">
-                              <Users className="h-3 w-3 text-blue-700" />
-                            </div>
-                            <span className="text-muted-foreground"><span className="font-medium text-foreground">1</span> miembro</span>
-                          </div>
-
-                          <div className="flex items-center gap-3 text-sm">
-                            <div className="p-2 rounded-full bg-blue-50 shadow-sm">
-                              <Calendar className="h-3 w-3 text-blue-700" />
-                            </div>
-                            <span className="text-muted-foreground">Creado recientemente</span>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Efecto sutil de elevación */}
-                    <div className="absolute inset-0 rounded-3xl bg-gradient-to-t from-black/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-                  </div>
-                </div>
+            <div className="space-y-2">
+              <label className="text-sm font-medium">Vista Previa del Grupo</label>
+              <div className="text-xs text-muted-foreground mb-2">Cambios en tiempo real</div>
+              <div className="max-w-md mx-auto my-6">
+                <GroupCardPreview
+                  name={formData.name}
+                  description={formData.description}
+                  groupType={formData.groupType}
+                  backgroundColor={formData.backgroundColor}
+                  isPreview={true}
+                />
               </div>
-            )}
+            </div>
+
+            <div className="space-y-4">
+              <div className="h-16 flex gap-2 overflow-x-auto pb-2 justify-center">
+                {Object.entries(GROUP_COLORS).map(([key, { hex }]) => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => handleInputChange("backgroundColor", key as GroupColorKey)}
+                    className={`flex-shrink-0 w-12 h-12 rounded border-2 transition-all ${
+                      formData.backgroundColor === key ? "border-primary scale-110" : "border-border hover:border-primary/50"
+                    }`}
+                    style={{ backgroundColor: hex }}
+                    title={key.charAt(0) + key.slice(1).toLowerCase()}
+                  />
+                ))}
+              </div>
+            </div>
+
           </div>
 
           <DialogFooter>
@@ -569,7 +486,7 @@ export const EditGroupBasicDialog = ({ group, onSuccess }: EditGroupBasicDialogP
               Cancelar
             </Button>
             <Button type="submit" disabled={isPending}>
-              {isPending ? 'Guardando...' : 'Guardar Cambios'}
+              {isPending ? "Guardando..." : "Guardar Cambios"}
             </Button>
           </DialogFooter>
         </form>

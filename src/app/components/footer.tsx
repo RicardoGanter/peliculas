@@ -1,11 +1,11 @@
-'use client'
+"use client"
 
-import { motion } from 'framer-motion'
-import { Github, Linkedin } from 'lucide-react'
-import Link from 'next/link'
-import { slideBottomToTop } from '@/components/frame-motion-animation/slide'
-import { Button } from '@/components/ui/button'
-import { Logo } from '@/components/ui/logo'
+import { motion } from "framer-motion"
+import { Github, Linkedin } from "lucide-react"
+import Link from "next/link"
+import { slideBottomToTop } from "@/components/frame-motion-animation/slide"
+import { Button } from "@/components/ui/button"
+import { Logo } from "@/components/ui/logo"
 
 export const Footer = () => {
   return (

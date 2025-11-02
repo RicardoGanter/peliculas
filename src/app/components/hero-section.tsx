@@ -1,9 +1,9 @@
-'use client'
+"use client"
 
-import { motion } from 'framer-motion'
-import { RedirectButton } from './redirectButton'
-import { FontInriaSerif, FontPoppins } from '@/fonts/fonts'
-import { slideBottomToTop, slideLeftToRight } from '@/components/frame-motion-animation/slide'
+import { motion } from "framer-motion"
+import { RedirectButton } from "./redirectButton"
+import { FontInriaSerif, FontPoppins } from "@/fonts/fonts"
+import { slideBottomToTop, slideLeftToRight } from "@/components/frame-motion-animation/slide"
 
 export const HeroSection = ({ id }: { id?: string }) => (
   <section id={id} className="min-h-screen flex flex-col items-start justify-center mx-2 lg:ml-32">
@@ -17,7 +17,7 @@ export const HeroSection = ({ id }: { id?: string }) => (
       </motion.p>
 
       <motion.div {...slideBottomToTop(0.4)} viewport={{ once: true, amount: 0.5 }} >
-        <RedirectButton className='py-2' />
+        <RedirectButton className="py-2" />
       </motion.div>
     </div>
   </section>

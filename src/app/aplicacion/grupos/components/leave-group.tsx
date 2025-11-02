@@ -1,10 +1,10 @@
-import { DialogTitle } from '@radix-ui/react-dialog'
-import { LogOut } from 'lucide-react'
-import { toast } from 'sonner'
+import { DialogTitle } from "@radix-ui/react-dialog"
+import { LogOut } from "lucide-react"
+import { toast } from "sonner"
 
-import { Button } from '@/components/ui/button'
-import { Dialog, DialogClose, DialogContent, DialogFooter, DialogTrigger } from '@/components/ui/dialog'
-import { leaveGroupAction } from '@/server/groups/group/leave-group'
+import { Button } from "@/components/ui/button"
+import { Dialog, DialogClose, DialogContent, DialogFooter, DialogTrigger } from "@/components/ui/dialog"
+import { leaveGroupAction } from "@/server/groups/group/leave-group"
 
 interface MembershipStatus {
   [key: string]: boolean
@@ -31,7 +31,7 @@ export const LeaveGroup = ({
         setMembershipStatus((prev: MembershipStatus) => ({ ...prev, [groupId]: false }))
       }
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : 'Error al abandonar grupo')
+      toast.error(error instanceof Error ? error.message : "Error al abandonar grupo")
     }
   }
 
@@ -40,21 +40,21 @@ export const LeaveGroup = ({
       <DialogTrigger asChild>
         <Button
           variant="destructive"
-          className="w-full"
           size="sm"
+          className="w-full"
         >
-          <LogOut className="h-4 w-4" />
+          <LogOut className="h-4 w-4 mr-2" />
           Abandonar
         </Button>
       </DialogTrigger>
       <DialogContent>
-        <DialogTitle className='text-primary'> Estas seguro que quieres abandonar el grupo ? </DialogTitle> 
+        <DialogTitle className="text-primary"> Estas seguro que quieres abandonar el grupo ? </DialogTitle> 
         <DialogFooter>
           <DialogClose asChild>
             <Button variant="outline">Cancelar</Button>
           </DialogClose>
           <Button
-            variant={'destructive'}
+            variant={"destructive"}
              
             onClick={() => handleLeaveGroup(group.id)}
           >

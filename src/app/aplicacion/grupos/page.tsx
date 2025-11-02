@@ -1,12 +1,12 @@
-import { Suspense } from 'react'
-import { Sparkles, Users, Crown, Zap } from 'lucide-react'
+import { Suspense } from "react"
+import { Sparkles, Users, Crown, Zap } from "lucide-react"
 
-import { Card, CardContent, CardHeader } from '@/components/ui/card'
-import { getGroupsAction } from '@/server/groups/get-groups'
-import { Skeleton } from '@/components/ui/skeleton'
-import { EnhancedFilterGroup } from '@/app/aplicacion/grupos/components/enhanced-filter-group'
-import { EnhancedGroupCards } from '@/app/aplicacion/grupos/components/enhanced-group-cards'
-import { auth } from '@/lib/auth'
+import { Card, CardContent, CardHeader } from "@/components/ui/card"
+import { getGroupsAction } from "@/server/groups/get-groups"
+import { Skeleton } from "@/components/ui/skeleton"
+import { EnhancedFilterGroup } from "@/app/aplicacion/grupos/components/enhanced-filter-group"
+import { EnhancedGroupCards } from "@/app/aplicacion/grupos/components/enhanced-group-cards"
+import { auth } from "@/lib/auth"
 
 interface PageProps {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>
@@ -33,16 +33,16 @@ interface GroupWithCreator {
 
 const page = async ({ searchParams }: PageProps) => {
   const searchParamsResolved = await searchParams
-  const generos = typeof searchParamsResolved.generos === 'string' ? searchParamsResolved.generos : undefined
-  const search = typeof searchParamsResolved.search === 'string' ? searchParamsResolved.search : undefined
-  const type = typeof searchParamsResolved.type === 'string' ? searchParamsResolved.type : undefined
-  const pageParam = typeof searchParamsResolved.page === 'string' ? searchParamsResolved.page : undefined
+  const generos = typeof searchParamsResolved.generos === "string" ? searchParamsResolved.generos : undefined
+  const search = typeof searchParamsResolved.search === "string" ? searchParamsResolved.search : undefined
+  const type = typeof searchParamsResolved.type === "string" ? searchParamsResolved.type : undefined
+  const pageParam = typeof searchParamsResolved.page === "string" ? searchParamsResolved.page : undefined
   const session = await auth()
   const groupsData = await getGroupsAction({
     search: search || undefined,
     tags: generos || undefined,
     groupType: type || undefined,
-    page: parseInt(pageParam || '1'),
+    page: parseInt(pageParam || "1"),
     limit: 10,
     userId: session?.user.id
   })

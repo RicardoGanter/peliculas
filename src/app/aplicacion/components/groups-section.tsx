@@ -1,13 +1,13 @@
-'use client'
+"use client"
 
-import { GroupCard } from '@/components/card-pelis/group-card'
+import { GroupCard } from "@/components/card-pelis/group-card"
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from '@/components/ui/carousel'
+} from "@/components/ui/carousel"
 
 interface Group {
   id: string
@@ -32,7 +32,7 @@ export const GroupsSection = ({ groups }: GroupsSectionProps) => {
       {groups.length > 0 ? (
         <Carousel
           opts={{
-            align: 'start',
+            align: "start",
           }}
           className="w-full"
         >

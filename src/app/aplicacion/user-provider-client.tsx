@@ -1,6 +1,6 @@
-'use client'
+"use client"
 
-import { UserProvider } from '../user-context'
+import { UserProvider } from "../user-context"
 
 interface UserProviderClientProps {
   user: {

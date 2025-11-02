@@ -1,6 +1,6 @@
-'use server'
+"use server"
 
-import { prisma } from '@/lib/prisma'
+import { prisma } from "@/lib/prisma"
 
 export async function createCommentAction({
   movieId,
@@ -14,7 +14,7 @@ export async function createCommentAction({
   content: string
 }) {
   if (content.length > 500) {
-    throw new Error('El comentario no puede exceder 500 caracteres')
+    throw new Error("El comentario no puede exceder 500 caracteres")
   }
 
   // Verificar que el usuario sea miembro del grupo
@@ -28,7 +28,7 @@ export async function createCommentAction({
   })
 
   if (!membership) {
-    throw new Error('No eres miembro de este grupo')
+    throw new Error("No eres miembro de este grupo")
   }
 
   // Verificar que la película pertenezca al grupo
@@ -38,7 +38,7 @@ export async function createCommentAction({
   })
 
   if (!movie || movie.groupId !== groupId) {
-    throw new Error('Película no encontrada en este grupo')
+    throw new Error("Película no encontrada en este grupo")
   }
 
   // Crear el comentario

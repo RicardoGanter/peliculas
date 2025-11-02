@@ -238,7 +238,7 @@ html {
 
 /* Efecto de brillo para la tarjeta legendaria */
 .shimmer-effect::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: -150%;

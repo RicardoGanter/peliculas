@@ -1,15 +1,15 @@
-'use client'
+"use client"
 
-import { useState } from 'react'
-import { AlertTriangle } from 'lucide-react'
+import { useState } from "react"
+import { AlertTriangle } from "lucide-react"
 
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { Button } from '@/components/ui/button'
-import { Checkbox } from '@/components/ui/checkbox'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select'
-import { Skeleton } from '@/components/ui/skeleton'
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Button } from "@/components/ui/button"
+import { Checkbox } from "@/components/ui/checkbox"
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Skeleton } from "@/components/ui/skeleton"
 
-type BanDuration = '1h' | '24h' | '7d' | '30d' | 'permanent'
+type BanDuration = "1h" | "24h" | "7d" | "30d" | "permanent"
 
 interface BanDialogProps {
    isOpen: boolean
@@ -20,14 +20,14 @@ interface BanDialogProps {
 }
 
 export const BanDialog = ({ isOpen, onClose, onConfirm, memberName, isLoading = false }: BanDialogProps) => {
-  const [duration, setDuration] = useState<BanDuration>('permanent')
+  const [duration, setDuration] = useState<BanDuration>("permanent")
   const [deleteContent, setDeleteContent] = useState(false)
 
   const handleConfirm = () => {
     onConfirm(duration, deleteContent)
     onClose()
     // Reset state
-    setDuration('permanent')
+    setDuration("permanent")
     setDeleteContent(false)
   }
 
@@ -96,7 +96,7 @@ export const BanDialog = ({ isOpen, onClose, onConfirm, memberName, isLoading = 
                 <Skeleton className="h-4 w-16" />
               </div>
             ) : (
-              'Banear Miembro'
+              "Banear Miembro"
             )}
           </Button>
         </DialogFooter>

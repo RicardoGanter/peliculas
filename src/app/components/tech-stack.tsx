@@ -1,9 +1,9 @@
-'use client'
+"use client"
 
-import { motion } from 'framer-motion'
-import { Card, CardContent } from '@/components/ui/card'
-import { techStackData } from '@/data/tech-stack-data'
-import { FontPoppins } from '@/fonts/fonts'
+import { motion } from "framer-motion"
+import { Card, CardContent } from "@/components/ui/card"
+import { techStackData } from "@/data/tech-stack-data"
+import { FontPoppins } from "@/fonts/fonts"
 
 export const TechStack = ({ id }: { id?: string }) => {
   return (

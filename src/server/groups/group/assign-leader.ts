@@ -1,11 +1,11 @@
-'use server'
+"use server"
 
-import { z } from 'zod'
-import { revalidatePath } from 'next/cache'
+import { z } from "zod"
+import { revalidatePath } from "next/cache"
 
-import { actionClient } from '@/lib/safe-actions'
-import { auth } from '@/lib/auth'
-import { prisma } from '@/lib/prisma'
+import { actionClient } from "@/lib/safe-actions"
+import { auth } from "@/lib/auth"
+import { prisma } from "@/lib/prisma"
 
 
 const assignLeaderSchema = z.object({
@@ -17,7 +17,7 @@ export const assignLeaderAction = actionClient
   .inputSchema(assignLeaderSchema)
   .action(async ({ parsedInput }) => {
     const session = await auth()
-    if (!session?.user?.id) {throw new Error('No autorizado')}
+    if (!session?.user?.id) {throw new Error("No autorizado")}
 
     const { groupId, newLeaderId } = parsedInput
 
@@ -27,8 +27,8 @@ export const assignLeaderAction = actionClient
       select: { creatorId: true }
     })
 
-    if (!group) {throw new Error('Grupo no encontrado')}
-    if (group.creatorId !== session.user.id) {throw new Error('Solo el líder actual puede asignar un nuevo líder')}
+    if (!group) {throw new Error("Grupo no encontrado")}
+    if (group.creatorId !== session.user.id) {throw new Error("Solo el líder actual puede asignar un nuevo líder")}
 
     // Verificar que el nuevo líder sea miembro del grupo
     const newLeaderMembership = await prisma.groupMember.findUnique({
@@ -40,7 +40,7 @@ export const assignLeaderAction = actionClient
       }
     })
 
-    if (!newLeaderMembership) {throw new Error('El nuevo líder debe ser miembro del grupo')}
+    if (!newLeaderMembership) {throw new Error("El nuevo líder debe ser miembro del grupo")}
 
     // Actualizar el creador del grupo
     await prisma.group.update({
@@ -49,5 +49,5 @@ export const assignLeaderAction = actionClient
     })
 
     revalidatePath(`/aplicacion/mis-grupos/${groupId}/manage`)
-    return { success: true, message: 'Nuevo líder asignado exitosamente' }
+    return { success: true, message: "Nuevo líder asignado exitosamente" }
   })

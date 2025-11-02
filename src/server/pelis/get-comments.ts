@@ -1,7 +1,7 @@
-'use server'
+"use server"
 
-import { prisma } from '@/lib/prisma'
-import { auth } from '@/lib/auth'
+import { prisma } from "@/lib/prisma"
+import { auth } from "@/lib/auth"
 
 interface Author {
   id: string
@@ -41,7 +41,7 @@ export async function getCommentsAction({
   page?: number
   limit?: number
 }) {
-  console.log('getCommentsAction - input:', { movieId, groupId, userId, page, limit })
+  console.log("getCommentsAction - input:", { movieId, groupId, userId, page, limit })
 
   // Verificar que el usuario sea miembro del grupo
   const membership = await prisma.groupMember.findUnique({
@@ -53,10 +53,10 @@ export async function getCommentsAction({
     }
   })
 
-  console.log('getCommentsAction - membership:', membership)
+  console.log("getCommentsAction - membership:", membership)
 
   if (!membership) {
-    throw new Error('No eres miembro de este grupo')
+    throw new Error("No eres miembro de este grupo")
   }
 
   // Verificar que la película pertenezca al grupo
@@ -68,7 +68,7 @@ export async function getCommentsAction({
   })
 
   if (!movie) {
-    throw new Error('Película no encontrada')
+    throw new Error("Película no encontrada")
   }
 
   // Obtener comentarios con sus votos
@@ -82,7 +82,7 @@ export async function getCommentsAction({
         select: { id: true, name: true, image: true }
       },
       replies: {
-        orderBy: { createdAt: 'asc' },
+        orderBy: { createdAt: "asc" },
         include: {
           author: {
             select: { id: true, name: true, image: true }
@@ -90,7 +90,7 @@ export async function getCommentsAction({
         }
       }
     },
-    orderBy: { createdAt: 'desc' }
+    orderBy: { createdAt: "desc" }
   })
 
   // Filter comments that are main comments (parentId is null)
@@ -105,7 +105,7 @@ export async function getCommentsAction({
 
   // Obtener conteos de votos por comentario
   const commentVoteCounts = await prisma.commentVote.groupBy({
-    by: ['commentId', 'type'],
+    by: ["commentId", "type"],
     where: {
       commentId: { in: allCommentIds }
     },
@@ -117,8 +117,8 @@ export async function getCommentsAction({
   // Crear mapa de conteos
   const voteCountsMap: { [key: string]: { likes: number; dislikes: number } } = {}
   allCommentIds.forEach((id) => {
-    const likes = commentVoteCounts.find((v) => v.commentId === id && v.type === 'LIKE')?._count.type || 0
-    const dislikes = commentVoteCounts.find((v) => v.commentId === id && v.type === 'DISLIKE')?._count.type || 0
+    const likes = commentVoteCounts.find((v) => v.commentId === id && v.type === "LIKE")?._count.type || 0
+    const dislikes = commentVoteCounts.find((v) => v.commentId === id && v.type === "DISLIKE")?._count.type || 0
     voteCountsMap[id] = { likes, dislikes }
   })
 
@@ -135,7 +135,7 @@ export async function getCommentsAction({
   })
 
   // Crear mapa de votos del usuario
-  const userVotesMap: { [key: string]: 'LIKE' | 'DISLIKE' } = {}
+  const userVotesMap: { [key: string]: "LIKE" | "DISLIKE" } = {}
   userVotes.forEach((vote) => {
     userVotesMap[vote.commentId] = vote.type
   })
@@ -163,7 +163,7 @@ export async function getCommentsAction({
     totalPages: Math.ceil(totalComments / limit)
   }
 
-  console.log('getCommentsAction - final result:', result)
+  console.log("getCommentsAction - final result:", result)
 
   return result
 }
@@ -177,7 +177,7 @@ export async function getTopCommentAction({
 }) {
   const session = await auth()
   if (!session?.user?.id) {
-    throw new Error('No autorizado')
+    throw new Error("No autorizado")
   }
 
   // Verificar que el usuario sea miembro del grupo
@@ -191,7 +191,7 @@ export async function getTopCommentAction({
   })
 
   if (!membership) {
-    throw new Error('No eres miembro de este grupo')
+    throw new Error("No eres miembro de este grupo")
   }
 
   // Obtener el comentario con más likes
@@ -206,7 +206,7 @@ export async function getTopCommentAction({
       }
     },
     orderBy: {
-      likes: 'desc'
+      likes: "desc"
     }
   })
 
@@ -216,7 +216,7 @@ export async function getTopCommentAction({
 
   // Obtener conteos de votos para este comentario
   const voteCounts = await prisma.commentVote.groupBy({
-    by: ['type'],
+    by: ["type"],
     where: {
       commentId: topComment.id
     },
@@ -225,8 +225,8 @@ export async function getTopCommentAction({
     }
   })
 
-  const likes = voteCounts.find((v) => v.type === 'LIKE')?._count.type || 0
-  const dislikes = voteCounts.find((v) => v.type === 'DISLIKE')?._count.type || 0
+  const likes = voteCounts.find((v) => v.type === "LIKE")?._count.type || 0
+  const dislikes = voteCounts.find((v) => v.type === "DISLIKE")?._count.type || 0
 
   // Obtener voto del usuario actual
   const userVote = await prisma.commentVote.findFirst({

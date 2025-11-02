@@ -1,5 +1,5 @@
-'use client'
-import { ExternalLink } from 'lucide-react'
+"use client"
+import { ExternalLink } from "lucide-react"
 
 import {
   Select,
@@ -7,7 +7,7 @@ import {
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from '@/components/ui/select'
+} from "@/components/ui/select"
 
 interface WatchLink {
   url: string
@@ -26,7 +26,7 @@ export const renderWatchButton = ({ movieData }: { movieData: MovieData }) => {
 
   return (
     <div className="w-full">
-      <Select onValueChange={(url) => window.open(url, '_blank')}>
+      <Select onValueChange={(url) => window.open(url, "_blank")}>
         <SelectTrigger className="w-full bg-primary font-medium flex items-center justify-center gap-2">
           <ExternalLink className="w-4 h-4 text-primary-foreground" />
           <SelectValue placeholder="Ver Película" />

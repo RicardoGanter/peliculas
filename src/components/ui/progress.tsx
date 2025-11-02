@@ -1,8 +1,8 @@
-'use client'
+"use client"
 
-import * as React from 'react'
-import * as ProgressPrimitive from '@radix-ui/react-progress'
-import { cn } from '@/lib/utils'
+import * as React from "react"
+import * as ProgressPrimitive from "@radix-ui/react-progress"
+import { cn } from "@/lib/utils"
 
 function Progress({
   className,
@@ -13,7 +13,7 @@ function Progress({
     <ProgressPrimitive.Root
       data-slot="progress"
       className={cn(
-        'bg-secondary/30 relative h-3 w-full overflow-hidden rounded-full border border-primary/20 shadow-[inset_0_1px_3px_rgba(0,0,0,0.3)]',
+        "bg-secondary/30 relative h-3 w-full overflow-hidden rounded-full border border-primary/20 shadow-[inset_0_1px_3px_rgba(0,0,0,0.3)]",
         className
       )}
       {...props}

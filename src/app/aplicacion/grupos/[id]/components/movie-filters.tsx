@@ -1,20 +1,20 @@
-'use client'
+"use client"
 
-import { useEffect, useState } from 'react'
-import { Check, X, Filter, Search, Plus, Star, ThumbsUp } from 'lucide-react'
-import { useRouter, useSearchParams } from 'next/navigation'
+import { useEffect, useState } from "react"
+import { Check, X, Filter, Search, Plus, Star, ThumbsUp } from "lucide-react"
+import { useRouter, useSearchParams } from "next/navigation"
 
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
-import { Badge } from '@/components/ui/badge'
-import { Progress } from '@/components/ui/progress'
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
+import { Badge } from "@/components/ui/badge"
+import { Progress } from "@/components/ui/progress"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
   DropdownMenuSeparator,
-} from '@/components/ui/dropdown-menu'
+} from "@/components/ui/dropdown-menu"
 
 interface MovieFiltersProps {
   onAddMovie: () => void
@@ -23,29 +23,29 @@ interface MovieFiltersProps {
 
 
 const ratingRanges = [
-  { label: '⭐ 1 estrella', min: 1, max: 1 },
-  { label: '⭐⭐ 2 estrellas', min: 2, max: 2 },
-  { label: '⭐⭐⭐ 3 estrellas', min: 3, max: 3 },
-  { label: '⭐⭐⭐⭐ 4 estrellas', min: 4, max: 4 },
-  { label: '⭐⭐⭐⭐⭐ 5 estrellas', min: 5, max: 5 }
+  { label: "⭐ 1 estrella", min: 1, max: 1 },
+  { label: "⭐⭐ 2 estrellas", min: 2, max: 2 },
+  { label: "⭐⭐⭐ 3 estrellas", min: 3, max: 3 },
+  { label: "⭐⭐⭐⭐ 4 estrellas", min: 4, max: 4 },
+  { label: "⭐⭐⭐⭐⭐ 5 estrellas", min: 5, max: 5 }
 ]
 
 
 export const MovieFilters = ({ onAddMovie, groupId }: MovieFiltersProps) => {
   const [selectedRatingRange, setSelectedRatingRange] = useState<{ min: number; max: number } | null>(null)
   const [debouncedSearch, setDebouncedSearch] = useState<string>()
-  const [searchTerm, setSearchTerm] = useState('')
-  const [sortBy, setSortBy] = useState('createdAt')
+  const [searchTerm, setSearchTerm] = useState("")
+  const [sortBy, setSortBy] = useState("createdAt")
 
   const router = useRouter()
   const searchParams = useSearchParams()
 
   // Initialize from URL params
   useEffect(() => {
-    const ratingMin = searchParams.get('ratingMin')
-    const ratingMax = searchParams.get('ratingMax')
-    const searchFromUrl = searchParams.get('search') || ''
-    const sortFromUrl = searchParams.get('sort') || 'createdAt'
+    const ratingMin = searchParams.get("ratingMin")
+    const ratingMax = searchParams.get("ratingMax")
+    const searchFromUrl = searchParams.get("search") || ""
+    const sortFromUrl = searchParams.get("sort") || "createdAt"
 
     setSearchTerm(searchFromUrl)
     setSortBy(sortFromUrl)
@@ -70,12 +70,12 @@ export const MovieFilters = ({ onAddMovie, groupId }: MovieFiltersProps) => {
   useEffect(() => {
     const params = new URLSearchParams()
 
-    if (debouncedSearch) {params.set('search', debouncedSearch)}
+    if (debouncedSearch) {params.set("search", debouncedSearch)}
     if (selectedRatingRange) {
-      params.set('ratingMin', selectedRatingRange.min.toString())
-      params.set('ratingMax', selectedRatingRange.max.toString())
+      params.set("ratingMin", selectedRatingRange.min.toString())
+      params.set("ratingMax", selectedRatingRange.max.toString())
     }
-    if (sortBy !== 'createdAt') {params.set('sort', sortBy)}
+    if (sortBy !== "createdAt") {params.set("sort", sortBy)}
 
     router.push(`?${params.toString()}`)
   }, [debouncedSearch, selectedRatingRange, sortBy])
@@ -92,8 +92,8 @@ export const MovieFilters = ({ onAddMovie, groupId }: MovieFiltersProps) => {
 
   const clearAllFilters = () => {
     setSelectedRatingRange(null)
-    setSearchTerm('')
-    setSortBy('createdAt')
+    setSearchTerm("")
+    setSortBy("createdAt")
   }
 
   return (
@@ -160,23 +160,23 @@ export const MovieFilters = ({ onAddMovie, groupId }: MovieFiltersProps) => {
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent>
-            <DropdownMenuItem onClick={() => setSortBy('createdAt')}>
-              Más recientes {sortBy === 'createdAt' && <Check className="h-4 w-4 ml-auto" />}
+            <DropdownMenuItem onClick={() => setSortBy("createdAt")}>
+              Más recientes {sortBy === "createdAt" && <Check className="h-4 w-4 ml-auto" />}
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => setSortBy('createdAt_asc')}>
-              Más antiguos {sortBy === 'createdAt_asc' && <Check className="h-4 w-4 ml-auto" />}
+            <DropdownMenuItem onClick={() => setSortBy("createdAt_asc")}>
+              Más antiguos {sortBy === "createdAt_asc" && <Check className="h-4 w-4 ml-auto" />}
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => setSortBy('title')}>
-              Título A-Z {sortBy === 'title' && <Check className="h-4 w-4 ml-auto" />}
+            <DropdownMenuItem onClick={() => setSortBy("title")}>
+              Título A-Z {sortBy === "title" && <Check className="h-4 w-4 ml-auto" />}
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => setSortBy('title_desc')}>
-              Título Z-A {sortBy === 'title_desc' && <Check className="h-4 w-4 ml-auto" />}
+            <DropdownMenuItem onClick={() => setSortBy("title_desc")}>
+              Título Z-A {sortBy === "title_desc" && <Check className="h-4 w-4 ml-auto" />}
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => setSortBy('likes_desc')}>
-              Más likes {sortBy === 'likes_desc' && <Check className="h-4 w-4 ml-auto" />}
+            <DropdownMenuItem onClick={() => setSortBy("likes_desc")}>
+              Más likes {sortBy === "likes_desc" && <Check className="h-4 w-4 ml-auto" />}
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => setSortBy('likes_asc')}>
-              Menos likes {sortBy === 'likes_asc' && <Check className="h-4 w-4 ml-auto" />}
+            <DropdownMenuItem onClick={() => setSortBy("likes_asc")}>
+              Menos likes {sortBy === "likes_asc" && <Check className="h-4 w-4 ml-auto" />}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -186,7 +186,7 @@ export const MovieFilters = ({ onAddMovie, groupId }: MovieFiltersProps) => {
           if (groupId) {
             router.push(`/aplicacion/grupos/${groupId}/agregar-pelicula`)
           } else {
-            router.push('/aplicacion/grupos/agregar-pelicula')
+            router.push("/aplicacion/grupos/agregar-pelicula")
           }
         }} className="flex items-center gap-2">
           <Plus className="w-4 h-4" />
@@ -194,7 +194,7 @@ export const MovieFilters = ({ onAddMovie, groupId }: MovieFiltersProps) => {
         </Button>
 
         {/* Clear all button */}
-        {(selectedRatingRange || searchTerm || sortBy !== 'createdAt') && (
+        {(selectedRatingRange || searchTerm || sortBy !== "createdAt") && (
           <Button variant="outline" onClick={clearAllFilters}>
             Limpiar todo
           </Button>
@@ -210,7 +210,7 @@ export const MovieFilters = ({ onAddMovie, groupId }: MovieFiltersProps) => {
               className="flex items-center gap-1 cursor-pointer hover:bg-destructive/20"
               onClick={clearRatingRange}
             >
-              ⭐ {selectedRatingRange.min} estrella{selectedRatingRange.min !== 1 ? 's' : ''}
+              ⭐ {selectedRatingRange.min} estrella{selectedRatingRange.min !== 1 ? "s" : ""}
               <X className="h-3 w-3 hover:text-red-500" />
             </Badge>
           )}

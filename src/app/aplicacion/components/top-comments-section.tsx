@@ -1,13 +1,13 @@
-'use client'
+"use client"
 
-import { CommentCard } from '@/components/card-pelis/comment-card'
+import { CommentCard } from "@/components/card-pelis/comment-card"
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from '@/components/ui/carousel'
+} from "@/components/ui/carousel"
 
 interface CommentAuthor {
   id: string
@@ -31,7 +31,7 @@ interface CommentItem {
   createdAt: string
   author: CommentAuthor
   movie: CommentMovie
-  votes?: { type: 'LIKE' | 'DISLIKE' }[]
+  votes?: { type: "LIKE" | "DISLIKE" }[]
   voteCounts?: { likes: number; dislikes: number }
 }
 
@@ -47,7 +47,7 @@ export const TopCommentsSection = ({ comments, userId }: TopCommentsSectionProps
       {comments.length > 0 ? (
         <Carousel
           opts={{
-            align: 'start',
+            align: "start",
           }}
           className="w-full"
         >

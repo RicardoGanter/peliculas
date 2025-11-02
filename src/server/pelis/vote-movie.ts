@@ -1,18 +1,18 @@
-'use server'
+"use server"
 
-import { z } from 'zod'
+import { z } from "zod"
 
-import { actionClient } from '@/lib/safe-actions'
-import { prisma } from '@/lib/prisma'
-import { auth } from '@/lib/auth'
+import { actionClient } from "@/lib/safe-actions"
+import { prisma } from "@/lib/prisma"
+import { auth } from "@/lib/auth"
 
 const voteMovieSchema = z.object({
   movieId: z.string(),
   groupId: z.string(),
-  voteType: z.enum(['LIKE', 'DISLIKE'])
+  voteType: z.enum(["LIKE", "DISLIKE"])
 })
 
-type VoteType = 'LIKE' | 'DISLIKE'
+type VoteType = "LIKE" | "DISLIKE"
 type VoteCount = {
   type: VoteType
   _count: {
@@ -25,7 +25,7 @@ export const voteMovieAction = actionClient
   .action(async ({ parsedInput }) => {
     const session = await auth()
     if (!session?.user?.id) {
-      throw new Error('No autorizado')
+      throw new Error("No autorizado")
     }
 
     const { movieId, groupId, voteType } = parsedInput
@@ -41,7 +41,7 @@ export const voteMovieAction = actionClient
     })
 
     if (!membership) {
-      throw new Error('No eres miembro de este grupo')
+      throw new Error("No eres miembro de este grupo")
     }
 
     // Verificar que la película pertenezca al grupo
@@ -51,7 +51,7 @@ export const voteMovieAction = actionClient
     })
 
     if (!movie || movie.groupId !== groupId) {
-      throw new Error('Película no encontrada en este grupo')
+      throw new Error("Película no encontrada en este grupo")
     }
 
     // Verificar si ya existe un voto del usuario para esta película
@@ -77,7 +77,7 @@ export const voteMovieAction = actionClient
             }
           }
         })
-        result = { action: 'removed', type: voteType }
+        result = { action: "removed", type: voteType }
       } else {
         // Si es diferente tipo, cambiar el voto
         await prisma.movieVote.update({
@@ -91,7 +91,7 @@ export const voteMovieAction = actionClient
             type: voteType
           }
         })
-        result = { action: 'changed', from: existingVote.type, to: voteType }
+        result = { action: "changed", from: existingVote.type, to: voteType }
       }
     } else {
       // Crear nuevo voto
@@ -102,25 +102,25 @@ export const voteMovieAction = actionClient
           type: voteType
         }
       })
-      result = { action: 'created', type: voteType }
+      result = { action: "created", type: voteType }
     }
 
     // Obtener conteos actualizados
     const voteCounts = await prisma.movieVote.groupBy({
-      by: ['type'],
+      by: ["type"],
       where: { movieId },
       _count: {
         type: true
       }
     })
 
-    const likes = voteCounts.find((v: VoteCount) => v.type === 'LIKE')?._count.type || 0
-    const dislikes = voteCounts.find((v: VoteCount) => v.type === 'DISLIKE')?._count.type || 0
+    const likes = voteCounts.find((v: VoteCount) => v.type === "LIKE")?._count.type || 0
+    const dislikes = voteCounts.find((v: VoteCount) => v.type === "DISLIKE")?._count.type || 0
 
     return {
       success: true,
       result,
       counts: { likes, dislikes },
-      userVote: result.action === 'removed' ? null : voteType
+      userVote: result.action === "removed" ? null : voteType
     }
   })

@@ -1,11 +1,11 @@
-'use client'
+"use client"
 
-import { useState } from 'react'
-import { toast } from 'sonner'
-import { DialogClose } from '@radix-ui/react-dialog'
+import { useState } from "react"
+import { toast } from "sonner"
+import { DialogClose } from "@radix-ui/react-dialog"
 
-import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
+import { Button } from "@/components/ui/button"
+import { Input } from "@/components/ui/input"
 import {
   Dialog,
   DialogContent,
@@ -13,8 +13,8 @@ import {
   DialogTrigger,
   DialogHeader,
   DialogDescription,
-} from '@/components/ui/dialog'
-import { deleteGroupAction } from '@/server/groups/group/delete-group'
+} from "@/components/ui/dialog"
+import { deleteGroupAction } from "@/server/groups/group/delete-group"
 
 
 interface PropsDeleteGroup {
@@ -23,20 +23,20 @@ interface PropsDeleteGroup {
 }
 
 export const DeleteGroup = ({ groupId, groupName }: PropsDeleteGroup ) => {
-  const [groupNameInput, setGroupNameInput] = useState('')
+  const [groupNameInput, setGroupNameInput] = useState("")
   const [open, setOpen] = useState(false)
   const handleDelete = async () => {
     if (groupName !== groupNameInput) {
-      toast.error( 'El nombre no coincide')
+      toast.error( "El nombre no coincide")
       return
     }
     try {
       await deleteGroupAction({ groupId, name: groupName })
-      toast.success('Grupo eliminado')
+      toast.success("Grupo eliminado")
       setOpen(false)
     } catch (error) {
-      console.error('Error al eliminar el grupo:', error)
-      toast.error('Error al eliminar el grupo')
+      console.error("Error al eliminar el grupo:", error)
+      toast.error("Error al eliminar el grupo")
     }
   }
   return (

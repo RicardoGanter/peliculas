@@ -1,10 +1,10 @@
-'use server'
+"use server"
 
-import { z } from 'zod'
+import { z } from "zod"
 
-import { actionClient } from '@/lib/safe-actions'
-import { prisma } from '@/lib/prisma'
-import { auth } from '@/lib/auth'
+import { actionClient } from "@/lib/safe-actions"
+import { prisma } from "@/lib/prisma"
+import { auth } from "@/lib/auth"
 
 const getGroupDetailsSchema = z.object({
   groupId: z.string(),
@@ -16,7 +16,7 @@ export const getGroupDetailsAction = actionClient
   .action(async ({ parsedInput }) => {
     const session = await auth()
     if (!session?.user?.id) {
-      throw new Error('No autorizado')
+      throw new Error("No autorizado")
     }
 
     const { groupId, search } = parsedInput
@@ -45,11 +45,11 @@ export const getGroupDetailsAction = actionClient
     })
 
     if (!group) {
-      throw new Error('Grupo no encontrado')
+      throw new Error("Grupo no encontrado")
     }
 
     if (group.creatorId !== session.user.id) {
-      throw new Error('No tienes permisos para gestionar este grupo')
+      throw new Error("No tienes permisos para gestionar este grupo")
     }
 
     // Filtrar miembros si hay búsqueda

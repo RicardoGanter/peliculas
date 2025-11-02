@@ -1,13 +1,12 @@
-'use client'
-import React, { useState } from 'react'
-import { Shield, ArrowRight } from 'lucide-react'
-import { toast } from 'sonner'
+"use client"
+import React, { useState } from "react"
+import { toast } from "sonner"
 
-import { Button } from '@/components/ui/button'
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { Input } from '@/components/ui/input'
-import { Label } from '@/components/ui/label'
-import { joinGroupAction } from '@/server/groups/group/join-group'
+import { Button } from "@/components/ui/button"
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
+import { joinGroupAction } from "@/server/groups/group/join-group"
 
 interface Group {
   id: string
@@ -31,7 +30,7 @@ export const JoinGroupButton = ({
 }) => {
   const [isLoading, setIsLoading] = useState(false)
   const [isDialogOpen, setIsDialogOpen] = useState(false)
-  const [password, setPassword] = useState('')
+  const [password, setPassword] = useState("")
 
 
   const onSuccess = (data: { groupId: string }) => {
@@ -39,7 +38,7 @@ export const JoinGroupButton = ({
   }
 
   const onError = (message: string) => {
-    console.error('Error al unirse:', message)
+    console.error("Error al unirse:", message)
   }
 
   // Verificar si el usuario ya es miembro del grupo
@@ -60,12 +59,16 @@ export const JoinGroupButton = ({
         onSuccess?.({ groupId })
         // Cerrar modal si está abierto
         setIsDialogOpen(false)
-        setPassword('')
+        setPassword("")
         // Redirigir al grupo
         window.location.href = `/aplicacion/grupos/${groupId}`
+      } else if (result?.serverError) {
+        toast.error(result.serverError)
       }
     } catch (error) {
-      toast.error('Error de conexión')
+      console.error("Error joining group:", error)
+      const errorMessage = error instanceof Error ? error.message : "Error al unirse al grupo"
+      toast.error(errorMessage)
     } finally {
       setIsLoading(false)
     }
@@ -99,34 +102,30 @@ export const JoinGroupButton = ({
   // Cerrar modal
   const closeDialog = () => {
     setIsDialogOpen(false)
-    setPassword('')
+    setPassword("")
   }
 
   // Textos del botón
   const getButtonText = () => {
     const isMember = isUserInGroup()
-    if (isMember) {return 'Entrar al grupo'}
-    return group.isPrivate ? 'Unirse (Privado)' : 'Unirse al grupo'
+    if (isMember) {return "Entrar al grupo"}
+    return group.isPrivate ? "Unirse (Privado)" : "Unirse al grupo"
   }
 
   return (
     <>
       <Button
         onClick={handleClick}
-        className="w-full group/button"
+        className="w-full"
         disabled={isLoading}
       >
-        <span className="flex items-center gap-2 group">
-          {isLoading ? (
-            <div className="animate-spin rounded-full h-4 w-4 border-2 border-primary-foreground border-t-transparent" />
-          ) : (
-            <>
-              {group.isPrivate && <Shield className="h-4 w-4" />}
-              {getButtonText()}
-              <ArrowRight className="h-4 w-4 group-hover/button:translate-x-1 transition-transform" />
-            </>
-          )}
-        </span>
+        {isLoading ? (
+          <div className="animate-spin rounded-full h-4 w-4 border-2 border-primary-foreground border-t-transparent" />
+        ) : (
+          <>
+            {getButtonText()}
+          </>
+        )}
       </Button>
 
       {/* Dialog para grupos privados */}
@@ -156,7 +155,7 @@ export const JoinGroupButton = ({
                 placeholder="Ingresa la contraseña"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                onKeyPress={(e) => e.key === 'Enter' && handlePasswordSubmit()}
+                onKeyPress={(e) => e.key === "Enter" && handlePasswordSubmit()}
               />
             </div>
           </div>
@@ -175,7 +174,7 @@ export const JoinGroupButton = ({
               {isLoading ? (
                 <div className="animate-spin rounded-full h-4 w-4 border-2 border-white border-t-transparent" />
               ) : (
-                'Unirse al grupo'
+                "Unirse al grupo"
               )}
             </Button>
           </DialogFooter>

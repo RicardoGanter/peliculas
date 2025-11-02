@@ -1,18 +1,18 @@
  
-'use server'
-import bcrypt from 'bcryptjs'
+"use server"
+import bcrypt from "bcryptjs"
 
-import { prisma } from '@/lib/prisma'
-import { actionClient } from '@/lib/safe-actions'
+import { prisma } from "@/lib/prisma"
+import { actionClient } from "@/lib/safe-actions"
 
-import { registerSchemaApi } from '../schema/schema-register'
+import { registerSchemaApi } from "../schema/schema-register"
 
 export const createUserAction = actionClient
   .inputSchema( registerSchemaApi )
   .action(async ({ parsedInput : { email, password, name, image } }) => {
     const existingUserEmail = await prisma.user.findUnique({ where: { email } })
     if (existingUserEmail) {
-      return { error: 'Error: El email ya existe' }
+      return { error: "Error: El email ya existe" }
     }
     const hashedPassword = await bcrypt.hash(password, 10)
     const user = await prisma.user.create({

@@ -1,12 +1,12 @@
-'use server'
+"use server"
 
-import { z } from 'zod'
-import { revalidatePath } from 'next/cache'
-import { redirect } from 'next/navigation'
+import { z } from "zod"
+import { revalidatePath } from "next/cache"
+import { redirect } from "next/navigation"
 
-import { actionClient } from '@/lib/safe-actions'
-import { prisma } from '@/lib/prisma'
-import { auth } from '@/lib/auth'
+import { actionClient } from "@/lib/safe-actions"
+import { prisma } from "@/lib/prisma"
+import { auth } from "@/lib/auth"
 
 const acceptInvitationSchema = z.object({
   token: z.string(),
@@ -17,7 +17,7 @@ export const acceptInvitationAction = actionClient
   .action(async ({ parsedInput }) => {
     const session = await auth()
     if (!session?.user?.id) {
-      throw new Error('Debes iniciar sesión para aceptar la invitación')
+      throw new Error("Debes iniciar sesión para aceptar la invitación")
     }
 
     const { token } = parsedInput
@@ -38,17 +38,17 @@ export const acceptInvitationAction = actionClient
     })
 
     if (!invitation) {
-      throw new Error('Invitación no encontrada o inválida')
+      throw new Error("Invitación no encontrada o inválida")
     }
 
     // Check if invitation has expired
     if (invitation.expiresAt < new Date()) {
-      throw new Error('La invitación ha expirado')
+      throw new Error("La invitación ha expirado")
     }
 
     // Check if invitation was already used
     if (invitation.usedAt) {
-      throw new Error('La invitación ya fue utilizada')
+      throw new Error("La invitación ya fue utilizada")
     }
 
     // Check if user is already a member
@@ -62,7 +62,7 @@ export const acceptInvitationAction = actionClient
     })
 
     if (existingMember) {
-      throw new Error('Ya eres miembro de este grupo')
+      throw new Error("Ya eres miembro de este grupo")
     }
 
     // Note: This invitation can be used by anyone with the link (no email validation)
@@ -72,7 +72,7 @@ export const acceptInvitationAction = actionClient
       data: {
         userId: session.user.id,
         groupId: invitation.groupId,
-        role: 'USER'
+        role: "USER"
       }
     })
 
@@ -82,8 +82,8 @@ export const acceptInvitationAction = actionClient
       data: { usedAt: new Date() }
     })
 
-    revalidatePath('/aplicacion/grupos')
-    revalidatePath('/aplicacion/mis-grupos')
+    revalidatePath("/aplicacion/grupos")
+    revalidatePath("/aplicacion/mis-grupos")
 
     return {
       success: true,
@@ -143,7 +143,7 @@ export async function getInvitationDetails(token: string) {
       isUsed
     }
   } catch (error) {
-    console.error('Error getting invitation details:', error)
+    console.error("Error getting invitation details:", error)
     return null
   }
 }

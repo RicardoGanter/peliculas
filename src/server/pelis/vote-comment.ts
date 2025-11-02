@@ -1,6 +1,6 @@
-'use server'
+"use server"
 
-import { prisma } from '@/lib/prisma'
+import { prisma } from "@/lib/prisma"
 
 export async function voteCommentAction({
   commentId,
@@ -13,7 +13,7 @@ export async function voteCommentAction({
   movieId: string
   groupId: string
   userId: string
-  voteType: 'LIKE' | 'DISLIKE'
+  voteType: "LIKE" | "DISLIKE"
 }) {
   // Verificar que el usuario sea miembro del grupo
   const membership = await prisma.groupMember.findUnique({
@@ -26,7 +26,7 @@ export async function voteCommentAction({
   })
 
   if (!membership) {
-    throw new Error('No eres miembro de este grupo')
+    throw new Error("No eres miembro de este grupo")
   }
 
   // Verificar que el comentario existe y pertenece a la película correcta
@@ -36,7 +36,7 @@ export async function voteCommentAction({
   })
 
   if (!comment || comment.movieId !== movieId) {
-    throw new Error('Comentario no encontrado')
+    throw new Error("Comentario no encontrado")
   }
 
   // Verificar si el usuario ya votó en este comentario
@@ -50,7 +50,7 @@ export async function voteCommentAction({
   })
 
   let result
-  let action: 'created' | 'updated' | 'removed' = 'created'
+  let action: "created" | "updated" | "removed" = "created"
 
   if (existingVote) {
     if (existingVote.type === voteType) {
@@ -64,7 +64,7 @@ export async function voteCommentAction({
         }
       })
       result = { userVote: null }
-      action = 'removed'
+      action = "removed"
     } else {
       // Si es diferente, actualizarlo
       const updatedVote = await prisma.commentVote.update({
@@ -77,7 +77,7 @@ export async function voteCommentAction({
         data: { type: voteType }
       })
       result = { userVote: updatedVote.type }
-      action = 'updated'
+      action = "updated"
     }
   } else {
     // Si no existe, crearlo
@@ -89,19 +89,19 @@ export async function voteCommentAction({
       }
     })
     result = { userVote: newVote.type }
-    action = 'created'
+    action = "created"
   }
 
   // Calcular los nuevos conteos
   const voteCounts = await prisma.commentVote.groupBy({
-    by: ['type'],
+    by: ["type"],
     where: { commentId },
     _count: true
   })
 
   const counts = {
-    likes: voteCounts.find((v) => v.type === 'LIKE')?._count || 0,
-    dislikes: voteCounts.find((v) => v.type === 'DISLIKE')?._count || 0
+    likes: voteCounts.find((v) => v.type === "LIKE")?._count || 0,
+    dislikes: voteCounts.find((v) => v.type === "DISLIKE")?._count || 0
   }
 
   return {

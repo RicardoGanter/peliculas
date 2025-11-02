@@ -1,18 +1,18 @@
-import type { Metadata } from 'next'
-import type React from 'react'
-import { FontInter } from '@/fonts/fonts'
-import { ThemeProvider } from '@/components/providers/theme-provider'
-import { Toaster } from '@/components/ui/sonner'
-import './globals.css'
+import type { Metadata } from "next"
+import type React from "react"
+import { FontInter } from "@/fonts/fonts"
+import { ThemeProvider } from "@/components/providers/theme-provider"
+import { Toaster } from "@/components/ui/sonner"
+import "./globals.css"
 
 export const availableThemes = [
-  'default-light',
-  'default-dark',
+  "default-light",
+  "default-dark",
 ]
 
 export const metadata: Metadata = {
-  title: 'PelisApp',
-  description: 'Explora, comparte y comenta películas con amigos. Descubre nuevas recomendaciones y crea tu lista personal en PelisApp.',
+  title: "PelisApp",
+  description: "Explora, comparte y comenta películas con amigos. Descubre nuevas recomendaciones y crea tu lista personal en PelisApp.",
   robots: {
     index: true,
     follow: true,

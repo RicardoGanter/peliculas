@@ -1,13 +1,13 @@
-'use client'
+"use client"
 
-import { useState, useEffect } from 'react'
-import { ThumbsUp, ThumbsDown } from 'lucide-react'
-import { toast } from 'sonner'
+import { useState, useEffect } from "react"
+import { ThumbsUp, ThumbsDown } from "lucide-react"
+import { toast } from "sonner"
 
-import { Card, CardContent, CardHeader } from '@/components/ui/card'
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar'
-import { Badge } from '@/components/ui/badge'
-import { voteCommentAction } from '@/server/pelis/vote-comment'
+import { Card, CardContent, CardHeader } from "@/components/ui/card"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Badge } from "@/components/ui/badge"
+import { voteCommentAction } from "@/server/pelis/vote-comment"
 
 interface Comment {
   id: string
@@ -28,18 +28,18 @@ interface Comment {
       name: string
     }
   }
-  votes?: { type: 'LIKE' | 'DISLIKE' }[]
+  votes?: { type: "LIKE" | "DISLIKE" }[]
   voteCounts?: { likes: number; dislikes: number }
 }
 
 export const CommentCard = ({ comment, groupId, userId }: { comment: Comment; groupId?: string; userId?: string }) => {
-  const [userVote, setUserVote] = useState<'LIKE' | 'DISLIKE' | null>(null)
+  const [userVote, setUserVote] = useState<"LIKE" | "DISLIKE" | null>(null)
   const [voteCounts, setVoteCounts] = useState({ likes: 0, dislikes: 0 })
   const [isVoteLoading, setIsVoteLoading] = useState(false)
 
   const authorInitials = comment.author.name
-    ? comment.author.name.split(' ').map((n) => n[0]).join('').toUpperCase()
-    : 'U'
+    ? comment.author.name.split(" ").map((n) => n[0]).join("").toUpperCase()
+    : "U"
 
   // Calcular estado inicial de votos
   useEffect(() => {
@@ -53,7 +53,7 @@ export const CommentCard = ({ comment, groupId, userId }: { comment: Comment; gr
     }
   }, [comment.votes, comment.voteCounts])
 
-  const handleVoteComment = async (voteType: 'LIKE' | 'DISLIKE') => {
+  const handleVoteComment = async (voteType: "LIKE" | "DISLIKE") => {
     if (!groupId || !userId) {
       return
     }
@@ -72,16 +72,16 @@ export const CommentCard = ({ comment, groupId, userId }: { comment: Comment; gr
         setVoteCounts(result.counts)
         setUserVote(result.userVote)
         toast.success(
-          result.action === 'created' ? 'Voto registrado' :
-            result.action === 'removed' ? 'Voto eliminado' :
-              'Voto cambiado'
+          result.action === "created" ? "Voto registrado" :
+            result.action === "removed" ? "Voto eliminado" :
+              "Voto cambiado"
         )
       } else {
-        toast.error('Error al registrar el voto')
+        toast.error("Error al registrar el voto")
       }
     } catch (error) {
-      console.error('Error voting comment:', error)
-      toast.error('Error al registrar el voto')
+      console.error("Error voting comment:", error)
+      toast.error("Error al registrar el voto")
     } finally {
       setIsVoteLoading(false)
     }
@@ -100,7 +100,7 @@ export const CommentCard = ({ comment, groupId, userId }: { comment: Comment; gr
           </Avatar>
           <div className="flex-1 min-w-0">
             <span className="font-semibold text-sm truncate block">
-              {comment.author.name || 'Usuario'}
+              {comment.author.name || "Usuario"}
             </span>
             <p className="text-xs text-muted-foreground truncate">
               Película: {comment.movie.title}
@@ -114,17 +114,17 @@ export const CommentCard = ({ comment, groupId, userId }: { comment: Comment; gr
         </p>
         <div className="flex items-center justify-between text-xs text-muted-foreground mt-auto">
           <span>
-            {new Date(comment.createdAt).toLocaleDateString('es-ES', {
-              month: 'short',
-              day: 'numeric'
+            {new Date(comment.createdAt).toLocaleDateString("es-ES", {
+              month: "short",
+              day: "numeric"
             })}
           </span>
           <div className="flex items-center gap-2">
             <button
               className={`p-1 hover:bg-white/20 rounded transition-colors ${
-                userVote === 'LIKE' ? 'text-primary' : 'text-white hover:text-primary'
+                userVote === "LIKE" ? "text-primary" : "text-white hover:text-primary"
               }`}
-              onClick={() => handleVoteComment('LIKE')}
+              onClick={() => handleVoteComment("LIKE")}
               disabled={isVoteLoading}
             >
               <ThumbsUp className="w-4 h-4" />
@@ -132,9 +132,9 @@ export const CommentCard = ({ comment, groupId, userId }: { comment: Comment; gr
             <span className="text-xs">({voteCounts.likes})</span>
             <button
               className={`p-1 hover:bg-white/20 rounded transition-colors ${
-                userVote === 'DISLIKE' ? 'text-destructive' : 'text-white hover:text-destructive'
+                userVote === "DISLIKE" ? "text-destructive" : "text-white hover:text-destructive"
               }`}
-              onClick={() => handleVoteComment('DISLIKE')}
+              onClick={() => handleVoteComment("DISLIKE")}
               disabled={isVoteLoading}
             >
               <ThumbsDown className="w-4 h-4" />

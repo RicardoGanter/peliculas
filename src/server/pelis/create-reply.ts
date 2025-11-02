@@ -1,6 +1,6 @@
-'use server'
+"use server"
 
-import { prisma } from '@/lib/prisma'
+import { prisma } from "@/lib/prisma"
 
 export async function createReplyAction({
   commentId,
@@ -16,7 +16,7 @@ export async function createReplyAction({
   content: string
 }) {
   if (content.length > 500) {
-    throw new Error('La respuesta no puede exceder 500 caracteres')
+    throw new Error("La respuesta no puede exceder 500 caracteres")
   }
 
   // Verificar que el usuario sea miembro del grupo
@@ -30,7 +30,7 @@ export async function createReplyAction({
   })
 
   if (!membership) {
-    throw new Error('No eres miembro de este grupo')
+    throw new Error("No eres miembro de este grupo")
   }
 
   // Verificar que el comentario existe, pertenece a la película correcta y es un comentario principal (no una respuesta)
@@ -40,11 +40,11 @@ export async function createReplyAction({
   })
 
   if (!comment || comment.movieId !== movieId) {
-    throw new Error('Comentario no encontrado')
+    throw new Error("Comentario no encontrado")
   }
 
   if (comment.parentId !== null) {
-    throw new Error('No se pueden responder respuestas')
+    throw new Error("No se pueden responder respuestas")
   }
 
   // Crear la respuesta

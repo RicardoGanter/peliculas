@@ -73,7 +73,7 @@ Frontend → Schema valida → Action ejecuta → Respuesta
 ## Como se consume en el front-end ?
 ```js
 // simplemente se llama a la api que creaste
-import { createUserAction } from '@/app/server/usuario/create'
+import { createUserAction } from "@/app/server/usuario/create"
 const result = await createUserAction(data) // ⚠️ OJO recordar que tiene que ser async
 ```
 

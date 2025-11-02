@@ -1,18 +1,18 @@
-'use client'
+"use client"
 
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog'
-import { Button } from '@/components/ui/button'
-import { Skeleton } from '@/components/ui/skeleton'
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { Button } from "@/components/ui/button"
+import { Skeleton } from "@/components/ui/skeleton"
 
-import { BanDialog } from './ban-dialog'
+import { BanDialog } from "./ban-dialog"
 
-type BanDuration = '1h' | '24h' | '7d' | '30d' | 'permanent'
+type BanDuration = "1h" | "24h" | "7d" | "30d" | "permanent"
 
 interface MemberActionsDialogsProps {
   kickDialogOpen: boolean
   assignLeaderDialogOpen: boolean
   banDialogOpen: boolean
-  selectedMemberForAction: { id: string; name: string; action: 'kick' | 'assign' } | null
+  selectedMemberForAction: { id: string; name: string; action: "kick" | "assign" } | null
   selectedMemberForBan: { id: string; name: string } | null
   isKicking: boolean
   isAssigningLeader: boolean
@@ -70,7 +70,7 @@ export const MemberActionsDialogs = ({
                   <Skeleton className="h-4 w-16" />
                 </div>
               ) : (
-                'Expulsar'
+                "Expulsar"
               )}
             </Button>
           </DialogFooter>
@@ -104,7 +104,7 @@ export const MemberActionsDialogs = ({
                   <Skeleton className="h-4 w-20" />
                 </div>
               ) : (
-                'Asignar Líder'
+                "Asignar Líder"
               )}
             </Button>
           </DialogFooter>
@@ -115,7 +115,7 @@ export const MemberActionsDialogs = ({
         isOpen={banDialogOpen}
         onClose={() => onBanDialogChange(false)}
         onConfirm={onBanConfirm}
-        memberName={selectedMemberForBan?.name || ''}
+        memberName={selectedMemberForBan?.name || ""}
         isLoading={isBanning}
       />
     </>

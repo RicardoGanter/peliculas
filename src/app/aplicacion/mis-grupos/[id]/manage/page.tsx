@@ -1,9 +1,9 @@
-import { redirect } from 'next/navigation'
+import { redirect } from "next/navigation"
 
-import { auth } from '@/lib/auth'
-import { getGroupDetailsAction } from '@/server/groups/get-group-details'
+import { auth } from "@/lib/auth"
+import { getGroupDetailsAction } from "@/server/groups/get-group-details"
 
-import { ManageGroupClient } from './components/manage-group-client'
+import { ManageGroupClient } from "./components/manage-group-client"
 
 interface PageProps {
   params: Promise<{ [key: string]: string }>
@@ -13,12 +13,12 @@ interface PageProps {
 const page = async ({ params, searchParams }: PageProps) => {
   const { id } = await params
   const searchParamsResolved = await searchParams
-  const search = typeof searchParamsResolved.search === 'string' ? searchParamsResolved.search : ''
+  const search = typeof searchParamsResolved.search === "string" ? searchParamsResolved.search : ""
 
   // Get authenticated user
   const session = await auth()
   if (!session?.user?.id) {
-    redirect('/login')
+    redirect("/login")
   }
 
   // Fetch data on server side (SSR)
@@ -28,7 +28,7 @@ const page = async ({ params, searchParams }: PageProps) => {
   })
 
   if (!groupData.data) {
-    redirect('/aplicacion/mis-grupos')
+    redirect("/aplicacion/mis-grupos")
   }
 
   return (

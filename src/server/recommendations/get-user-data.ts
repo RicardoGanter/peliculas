@@ -1,13 +1,13 @@
-import z from 'zod'
+import z from "zod"
 
-import { actionClient } from '@/lib/safe-actions'
-import { PrismaClient } from '@/generated/prisma'
+import { actionClient } from "@/lib/safe-actions"
+import { PrismaClient } from "@/generated/prisma"
 
 const prisma = new PrismaClient()
-import { auth } from '@/lib/auth'
+import { auth } from "@/lib/auth"
 
 export const getUserDataSchema = z.object({
-  userId: z.string().min(1, 'User ID es requerido'),
+  userId: z.string().min(1, "User ID es requerido"),
 })
 
 export const getUserDataAction = actionClient
@@ -15,21 +15,21 @@ export const getUserDataAction = actionClient
   .action(async ({ parsedInput }) => {
     const session = await auth()
     if (!session?.user?.id) {
-      throw new Error('No autorizado')
+      throw new Error("No autorizado")
     }
 
     const { userId } = parsedInput
 
     // Verificar que el userId coincida con el de la sesión
     if (userId !== session.user.id) {
-      throw new Error('Usuario no autorizado')
+      throw new Error("Usuario no autorizado")
     }
 
     // Obtener últimos 30 títulos de películas posteadas por el usuario
     const userMovies = await prisma.movie.findMany({
       where: { publisherId: userId },
       select: { title: true },
-      orderBy: { createdAt: 'desc' },
+      orderBy: { createdAt: "desc" },
       take: 30
     })
 
@@ -54,7 +54,7 @@ export const getUserDataAction = actionClient
     const userComments = await prisma.comment.findMany({
       where: { authorId: userId },
       select: { content: true },
-      orderBy: { createdAt: 'desc' },
+      orderBy: { createdAt: "desc" },
       take: 50
     })
 

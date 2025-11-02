@@ -1,14 +1,14 @@
-'use client'
+"use client"
 
-import { motion } from 'framer-motion'
-import { useState, useEffect, useRef } from 'react'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { motion } from "framer-motion"
+import { useState, useEffect, useRef } from "react"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 
-import { Button } from '@/components/ui/button'
-import { Card, CardContent } from '@/components/ui/card'
-import { slideBottomToTop } from '@/components/frame-motion-animation/slide'
-import { FontPoppins } from '@/fonts/fonts'
-import { carouselData } from '@/data/carousel-data'
+import { Button } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
+import { slideBottomToTop } from "@/components/frame-motion-animation/slide"
+import { FontPoppins } from "@/fonts/fonts"
+import { carouselData } from "@/data/carousel-data"
 
 export const Features = ({ id }: { id?: string }) => {
   const [currentIndex, setCurrentIndex] = useState(0)
@@ -47,7 +47,7 @@ export const Features = ({ id }: { id?: string }) => {
   const currentItem = carouselData[currentIndex]
 
   return (
-    <motion.section id={id || 'explorar'} {...slideBottomToTop(0)} viewport={{ once: true, amount: 0.6 }} className="flex flex-col justify-center min-h-screen mt-0 md:mt-10">
+    <motion.section id={id || "explorar"} {...slideBottomToTop(0)} viewport={{ once: true, amount: 0.6 }} className="flex flex-col justify-center min-h-screen mt-0 md:mt-10">
       <div className="text-center mb-16">
         <h2 className={`${FontPoppins.className} text-4xl md:text-5xl font-bold mb-4 text-primary`}>
           Conecta con el Cine que Amas
@@ -106,8 +106,8 @@ export const Features = ({ id }: { id?: string }) => {
               onClick={() => goToSlide(index)}
               className={`w-3 h-3 rounded-full transition-all duration-300 hover:scale-110 ${
                 index === currentIndex
-                  ? 'bg-primary scale-125 shadow-lg'
-                  : 'bg-primary/30 hover:bg-primary/50'
+                  ? "bg-primary scale-125 shadow-lg"
+                  : "bg-primary/30 hover:bg-primary/50"
               }`}
             />
           ))}

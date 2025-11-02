@@ -1,8 +1,8 @@
-import z from 'zod'
+import z from "zod"
 
-import { actionClient } from '@/lib/safe-actions'
-import { prisma } from '@/lib/prisma'
-import { auth } from '@/lib/auth'
+import { actionClient } from "@/lib/safe-actions"
+import { prisma } from "@/lib/prisma"
+import { auth } from "@/lib/auth"
 
 export const getTopGroupsSchema = z.object({
   limit: z.number().int().min(1).max(10).default(5)
@@ -50,7 +50,7 @@ export const getTopGroupsAction = actionClient
         const likesCount = await prisma.commentVote.count({
           where: {
             comment: { movieId: { in: movieIds } },
-            type: 'LIKE'
+            type: "LIKE"
           }
         })
 

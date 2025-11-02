@@ -1,21 +1,21 @@
-'use server'
+"use server"
 
-import { z } from 'zod'
-import { revalidatePath } from 'next/cache'
-import crypto from 'crypto'
+import { z } from "zod"
+import { revalidatePath } from "next/cache"
+import crypto from "crypto"
 
-import { actionClient } from '@/lib/safe-actions'
-import { prisma } from '@/lib/prisma'
-import { auth } from '@/lib/auth'
-import { resend } from '@/lib/resend'
+import { actionClient } from "@/lib/safe-actions"
+import { prisma } from "@/lib/prisma"
+import { auth } from "@/lib/auth"
+import { resend } from "@/lib/resend"
 
 
 // Define constants to avoid importing from generated Prisma (prevents browser bundling issues)
-const GROUP_TYPES = ['ABIERTO', 'INDEPENDIENTE', 'COMUNITARIO'] as const
+const GROUP_TYPES = ["ABIERTO", "INDEPENDIENTE", "COMUNITARIO"] as const
 
 const updateGroupBasicSchema = z.object({
   groupId: z.string(),
-  name: z.string().min(1, 'El nombre es requerido'),
+  name: z.string().min(1, "El nombre es requerido"),
   description: z.string().optional(),
   groupType: z.enum(GROUP_TYPES),
   backgroundColor: z.string().optional(),
@@ -33,7 +33,7 @@ export const updateGroupBasicAction = actionClient
   .action(async ({ parsedInput }) => {
     const session = await auth()
     if (!session?.user?.id) {
-      throw new Error('No autorizado')
+      throw new Error("No autorizado")
     }
 
     const { groupId, ...updateData } = parsedInput
@@ -45,11 +45,11 @@ export const updateGroupBasicAction = actionClient
     })
 
     if (!group) {
-      throw new Error('Grupo no encontrado')
+      throw new Error("Grupo no encontrado")
     }
 
     if (group.creatorId !== session.user.id) {
-      throw new Error('Solo el creador del grupo puede editarlo')
+      throw new Error("Solo el creador del grupo puede editarlo")
     }
 
     const updatedGroup = await prisma.group.update({
@@ -78,8 +78,8 @@ export const updateGroupBasicAction = actionClient
     })
 
     revalidatePath(`/aplicacion/mis-grupos/${groupId}/manage`)
-    revalidatePath('/aplicacion/mis-grupos')
-    revalidatePath('/aplicacion/grupos')
+    revalidatePath("/aplicacion/mis-grupos")
+    revalidatePath("/aplicacion/grupos")
 
     return updatedGroup
   })
@@ -89,7 +89,7 @@ export const inviteMembersAction = actionClient
   .action(async ({ parsedInput }) => {
     const session = await auth()
     if (!session?.user?.id) {
-      throw new Error('No autorizado')
+      throw new Error("No autorizado")
     }
 
     const { groupId, message } = parsedInput
@@ -110,19 +110,19 @@ export const inviteMembersAction = actionClient
     })
 
     if (!group) {
-      throw new Error('Grupo no encontrado')
+      throw new Error("Grupo no encontrado")
     }
 
     const isCreator = group.creatorId === session.user.id
-    const isAdmin = group.members.some((member) => member.role === 'ADMIN')
+    const isAdmin = group.members.some((member) => member.role === "ADMIN")
 
     if (!isCreator && !isAdmin) {
-      throw new Error('Solo el creador o administradores pueden invitar miembros')
+      throw new Error("Solo el creador o administradores pueden invitar miembros")
     }
 
     try {
       // Generate invitation token
-      const token = crypto.randomBytes(32).toString('hex')
+      const token = crypto.randomBytes(32).toString("hex")
       const expiresAt = new Date(Date.now() + 1 * 24 * 60 * 60 * 1000) // 1 day
 
       // Create invitation record (without specific email - anyone can use it)
@@ -145,10 +145,10 @@ export const inviteMembersAction = actionClient
       return {
         success: true,
         inviteUrl,
-        message: 'Enlace de invitación generado exitosamente'
+        message: "Enlace de invitación generado exitosamente"
       }
     } catch (error) {
-      console.error('Error generando invitación:', error)
-      throw new Error('Error al generar el enlace de invitación')
+      console.error("Error generando invitación:", error)
+      throw new Error("Error al generar el enlace de invitación")
     }
   })

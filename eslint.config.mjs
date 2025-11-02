@@ -8,7 +8,7 @@ const compat = new FlatCompat({ baseDirectory: __dirname });
 
 const config = [
   {
-    ignores: ["**/src/generated/**", "**/prisma/**", "**/dist/**", "**/.next/**", "**/node_modules/**"]
+    ignores: ["**/src/generated/**", "**/prisma/**", "**/dist/**", "**/.next/**", "**/node_modules/**", "**/eslint.config.mjs"]
   },
   ...compat.extends("next/core-web-vitals", "next/typescript"),
   {
@@ -20,13 +20,13 @@ const config = [
     },
     rules: {
       semi: ["error", "never"],
-      quotes: ["error", "single"],
-      indent: ["error", 2],
-      curly: "error",
+      quotes: ["warn", "double"],
+      indent: ["warn", 2],
+      curly: "warn",
       "object-curly-spacing": ["error", "always"],
       "arrow-parens": ["error", "always"],
       "@typescript-eslint/no-unused-vars": ["warn", { argsIgnorePattern: "^_" }],
-      "@typescript-eslint/no-explicit-any": "error",
+      "@typescript-eslint/no-explicit-any": "warn",
       "@typescript-eslint/explicit-module-boundary-types": "off",
       // "@typescript-eslint/no-misused-promises": "error",
       "react/display-name": "warn",

@@ -1,31 +1,43 @@
-'use server'
+"use server"
 
-import imagekit from '@/lib/imagekit'
-import { actionClient } from '@/lib/safe-actions'
-import { uploadImageSchema } from '../schema/schema-upload-image'
-import { z } from 'zod'
+import sharp from "sharp"
+import imagekit from "@/lib/imagekit"
+import { actionClient } from "@/lib/safe-actions"
+import { uploadImageSchema } from "../schema/schema-upload-image"
+import { z } from "zod"
 
 const deleteImageSchema = z.object({
-  fileId: z.string().min(1, 'File ID es requerido'),
+  fileId: z.string().min(1, "File ID es requerido"),
 })
 
 export const uploadImageAction = actionClient
   .inputSchema(uploadImageSchema)
   .action(async ({ parsedInput: { imageData, fileName, folder } }) => {
     try {
-      // Convertir data URL a buffer
-      const base64Data = imageData.replace(/^data:image\/[a-z]+;base64,/, '')
-      const buffer = Buffer.from(base64Data, 'base64')
-
-      // Generar nombre de archivo único
+      const base64Data = imageData.replace(/^data:image\/[a-z]+;base64,/, "")
+      let buffer: Buffer = Buffer.from(base64Data, "base64")
       const timestamp = Date.now()
       const finalFileName = fileName || `image-${timestamp}.png`
+      const isMovieImage = folder?.includes("ImgPelis") || folder?.includes("Pelis")
+      if (isMovieImage) {
+        try {
+          const resizedBuffer = await sharp(buffer as Buffer)
+            .resize(400, 600, {
+              fit: "inside",
+              withoutEnlargement: true,
+            })
+            .jpeg({ quality: 80 })
+            .toBuffer()
 
-      // Upload to ImageKit
+          buffer = resizedBuffer
+        } catch (resizeError) {
+          console.warn("Error al redimensionar imagen:", resizeError)
+        }
+      }
       const result = await imagekit.upload({
         file: buffer,
         fileName: finalFileName,
-        folder: folder || 'ImgGrupos', // Default to ImgGrupos, but allow custom folder
+        folder: folder || "ImgGrupos",
         useUniqueFileName: true,
       })
 
@@ -36,8 +48,8 @@ export const uploadImageAction = actionClient
         thumbnailUrl: result.thumbnailUrl,
       }
     } catch (error) {
-      console.error('Error uploading image:', error)
-      throw new Error('Error al subir la imagen')
+      console.error("Error uploading image:", error)
+      throw new Error("Error al subir la imagen")
     }
   })
 
@@ -45,15 +57,13 @@ export const deleteImageAction = actionClient
   .inputSchema(deleteImageSchema)
   .action(async ({ parsedInput: { fileId } }) => {
     try {
-      // Delete image from ImageKit
       await imagekit.deleteFile(fileId)
-
       return {
         success: true,
-        message: 'Imagen eliminada exitosamente'
+        message: "Imagen eliminada exitosamente"
       }
     } catch (error) {
-      console.error('Error deleting image:', error)
-      throw new Error('Error al eliminar la imagen')
+      console.error("Error deleting image:", error)
+      throw new Error("Error al eliminar la imagen")
     }
   })

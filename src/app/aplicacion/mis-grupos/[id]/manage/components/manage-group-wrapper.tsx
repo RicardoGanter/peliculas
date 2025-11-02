@@ -1,12 +1,12 @@
-'use client'
+"use client"
 
-import { useEffect, useState, useCallback } from 'react'
-import { useAction } from 'next-safe-action/hooks'
-import { useSearchParams } from 'next/navigation'
+import { useEffect, useState, useCallback } from "react"
+import { useAction } from "next-safe-action/hooks"
+import { useSearchParams } from "next/navigation"
 
-import { getGroupDetailsAction } from '@/server/groups/get-group-details'
+import { getGroupDetailsAction } from "@/server/groups/get-group-details"
 
-import { ManageGroupClient } from './manage-group-client'
+import { ManageGroupClient } from "./manage-group-client"
 
 interface Group {
   id: string
@@ -47,8 +47,8 @@ export const ManageGroupWrapper = ({ groupId, sessionUserId }: ManageGroupWrappe
   const [group, setGroup] = useState<Group | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const [searchTerm, setSearchTerm] = useState('')
-  const [debouncedSearch, setDebouncedSearch] = useState('')
+  const [searchTerm, setSearchTerm] = useState("")
+  const [debouncedSearch, setDebouncedSearch] = useState("")
   const [initialLoad, setInitialLoad] = useState(true)
   const searchParams = useSearchParams()
 
@@ -61,7 +61,7 @@ export const ManageGroupWrapper = ({ groupId, sessionUserId }: ManageGroupWrappe
       setInitialLoad(false)
     },
     onError: (error) => {
-      setError(error.error.serverError || 'Error al cargar el grupo')
+      setError(error.error.serverError || "Error al cargar el grupo")
       setLoading(false)
       setInitialLoad(false)
     }
@@ -69,7 +69,7 @@ export const ManageGroupWrapper = ({ groupId, sessionUserId }: ManageGroupWrappe
 
   // Cargar datos iniciales desde URL
   useEffect(() => {
-    const searchFromUrl = searchParams.get('search') || ''
+    const searchFromUrl = searchParams.get("search") || ""
     setSearchTerm(searchFromUrl)
     setDebouncedSearch(searchFromUrl)
 
@@ -77,7 +77,7 @@ export const ManageGroupWrapper = ({ groupId, sessionUserId }: ManageGroupWrappe
       setLoading(true)
       execute({ groupId, search: searchFromUrl })
     } else if (!groupId || !sessionUserId) {
-      setError('Parámetros inválidos')
+      setError("Parámetros inválidos")
       setLoading(false)
       setInitialLoad(false)
     }
@@ -93,15 +93,15 @@ export const ManageGroupWrapper = ({ groupId, sessionUserId }: ManageGroupWrappe
 
   // Ejecutar búsqueda cuando cambie el debounced search
   useEffect(() => {
-    if (debouncedSearch !== (searchParams.get('search') || '')) {
+    if (debouncedSearch !== (searchParams.get("search") || "")) {
       // Actualizar URL sin navegación completa
       const params = new URLSearchParams(searchParams.toString())
       if (debouncedSearch.trim()) {
-        params.set('search', debouncedSearch.trim())
+        params.set("search", debouncedSearch.trim())
       } else {
-        params.delete('search')
+        params.delete("search")
       }
-      window.history.replaceState(null, '', `?${params.toString()}`)
+      window.history.replaceState(null, "", `?${params.toString()}`)
 
       // Ejecutar búsqueda solo si hay un cambio real y no es carga inicial
       if (groupId && sessionUserId && !initialLoad) {
@@ -128,11 +128,11 @@ export const ManageGroupWrapper = ({ groupId, sessionUserId }: ManageGroupWrappe
   // Si no hay datos pero tampoco está cargando inicialmente, mostrar componente con datos vacíos
   const groupData: Group = group || {
     id: groupId,
-    name: 'Cargando...',
-    description: '',
-    groupType: 'NEUTRAL',
+    name: "Cargando...",
+    description: "",
+    groupType: "NEUTRAL",
     isPrivate: false,
-    creatorId: '',
+    creatorId: "",
     backgroundColor: null,
     backgroundImage: null,
     password: null,

@@ -30,6 +30,17 @@ enum GroupType {
   COMUNITARIO
 }
 
+enum GroupColor {
+  BLUE
+  RED
+  GREEN
+  PURPLE
+  ORANGE
+  PINK
+  YELLOW
+  GRAY
+}
+
 
 model Group {
   id              String      @id @default(auto()) @map("_id") @db.ObjectId
@@ -38,7 +49,7 @@ model Group {
   isPrivate       Boolean     @default(true)
   password        String
   passwordHint    String?
-  backgroundColor String?
+  backgroundColor GroupColor?
   backgroundImage String?
   groupType       GroupType   @default(ABIERTO)
   creatorId       String      @db.ObjectId
@@ -95,6 +106,7 @@ model Movie {
   year        Int?
   imageUrl    String?
   imageFileId String?  // ImageKit file ID for deletion
+  trailerUrl  String?  // Extracted IMDB trailer video URL
   links       String[]
   groupId     String   @db.ObjectId
   publisherId String   @db.ObjectId
@@ -202,7 +214,7 @@ enum VoteType {
 model UserRecommendation {
   id             String   @id @default(auto()) @map("_id") @db.ObjectId
   userId         String   @db.ObjectId
-  month          String   // Format: 'YYYY-MM'
+  month          String   // Format: "YYYY-MM"
   recommendations Json     // Array of {title: string, description: string}
   createdAt      DateTime @default(now())
 
@@ -229,13 +241,89 @@ model GroupInvitation {
   @@map("group_invitations")
 }
 
+enum AIPersonality {
+  CINEPHILE    // Detailed, passionate about cinema
+  FUNNY        // Humorous, light-hearted
+  CONCISE      // Brief, to-the-point
+  THRILLING    // Exciting, suspenseful
+}
+
+model AIUserPreferences {
+  id            String        @id @default(auto()) @map("_id") @db.ObjectId
+  userId        String        @db.ObjectId
+  personality   AIPersonality
+  favoriteGenres String[]     // Array of genre names
+  customPrompt  String?       // Custom prompt for AI adaptation
+  currentStep   String?       // Current survey step for persistence
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId])
+  @@map("ai_user_preferences")
+}
+
+enum AIMovieRatingType {
+  LIKE
+  DISLIKE
+  NOT_INTERESTED
+  INTERESTED
+}
+
+model AIMovieRating {
+  id             String            @id @default(auto()) @map("_id") @db.ObjectId
+  userId         String            @db.ObjectId
+  movieTitle     String            // English title
+  spanishTitle   String?           // Spanish title
+  movieYear      Int?
+  moviePoster    String?
+  movieTrailerUrl String?          // IMDB trailer URL
+  description    String?           // AI-generated description (optional)
+  rating         AIMovieRatingType
+  createdAt      DateTime          @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, movieTitle])
+  @@map("ai_movie_ratings")
+}
+
+model AIDailyUsage {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String   @db.ObjectId
+  date      String   // Format: "YYYY-MM-DD"
+  requests  Int      @default(0)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
+  @@map("ai_daily_usage")
+}
+
+model AISurveyMovies {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String   @db.ObjectId
+  step      String   // "movies-1", "movies-2", "movies-3"
+  movies    Json     // Array of MovieRecommendation objects
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, step])
+  @@map("ai_survey_movies")
+}
+
 // NextAuth.js models
 
 
 model User {
   id            String    @id @default(auto()) @map("_id") @db.ObjectId
-  name          String?
-  email         String    @unique
+  name          String
+  email         String?
   emailVerified DateTime?
   image         String?
   createdAt     DateTime  @default(now())
@@ -256,6 +344,10 @@ model User {
   userRecommendations UserRecommendation[]
   publishedMovies Movie[]
   sentInvitations GroupInvitation[] @relation("GroupInvitationsSent")
+  aiPreferences AIUserPreferences?
+  aiMovieRatings AIMovieRating[]
+  aiDailyUsage AIDailyUsage[]
+  aiSurveyMovies AISurveyMovies[]
 
   @@map("users")
 }

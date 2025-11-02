@@ -1,13 +1,13 @@
-'use client'
+"use client"
 
-import { MovieCard } from '@/components/card-pelis/card-pelis'
+import { MovieCard } from "@/components/card-pelis/card-pelis"
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from '@/components/ui/carousel'
+} from "@/components/ui/carousel"
 
 interface MovieComment {
   id: string
@@ -39,7 +39,7 @@ interface MovieItem {
   }
   comments?: MovieComment[]
   createdAt?: string
-  votes?: { type: 'LIKE' | 'DISLIKE' }[]
+  votes?: { type: "LIKE" | "DISLIKE" }[]
   voteCounts?: { likes: number; dislikes: number }
   group: {
     id: string
@@ -59,7 +59,7 @@ export const MoviesSection = ({ movies, userId }: MoviesSectionProps) => {
       {movies.length > 0 ? (
         <Carousel
           opts={{
-            align: 'start',
+            align: "start",
           }}
           className="w-full"
         >
