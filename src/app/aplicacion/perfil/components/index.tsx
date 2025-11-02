@@ -61,7 +61,7 @@ export function ProfileContent({ user, justLinked }: ProfileContentProps) {
 
   const handleDeleteAccount = async () => {
     if (deleteConfirmation !== "ELIMINAR CUENTA") {
-      toast.error("Debes escribir exactamente "ELIMINAR CUENTA" para confirmar")
+      toast.error("Debes escribir exactamente 'ELIMINAR CUENTA' para confirmar")
       return
     }
 

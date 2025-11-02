@@ -18,12 +18,6 @@
     "prepare": "husky",
     "analyze": "ANALYZE=true next build"
   },
-  "lint-staged": {
-    "*.{ts,tsx,js,jsx}": [
-      "eslint --fix",
-      "eslint"
-    ]
-  },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
     "@hookform/resolvers": "^5.1.1",

@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { Check, X, Filter, Users, Crown, Zap } from "lucide-react"
+import { Check, X, Filter, Users, Crown, Zap, Shield } from "lucide-react"
 import { useRouter, useSearchParams } from "next/navigation"
 
 import { Button } from "@/components/ui/button"
@@ -21,24 +21,24 @@ import { CreateGroupDialog } from "./create-group"
 
 const generos = Object.values(TagName)
 
-type GroupType = "NEUTRAL" | "ANARCHIST" | "COMMUNIST"
+type GroupType = "ABIERTO" | "INDEPENDIENTE" | "COMUNITARIO"
 
 const groupTypes: { value: GroupType; label: string; icon: React.ReactNode; color: string }[] = [
   {
-    value: "NEUTRAL",
-    label: "Neutral",
-    icon: <Users className="w-4 h-4" />,
+    value: "ABIERTO",
+    label: "Abierto",
+    icon: <Shield className="w-4 h-4" />,
     color: "bg-blue-500"
   },
   {
-    value: "ANARCHIST",
-    label: "Anárquico",
+    value: "INDEPENDIENTE",
+    label: "Independiente",
     icon: <Zap className="w-4 h-4" />,
     color: "bg-red-500"
   },
   {
-    value: "COMMUNIST",
-    label: "Comunista",
+    value: "COMUNITARIO",
+    label: "Comunitario",
     icon: <Crown className="w-4 h-4" />,
     color: "bg-green-500"
   }
@@ -61,7 +61,7 @@ export const EnhancedFilterGroup = ({ currentUserId }: { currentUserId?: string 
 
     // Filter only valid group types
     const validGroupTypes = groupTypesFromUrl.filter((type: string) =>
-      ["NEUTRAL", "ANARCHIST", "COMMUNIST"].includes(type)
+      ["ABIERTO", "INDEPENDIENTE", "COMUNITARIO"].includes(type)
     ) as GroupType[]
 
     setSelectedGeneros(generosFromUrl)

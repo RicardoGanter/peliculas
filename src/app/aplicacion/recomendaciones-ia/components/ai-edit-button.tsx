@@ -1,15 +1,15 @@
-"use client"
+'use client'
 
-import { useState, useEffect } from "react"
-import { Button } from "@/components/ui/button"
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
-import { Badge } from "@/components/ui/badge"
-import { Textarea } from "@/components/ui/textarea"
-import { Label } from "@/components/ui/label"
-import { Switch } from "@/components/ui/switch"
-import { Settings, Sparkles } from "lucide-react"
-import { toast } from "sonner"
-import { saveAIPreferences, getAIUserPreferences } from "@/server/ai/ai-preferences-actions"
+import { useState, useEffect } from 'react'
+import { Button } from '@/components/ui/button'
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog'
+import { Badge } from '@/components/ui/badge'
+import { Textarea } from '@/components/ui/textarea'
+import { Label } from '@/components/ui/label'
+import { Switch } from '@/components/ui/switch'
+import { Settings, Sparkles } from 'lucide-react'
+import { toast } from 'sonner'
+import { saveAIPreferences, getAIUserPreferences } from '@/server/ai/ai-preferences-actions'
 
 interface AIEditButtonProps {
   userId: string
@@ -17,13 +17,13 @@ interface AIEditButtonProps {
 
 const PERSONALITIES = [
   {
-    id: "CINEPHILE" as const,
+    id: 'CINEPHILE' as const,
     name: "Cinéfilo Apasionado",
     description: "Te cuento todo sobre la película: dirección, cinematografía, simbolismo... ¡Soy un experto!",
     icon: "🎬"
   },
   {
-    id: "FUNNY" as const,
+    id: 'FUNNY' as const,
     name: "Divertido y Ligero",
     description: "¡Hago recomendaciones con humor! Si te gusta reírte mientras ves películas, soy tu IA.",
     icon: "😂"
@@ -81,17 +81,17 @@ export const AIEditButton = ({ userId }: AIEditButtonProps) => {
 
   const handleSave = async () => {
     if (selectedGenres.length === 0) {
-      toast.error("Selecciona al menos un género")
+      toast.error('Selecciona al menos un género')
       return
     }
 
     if (useCustomPrompt && (!customPrompt || customPrompt.trim().length === 0)) {
-      toast.error("Ingresa un prompt personalizado")
+      toast.error('Ingresa un prompt personalizado')
       return
     }
 
     if (customPrompt && customPrompt.length > 250) {
-      toast.error("El prompt no puede exceder 250 caracteres")
+      toast.error('El prompt no puede exceder 250 caracteres')
       return
     }
 
@@ -99,19 +99,19 @@ export const AIEditButton = ({ userId }: AIEditButtonProps) => {
     try {
       await saveAIPreferences({
         userId,
-        personality: useCustomPrompt ? "CINEPHILE" : (selectedPersonality as "CINEPHILE" | "FUNNY" | "CONCISE" | "THRILLING"),
+        personality: useCustomPrompt ? 'CINEPHILE' : (selectedPersonality as 'CINEPHILE' | 'FUNNY' | "CONCISE" | "THRILLING"),
         favoriteGenres: selectedGenres,
         customPrompt: useCustomPrompt && customPrompt ? customPrompt : undefined,
-        currentStep: "completed"
+        currentStep: 'completed'
       })
 
-      toast.success("Preferencias de IA actualizadas")
+      toast.success('Preferencias de IA actualizadas')
       setIsOpen(false)
       // Optionally refresh the page to show updated recommendations
       window.location.reload()
     } catch (error) {
       console.error("Error updating AI preferences:", error)
-      toast.error("Error actualizando preferencias")
+      toast.error('Error actualizando preferencias')
     } finally {
       setIsLoading(false)
     }
@@ -173,7 +173,7 @@ export const AIEditButton = ({ userId }: AIEditButtonProps) => {
                 </Label>
                 <Textarea
                   id="customPrompt"
-                  placeholder="Describe cómo quieres que se exprese la IA. Por ejemplo: "Háblame como un crítico de cine experimentado, usa lenguaje técnico pero accesible, y sé sarcástico con las películas malas"..."
+                  placeholder='Describe cómo quieres que se exprese la IA. Por ejemplo: "Háblame como un crítico de cine experimentado, usa lenguaje técnico pero accesible, y sé sarcástico con las películas malas"...'
                   value={customPrompt}
                   onChange={(e) => {
                     if (e.target.value.length <= 250) {
@@ -182,13 +182,13 @@ export const AIEditButton = ({ userId }: AIEditButtonProps) => {
                   }}
                   onPaste={(e) => {
                     // Allow paste but still enforce character limit
-                    const pastedText = e.clipboardData.getData("text")
+                    const pastedText = e.clipboardData.getData('text')
                     const newValue = customPrompt + pastedText
                     if (newValue.length > 250) {
                       e.preventDefault()
                       const truncated = newValue.substring(0, 250)
                       setCustomPrompt(truncated)
-                      toast.error("Texto truncado a 250 caracteres")
+                      toast.error('Texto truncado a 250 caracteres')
                     }
                   }}
                   className="min-h-[100px] resize-none"

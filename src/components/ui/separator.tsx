@@ -1,15 +1,3 @@
-<<<<<<< Updated upstream
-'use client'
-
-import * as React from 'react'
-import * as SeparatorPrimitive from '@radix-ui/react-separator'
-
-import { cn } from '@/lib/utils'
-
-function Separator({
-  className,
-  orientation = 'horizontal',
-=======
 "use client"
 
 import * as React from "react"
@@ -20,7 +8,6 @@ import { cn } from "@/lib/utils"
 function Separator({
   className,
   orientation = "horizontal",
->>>>>>> Stashed changes
   decorative = true,
   ...props
 }: React.ComponentProps<typeof SeparatorPrimitive.Root>) {
@@ -30,11 +17,7 @@ function Separator({
       decorative={decorative}
       orientation={orientation}
       className={cn(
-<<<<<<< Updated upstream
-        'bg-border shrink-0 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px',
-=======
         "bg-border shrink-0 data-[orientation=horizontal]:h-px data-[orientation=horizontal]:w-full data-[orientation=vertical]:h-full data-[orientation=vertical]:w-px",
->>>>>>> Stashed changes
         className
       )}
       {...props}

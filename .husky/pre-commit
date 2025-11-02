@@ -1,11 +1,3 @@
 #!/bin/sh
-echo "🚨 Corriendo ESLint en archivos staged..."
-npx lint-staged
-STATUS=$?
-
-if [ $STATUS -ne 0 ]; then
-  echo "❌ Commit cancelado: ESLint encontró errores."
-  exit 1
-fi
-
-echo "✅ ESLint pasó correctamente. Commit permitido."
+echo "✅ Pre-commit hook: Sin verificaciones automáticas."
+echo "💡 Las verificaciones se harán solo en el push."

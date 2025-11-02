@@ -39,8 +39,7 @@ export const LeaveGroup = ({
     <Dialog>
       <DialogTrigger asChild>
         <Button
-          variant="destructive"
-          size="sm"
+          variant="destructive" 
           className="w-full"
         >
           <LogOut className="h-4 w-4 mr-2" />
