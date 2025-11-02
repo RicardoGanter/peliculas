@@ -208,8 +208,7 @@ export const EnhancedFilterGroup = ({ currentUserId }: { currentUserId?: string 
         {!hasGroup && (
           <CreateGroupDialog
             currentUserId={currentUserId}
-            onGroupCreated={() => {
-              console.log("onGroupCreated called, setting hasGroup to true")
+            onGroupCreated={() => { 
               setHasGroup(true)
             }}
           />

@@ -49,8 +49,7 @@ export function LinkEmailModal({ user }: LinkEmailModalProps) {
     emailForm.clearErrors("email")
 
     try {
-      const result = await linkEmailAction({ email: data.email })
-      console.log("📥 Resultado del Server Action:", result)
+      const result = await linkEmailAction({ email: data.email }) 
 
       if (result?.data?.status === "success") {
         toast.success(result.data.message)

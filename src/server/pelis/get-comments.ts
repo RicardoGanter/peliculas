@@ -40,9 +40,7 @@ export async function getCommentsAction({
   userId: string
   page?: number
   limit?: number
-}) {
-  console.log("getCommentsAction - input:", { movieId, groupId, userId, page, limit })
-
+}) { 
   // Verificar que el usuario sea miembro del grupo
   const membership = await prisma.groupMember.findUnique({
     where: {
@@ -51,10 +49,7 @@ export async function getCommentsAction({
         groupId
       }
     }
-  })
-
-  console.log("getCommentsAction - membership:", membership)
-
+  }) 
   if (!membership) {
     throw new Error("No eres miembro de este grupo")
   }
@@ -161,9 +156,7 @@ export async function getCommentsAction({
     limit,
     total: totalComments,
     totalPages: Math.ceil(totalComments / limit)
-  }
-
-  console.log("getCommentsAction - final result:", result)
+  } 
 
   return result
 }

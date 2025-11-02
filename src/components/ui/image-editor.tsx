@@ -81,22 +81,17 @@ export function ImageEditor({ onSave, onCancel }: ImageEditorProps) {
   }
 
   // Generate local preview (data URL) for editing
-  const generatePreview = () => {
-    console.log("generatePreview called")
-    if (editorRef.current && image) {
-      console.log("Getting canvas from editor")
+  const generatePreview = () => { 
+    if (editorRef.current && image) { 
       const canvas = editorRef.current.getImageScaledToCanvas()
       canvas.toBlob((blob: Blob | null) => {
-        if (blob) {
-          console.log("Blob created, generating data URL preview")
+        if (blob) { 
           const reader = new FileReader()
-          reader.onload = () => {
-            console.log("Preview data URL generated:", reader.result?.toString().substring(0, 50) + "...")
+          reader.onload = () => { 
             onSave(reader.result as string) // This is just preview, not saved yet
           }
           reader.readAsDataURL(blob)
-        } else {
-          console.log("No blob created")
+        } else { 
         }
       }, "image/png", 0.9)
     } else {
@@ -107,8 +102,7 @@ export function ImageEditor({ onSave, onCancel }: ImageEditorProps) {
   // Upload final image to ImageKit (called when saving)
   const uploadToImageKit = async (): Promise<string> => {
     return new Promise((resolve, reject) => {
-      if (editorRef.current && image) {
-        console.log("Uploading final image to ImageKit")
+      if (editorRef.current && image) { 
         const canvas = editorRef.current.getImageScaledToCanvas()
         canvas.toBlob(async (blob: Blob | null) => {
           if (blob) {
@@ -123,15 +117,12 @@ export function ImageEditor({ onSave, onCancel }: ImageEditorProps) {
 
               const result = await response.json()
 
-              if (result.success) {
-                console.log("Image uploaded to ImageKit:", result.url)
+              if (result.success) { 
                 resolve(result.url)
-              } else {
-                console.error("Upload failed:", result.error)
+              } else { 
                 reject(new Error(result.error || "Upload failed"))
               }
-            } catch (error) {
-              console.error("Upload error:", error)
+            } catch (error) { 
               reject(error)
             }
           } else {

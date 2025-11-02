@@ -27,10 +27,7 @@ export const updateUserAction = actionClient
       throw new Error("Usuario no autenticado")
     }
 
-    const { name, image } = parsedInput
-
-    console.log("Server: Updating user with:", { name, image: image?.substring(0, 50) + "..." })
-
+    const { name, image } = parsedInput 
     try {
       const updatedUser = await prisma.user.update({
         where: { id: session.user.id },
@@ -44,9 +41,7 @@ export const updateUserAction = actionClient
           email: true,
           image: true,
         },
-      })
-
-      console.log("Server: User updated successfully:", { name: updatedUser.name, image: updatedUser.image?.substring(0, 50) + "..." })
+      }) 
       return { success: true, user: updatedUser }
     } catch (error) {
       console.error("Error updating user:", error)

@@ -16,12 +16,8 @@ const getNewRecommendationsSchema = z.object({
 // Server Actions
 export const getNewRecommendations = actionClient
   .inputSchema(getNewRecommendationsSchema)
-  .action(async ({ parsedInput }) => {
-    console.log("🎯 Action called with parsedInput:", parsedInput)
-    const { userId, count, excludedTitles = [] } = parsedInput
-
-    console.log("🎯 Server: Getting", count, "recommendations for user", userId)
-    console.log("🚫 Server: Excluded titles:", excludedTitles)
+  .action(async ({ parsedInput }) => { 
+    const { userId, count, excludedTitles = [] } = parsedInput 
 
     try {
       // Check daily limit
@@ -103,17 +99,9 @@ export const getNewRecommendations = actionClient
       const likedMovies = allRatings.filter((r) => r.rating === "LIKE").map((r) => r.movieTitle)
       const dislikedMovies = allRatings.filter((r) => r.rating === "DISLIKE").map((r) => r.movieTitle)
       const interestedMovies = allRatings.filter((r) => r.rating === "INTERESTED").map((r) => r.movieTitle)
-      const notInterestedMovies = allRatings.filter((r) => r.rating === "NOT_INTERESTED").map((r) => r.movieTitle)
-
-      console.log("🎯 User preferences analysis:")
-      console.log("❤️ Liked:", likedMovies.length, "movies")
-      console.log("👎 Disliked:", dislikedMovies.length, "movies")
-      console.log("⭐ Interested:", interestedMovies.length, "movies")
-      console.log("🚫 Not interested:", notInterestedMovies.length, "movies")
-
+      const notInterestedMovies = allRatings.filter((r) => r.rating === "NOT_INTERESTED").map((r) => r.movieTitle) 
       // Check if user has enough data for AI recommendations
-      if (likedMovies.length === 0 && interestedMovies.length === 0) {
-        console.log("⚠️ User has no liked or interested movies, using fallback recommendations")
+      if (likedMovies.length === 0 && interestedMovies.length === 0) { 
         // Return some default recommendations based on genres
         const genreBasedRecommendations = getGenreBasedRecommendations(preferences.favoriteGenres, excludedTitles, count)
         if (genreBasedRecommendations.length > 0) {
@@ -174,20 +162,14 @@ export const getNewRecommendations = actionClient
             year: rec.movieYear || 2023,
             poster: rec.moviePoster,
             description: generateDescription(rec.movieTitle, preferences.personality, preferences.customPrompt)
-          }))
-
-          console.log("🎉 Returning fallback recommendations:", clientRecommendations.length)
+          })) 
           return { success: true, recommendations: clientRecommendations }
         }
       }
 
       // Generate movie recommendations based on comprehensive user data
       const recommendations: Array<{title: string, year: number, poster: string | null, trailerUrl?: string | null, description?: string}> = []
-
-      // Generate new AI recommendations using Groq
-      console.log("🤖 Generating new AI recommendations...")
-      console.log("❤️ User liked movies:", likedMovies)
-
+ 
       // Use Google AI to generate personalized recommendations
       // Ask for more recommendations than needed to account for filtering
       const RECOMMENDATION_MULTIPLIER = 3 // How many times more recommendations to ask for
@@ -204,8 +186,7 @@ export const getNewRecommendations = actionClient
         count: Math.min(count * RECOMMENDATION_MULTIPLIER, MAX_AI_REQUESTS)
       })
 
-      if (aiRecommendations.length === 0) {
-        console.log("❌ No AI recommendations generated")
+      if (aiRecommendations.length === 0) { 
         throw new Error("No se pudieron generar recomendaciones con IA")
       }
 
@@ -236,13 +217,9 @@ export const getNewRecommendations = actionClient
           // Use the AI data as fallback
           movieRecommendations.push(rec)
         }
-      }
-
-      console.log("✅ Final recommendations with IMDB data:", movieRecommendations.length)
-
+      } 
       // Take only the requested count
-      const finalRecommendations = movieRecommendations.slice(0, count)
-      console.log("🎯 Final recommendations to save:", finalRecommendations.length)
+      const finalRecommendations = movieRecommendations.slice(0, count) 
 
       // Log trailer URLs for debugging
       finalRecommendations.forEach((rec, index) => {
@@ -318,8 +295,7 @@ export const getNewRecommendations = actionClient
         poster: rec.moviePoster,
         description: rec.description || undefined
       }))
-
-      console.log("🎉 Action returning recommendations:", clientRecommendations.length)
+ 
       return { success: true, recommendations: clientRecommendations }
     } catch (error) {
       console.error("Error in getNewRecommendations:", error)
@@ -346,8 +322,7 @@ export async function getAIDailyUsage(userId: string) {
 }
 
 export async function saveSurveyMovies(userId: string, step: string, movies: any[]) {
-  try {
-    console.log("Saving survey movies for user", userId, "step", step)
+  try { 
     await (prisma as any).aISurveyMovies.upsert({
       where: {
         userId_step: {
@@ -364,8 +339,7 @@ export async function saveSurveyMovies(userId: string, step: string, movies: any
         step,
         movies,
       },
-    })
-    console.log("Survey movies saved successfully")
+    }) 
   } catch (error) {
     console.error("Error saving survey movies:", error)
     throw error
@@ -373,8 +347,7 @@ export async function saveSurveyMovies(userId: string, step: string, movies: any
 }
 
 export async function getSurveyMovies(userId: string, step: string) {
-  try {
-    console.log("Getting survey movies for user", userId, "step", step)
+  try { 
     const surveyMovies = await (prisma as any).aISurveyMovies.findUnique({
       where: {
         userId_step: {
@@ -382,8 +355,7 @@ export async function getSurveyMovies(userId: string, step: string) {
           step,
         },
       },
-    })
-    console.log("Found survey movies:", surveyMovies ? "yes" : "no")
+    }) 
     return surveyMovies?.movies as any[] || null
   } catch (error) {
     console.error("Error getting survey movies:", error)
@@ -443,8 +415,7 @@ async function generateAIRecommendations({
   notInterestedMovies: string[]
   excludedTitles: string[]
   count: number
-}) {
-  console.log("🤖 Generating AI recommendations with separate services...")
+}) { 
 
   try {
     // PASO 1: Seleccionar películas usando el servicio dedicado
@@ -460,8 +431,7 @@ async function generateAIRecommendations({
       count: Math.min(count * 3, 10) // Pedir más para tener opciones
     })
 
-    if (selectedMovies.length === 0) {
-      console.log("❌ No movies selected by selection service")
+    if (selectedMovies.length === 0) { 
       return []
     }
 
@@ -491,9 +461,7 @@ async function generateAIRecommendations({
       })
       .filter((rec) => rec.description !== "Descripción no disponible")
       .sort(() => Math.random() - 0.5) // Shuffle randomly
-      .slice(0, count)
-
-    console.log("✅ Generated", recommendations.length, "AI recommendations with separate services")
+      .slice(0, count) 
     return recommendations
 
   } catch (error) {

@@ -57,8 +57,7 @@ interface Movie {
   createdAt?: string;
 }
 
-export const MovieCard = ({ movie, groupId, userId }: { movie: Movie; groupId?: string; userId?: string }) => {
-  console.log("🎭 MovieCard render for:", movie.title, "trailerUrl:", movie.trailerUrl)
+export const MovieCard = ({ movie, groupId, userId }: { movie: Movie; groupId?: string; userId?: string }) => { 
   const router = useRouter()
   const [isExpanded, setIsExpanded] = useState(false)
   const [commentsOpen, setCommentsOpen] = useState(false)
@@ -599,28 +598,22 @@ export const MovieCard = ({ movie, groupId, userId }: { movie: Movie; groupId?: 
 }
 
 // Helper function to get trailer URL from IMDB or fallback to YouTube search
-function getTrailerUrl(movie: Movie): string {
-  console.log("🎬 getTrailerUrl called for movie:", movie.title)
-  console.log("🎬 Movie trailerUrl:", movie.trailerUrl)
-  console.log("🎬 Movie links:", movie.links)
+function getTrailerUrl(movie: Movie): string { 
 
   // If movie has a direct trailer URL from IMDB extraction, use it
-  if (movie.trailerUrl && movie.trailerUrl.startsWith("http") && !movie.trailerUrl.includes("NO_TRAILER_FOUND") && !movie.trailerUrl.includes("EXTRACTION_ERROR")) {
-    console.log("✅ Using direct trailer URL:", movie.trailerUrl)
+  if (movie.trailerUrl && movie.trailerUrl.startsWith("http") && !movie.trailerUrl.includes("NO_TRAILER_FOUND") && !movie.trailerUrl.includes("EXTRACTION_ERROR")) { 
     return movie.trailerUrl
   }
 
   // If movie has IMDB ID in links, redirect to IMDB page (can"t embed videos)
   if (movie.links) {
     const imdbLink = movie.links?.find((link) => link.includes("imdb.com/title/"))
-    if (imdbLink) {
-      console.log("📺 Using IMDB page URL:", imdbLink)
+    if (imdbLink) { 
       return imdbLink // Return the IMDB page URL for external opening
     }
   }
 
   // Fallback: YouTube search for movie trailer (can be embedded)
-  const searchQuery = `${movie.title} ${movie.year || ""} official trailer`
-  console.log("🎥 Using YouTube fallback:", searchQuery)
+  const searchQuery = `${movie.title} ${movie.year || ""} official trailer` 
   return `https://www.youtube.com/embed?listType=search&list=${encodeURIComponent(searchQuery)}`
 }

@@ -34,10 +34,8 @@ export const deleteMovieAction = actionClient
 
     // Delete image from ImageKit if it exists
     if (movie.imageFileId) {
-      try {
-        console.log("Deleting movie image from ImageKit:", movie.imageFileId)
-        await deleteImageAction({ fileId: movie.imageFileId })
-        console.log("Movie image deleted successfully from ImageKit")
+      try { 
+        await deleteImageAction({ fileId: movie.imageFileId }) 
       } catch (error) {
         console.error("Error deleting movie image from ImageKit:", error)
         // Don"t throw error here, continue with movie deletion

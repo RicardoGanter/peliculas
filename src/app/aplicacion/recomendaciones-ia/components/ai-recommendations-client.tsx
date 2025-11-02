@@ -86,14 +86,8 @@ export const AIRecommendationsClient = ({
     setIsLoading(true)
     try {
       // Get all rated movies to exclude
-      const ratedTitles = ratings.map((r) => r.movieTitle)
-      console.log("CLIENT: Sending request with ratedTitles:", ratedTitles)
-
-      const result = await getNewRecommendations({ userId, count: 1, excludedTitles: ratedTitles })
-      console.log("CLIENT: Received result:", result)
-      console.log("CLIENT: Result.data:", result?.data)
-      console.log("CLIENT: Result.data.recommendations:", result?.data?.recommendations)
-
+      const ratedTitles = ratings.map((r) => r.movieTitle) 
+      const result = await getNewRecommendations({ userId, count: 1, excludedTitles: ratedTitles }) 
       if (result?.data?.recommendations && result.data.recommendations.length > 0) {
         // Add new recommendations to local state
         const newRecommendations = result.data.recommendations.map((rec) => ({

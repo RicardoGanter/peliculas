@@ -47,16 +47,14 @@ export function EditProfileModal({ user }: EditProfileModalProps) {
       let finalImageUrl = editImage
 
       // If we have a data URL (preview), upload to ImageKit first
-      if (editImage && editImage.startsWith("data:")) {
-        console.log("Uploading image to ImageKit...")
+      if (editImage && editImage.startsWith("data:")) { 
         const result = await uploadImageAction({
           imageData: editImage,
           fileName: "profile-image.png"
         })
 
         if (result.data?.success) {
-          finalImageUrl = result.data.url
-          console.log("Image uploaded successfully:", finalImageUrl)
+          finalImageUrl = result.data.url 
         } else if (result.serverError) {
           throw new Error(result.serverError)
         } else {
@@ -72,21 +70,12 @@ export function EditProfileModal({ user }: EditProfileModalProps) {
         toast.info("No se hicieron cambios")
         setIsUpdating(false)
         return
-      }
-
-      console.log("Saving profile:", {
-        name: editName.trim(),
-        image: finalImageUrl,
-        nameChanged,
-        imageChanged
-      })
+      } 
 
       const result = await updateUserAction({
         name: editName.trim(),
         image: finalImageUrl || undefined,
-      })
-
-      console.log("Update result:", result)
+      }) 
 
       if (result.data) {
         toast.success("Perfil actualizado correctamente")
@@ -97,8 +86,7 @@ export function EditProfileModal({ user }: EditProfileModalProps) {
         toast.error(result.serverError)
       }
     } catch (error) {
-      toast.error("Error al actualizar el perfil")
-      console.error("Error updating profile:", error)
+      toast.error("Error al actualizar el perfil") 
     } finally {
       setIsUpdating(false)
     }
@@ -142,8 +130,7 @@ export function EditProfileModal({ user }: EditProfileModalProps) {
               Imagen de perfil
             </Label>
             <ImageEditor
-              onSave={(imageData) => {
-                console.log("ImageEditor onSave called with:", imageData?.substring(0, 50) + "...")
+              onSave={(imageData) => { 
                 setEditImage(imageData)
               }}
               onCancel={() => {}}

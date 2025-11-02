@@ -7,22 +7,18 @@ export const DualThemeSelector = () => {
   const [mounted, setMounted] = useState(false)
   const { setTheme, theme } = useTheme()
 
-  useLayoutEffect(() => {
-    console.log("DualThemeSelector: mounted")
+  useLayoutEffect(() => { 
     setMounted(true)
   }, [])
 
-  if (!mounted) {
-    console.log("DualThemeSelector: rendering skeleton")
+  if (!mounted) { 
     return (
       <div className="w-full h-9 bg-muted/50 rounded-lg" />
     )
   }
 
-  const isDark = theme === "default-dark"
-  console.log("DualThemeSelector: rendering button, isDark:", isDark, "theme:", theme)
-  const toggleTheme = () => {
-    console.log("DualThemeSelector: toggleTheme called, current theme:", theme)
+  const isDark = theme === "default-dark" 
+  const toggleTheme = () => { 
     setTheme(isDark ? "default-light" : "default-dark")
   }
 

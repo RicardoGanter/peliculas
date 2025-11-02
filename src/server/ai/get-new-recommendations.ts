@@ -21,13 +21,8 @@ const getNewRecommendationsSchema = z.object({
 // POST - Generar nuevas recomendaciones de IA
 export const getNewRecommendations = actionClient
   .inputSchema(getNewRecommendationsSchema)
-  .action(async ({ parsedInput }) => {
-    console.log("🎯 Action called with parsedInput:", parsedInput)
-    const { userId, count, excludedTitles = [] } = parsedInput
-
-    console.log("🎯 Server: Getting", count, "recommendations for user", userId)
-    console.log("🚫 Server: Excluded titles:", excludedTitles)
-
+  .action(async ({ parsedInput }) => { 
+    const { userId, count, excludedTitles = [] } = parsedInput 
     try {
       // Check daily limit
       const dailyUsage = await getDailyUsage(userId)
@@ -48,17 +43,9 @@ export const getNewRecommendations = actionClient
       const likedMovies = allRatings.filter((r) => r.rating === "LIKE").map((r) => r.movieTitle)
       const dislikedMovies = allRatings.filter((r) => r.rating === "DISLIKE").map((r) => r.movieTitle)
       const interestedMovies = allRatings.filter((r) => r.rating === "INTERESTED").map((r) => r.movieTitle)
-      const notInterestedMovies = allRatings.filter((r) => r.rating === "NOT_INTERESTED").map((r) => r.movieTitle)
-
-      console.log("🎯 User preferences analysis:")
-      console.log("❤️ Liked:", likedMovies.length, "movies")
-      console.log("👎 Disliked:", dislikedMovies.length, "movies")
-      console.log("⭐ Interested:", interestedMovies.length, "movies")
-      console.log("🚫 Not interested:", notInterestedMovies.length, "movies")
-
+      const notInterestedMovies = allRatings.filter((r) => r.rating === "NOT_INTERESTED").map((r) => r.movieTitle) 
       // Check if user has enough data for AI recommendations
-      if (likedMovies.length === 0 && interestedMovies.length === 0) {
-        console.log("⚠️ User has no liked or interested movies, using fallback recommendations")
+      if (likedMovies.length === 0 && interestedMovies.length === 0) { 
         // Return some default recommendations based on genres
         const genreBasedRecommendations = getGenreBasedRecommendations(preferences.favoriteGenres, excludedTitles, count)
         if (genreBasedRecommendations.length > 0) {
@@ -75,17 +62,10 @@ export const getNewRecommendations = actionClient
             year: rec.movieYear || 2023,
             poster: rec.moviePoster,
             description: generateDescription(rec.movieTitle, preferences.personality, preferences.customPrompt)
-          }))
-
-          console.log("🎉 Returning fallback recommendations:", clientRecommendations.length)
+          })) 
           return { success: true, recommendations: clientRecommendations }
         }
-      }
-
-      // Generate new AI recommendations using Groq
-      console.log("🤖 Generating new AI recommendations...")
-      console.log("❤️ User liked movies:", likedMovies)
-
+      } 
       // Use Groq AI to generate personalized recommendations
       const aiRecommendations = await generateAIRecommendations({
         userId,
@@ -98,8 +78,7 @@ export const getNewRecommendations = actionClient
         count: Math.min(count * 3, 10) // Ask for up to 3x more, max 10
       })
 
-      if (aiRecommendations.length === 0) {
-        console.log("❌ No AI recommendations generated")
+      if (aiRecommendations.length === 0) { 
         throw new Error("No se pudieron generar recomendaciones con IA")
       }
 
@@ -107,8 +86,7 @@ export const getNewRecommendations = actionClient
       const movieRecommendations = await fetchMovieData(aiRecommendations)
 
       // Take only the requested count
-      const finalRecommendations = movieRecommendations.slice(0, count)
-      console.log("🎯 Final recommendations to save:", finalRecommendations.length)
+      const finalRecommendations = movieRecommendations.slice(0, count) 
 
       if (finalRecommendations.length === 0) {
         throw new Error("La IA no pudo generar recomendaciones basadas en tus preferencias. Intenta calificar más películas.")
@@ -130,8 +108,7 @@ export const getNewRecommendations = actionClient
         poster: rec.moviePoster,
         description: rec.description || undefined
       }))
-
-      console.log("🎉 Action returning recommendations:", clientRecommendations.length)
+ 
       return { success: true, recommendations: clientRecommendations }
     } catch (error) {
       console.error("Error in getNewRecommendations:", error)

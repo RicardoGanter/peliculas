@@ -98,20 +98,16 @@ export const AISetupClient = ({
 
   // Load movies when step changes or component mounts
   useEffect(() => {
-    const loadMoviesOrReset = async () => {
-      console.log("loadMoviesOrReset called for step:", currentStep)
+    const loadMoviesOrReset = async () => { 
       if (["movies-1", "movies-2", "movies-3"].includes(currentStep) && preferences) {
         setIsLoadingMovies(true)
         try {
           const stepKey = currentStep
-          const existingMovies = await getSurveyMovies(userId, stepKey)
-          console.log("Found existing movies for", currentStep, ":", existingMovies ? "yes" : "no")
+          const existingMovies = await getSurveyMovies(userId, stepKey) 
           if (existingMovies && existingMovies.length > 0) {
             // Movies exist, load them
             setCurrentMovies(existingMovies)
-          } else {
-            // No movies found for this step, reset to personality selection
-            console.log("No movies found for step", currentStep, ", resetting survey")
+          } else { 
             setCurrentStep("personality")
             // Optionally reset preferences to start fresh
             if (preferences) {
@@ -213,30 +209,19 @@ export const AISetupClient = ({
     }
   }
 
-  const loadMoviesForStep = async (step: SurveyStep) => {
-    console.log("🚀 loadMoviesForStep called with step:", step)
-    try {
-      console.log("🔍 Loading movies for step:", step)
-
+  const loadMoviesForStep = async (step: SurveyStep) => { 
+    try { 
       // Create step key
-      const stepKey = step
-      console.log("Step key:", stepKey)
-
+      const stepKey = step  
       // First, try to load existing movies for this step from database
       // This handles persistence when user refreshes the page
       const existingMovies = await getSurveyMovies(userId, stepKey)
-      if (existingMovies && existingMovies.length > 0) {
-        console.log("✅ Found existing movies for step", step, ":", existingMovies.map((m) => m.title))
+      if (existingMovies && existingMovies.length > 0) { 
         setCurrentMovies(existingMovies)
         return
-      }
-
-      console.log("🆕 Generating new movies for step:", step)
-
+      } 
       // If no existing movies, generate new ones based on previous ratings
-      const ratedMovieTitles = ratings.map((r) => r.movieTitle)
-      console.log("👎 Rated movies to exclude:", ratedMovieTitles)
-
+      const ratedMovieTitles = ratings.map((r) => r.movieTitle) 
       // Also get movies shown in ALL previous survey steps to avoid duplicates
       const allPreviousSteps: SurveyStep[] = []
       if (step === "movies-2") {allPreviousSteps.push("movies-1")}
@@ -249,14 +234,9 @@ export const AISetupClient = ({
         if (prevMovies && prevMovies.length > 0) {
           allPreviousMoviesTitles.push(...prevMovies.map((m) => m.title))
         }
-      }
-
-      console.log("📋 Previous step movies to exclude:", allPreviousMoviesTitles)
-
+      } 
       // Combine all movies to exclude - rated movies + all previously shown movies
-      const excludedTitles = [...new Set([...ratedMovieTitles, ...allPreviousMoviesTitles])]
-      console.log("🚫 Total excluded titles:", excludedTitles)
-
+      const excludedTitles = [...new Set([...ratedMovieTitles, ...allPreviousMoviesTitles])] 
       // Use the imported genre movie pool from mockup data
       const genreMovies = { ...genreMoviePool }
 
@@ -268,44 +248,33 @@ export const AISetupClient = ({
       // Get movies from user"s favorite genres - pick 1-3 random genres, then 1 movie from each
       let selectedMovies: string[] = []
 
-      if (selectedGenres.length > 0) {
-        console.log("🎯 Selected genres:", selectedGenres)
-        console.log("📚 Available genres in database:", Object.keys(genreMovies))
-
+      if (selectedGenres.length > 0) { 
         if (selectedGenres.length === 1) {
           // If only 1 genre selected, pick 3 movies from that genre
           const genre = selectedGenres[0]
           const genreMoviesList = genreMovies[genre] || []
-          const availableInGenre = genreMoviesList.filter((movie) => !excludedTitles.includes(movie))
-          console.log("Available movies in", genre, ":", availableInGenre.length)
-
+          const availableInGenre = genreMoviesList.filter((movie) => !excludedTitles.includes(movie)) 
           // Shuffle and take up to 3
           const shuffled = availableInGenre.sort(() => Math.random() - 0.5)
-          selectedMovies = shuffled.slice(0, 3)
-          console.log("Selected movies from", genre, ":", selectedMovies)
+          selectedMovies = shuffled.slice(0, 3) 
         } else {
           // Pick 1-3 random genres from selected
           const numGenresToPick = Math.min(3, selectedGenres.length)
-          const genresToUse = [...selectedGenres].sort(() => Math.random() - 0.5).slice(0, numGenresToPick)
-          console.log("🎲 Picked genres for this step:", genresToUse)
+          const genresToUse = [...selectedGenres].sort(() => Math.random() - 0.5).slice(0, numGenresToPick) 
 
           // For each picked genre, pick 1 random movie
           genresToUse.forEach((genre) => {
             const genreMoviesList = genreMovies[genre] || []
-            const availableInGenre = genreMoviesList.filter((movie) => !excludedTitles.includes(movie))
-            console.log("Available movies in", genre, ":", availableInGenre.length)
+            const availableInGenre = genreMoviesList.filter((movie) => !excludedTitles.includes(movie)) 
 
             if (availableInGenre.length > 0) {
               const randomIndex = Math.floor(Math.random() * availableInGenre.length)
-              const selectedMovie = availableInGenre[randomIndex]
-              console.log("🎲 Selected movie from", genre, ":", selectedMovie)
+              const selectedMovie = availableInGenre[randomIndex] 
               selectedMovies.push(selectedMovie)
             } else {
               console.log("❌ No available movies in genre", genre)
             }
-          })
-
-          console.log("Selected movies:", selectedMovies)
+          }) 
         }
       } else {
         // If no genres selected, pick randomly from all genres
@@ -534,30 +503,23 @@ export const AISetupClient = ({
               // Update current step in database and advance
               let nextStep: SurveyStep = "completed"
               if (currentStep === "movies-1") {
-                nextStep = "movies-2"
-                console.log("About to generate movies for step:", nextStep)
-                await loadMoviesForStep("movies-2")
-                console.log("Movies generated for step:", nextStep)
+                nextStep = "movies-2" 
+                await loadMoviesForStep("movies-2") 
               } else if (currentStep === "movies-2") {
-                nextStep = "movies-3"
-                console.log("About to generate movies for step:", nextStep)
-                await loadMoviesForStep("movies-3")
-                console.log("Movies generated for step:", nextStep)
+                nextStep = "movies-3" 
+                await loadMoviesForStep("movies-3") 
               }
 
               // Update step in database
-              if (preferences) {
-                console.log("About to save preferences with currentStep:", nextStep)
+              if (preferences) { 
                 try {
                   await saveAIPreferences({
                     userId,
                     personality: preferences.personality,
                     favoriteGenres: preferences.favoriteGenres,
                     currentStep: nextStep
-                  })
-                  console.log("Preferences saved")
-                } catch (error) {
-                  console.error("Error saving preferences:", error)
+                  }) 
+                } catch (error) { 
                   toast.error("Error guardando progreso")
                   return
                 }

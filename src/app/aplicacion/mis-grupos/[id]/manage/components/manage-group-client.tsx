@@ -103,8 +103,7 @@ export const ManageGroupClient = ({ group, sessionUserId: initialSessionUserId, 
   const [generatedLink, setGeneratedLink] = useState<{inviteUrl: string, message: string} | null>(null)
 
   const { execute: executeKick } = useAction(kickMemberAction, {
-    onSuccess: (result) => {
-      console.log("Kick success:", result)
+    onSuccess: (result) => { 
       toast.success(result.data || "Miembro expulsado exitosamente")
       // revalidatePath should handle the data refresh automatically
       // Close dialog and reset state after successful action

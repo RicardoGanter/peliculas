@@ -46,8 +46,7 @@ export async function createAICompletion({
     console.error("❌ Google Generative AI failed:", error)
 
     // Fallback to OpenRouter
-    try {
-      console.log("🔄 Falling back to OpenRouter AI...")
+    try { 
       const completion = await openRouter.chat.completions.create({
         model: "tngtech/deepseek-r1t2-chimera:free",
         messages: [

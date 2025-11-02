@@ -19,10 +19,7 @@ export async function POST(request: NextRequest) {
         { error: "Invalid IMDB ID format. Expected: tt1234567" },
         { status: 400 }
       )
-    }
-
-    console.log(`🎬 API: Extracting trailer for ${imdbId}`)
-
+    } 
     const result = await extractTrailerFromIMDB(imdbId)
 
     if (result.success) {
@@ -57,8 +54,7 @@ export async function GET(request: NextRequest) {
   const action = searchParams.get("action")
 
   if (action === "process-missing") {
-    try {
-      console.log("🎬 Processing missing trailers...")
+    try { 
       const result = await TrailerExtractionService.extractMissingTrailers(5)
       return NextResponse.json({
         success: true,

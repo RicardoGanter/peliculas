@@ -9,8 +9,7 @@ export class TrailerExtractionService {
    * Extract trailer for a specific movie
    */
   static async extractTrailerForMovie(movieId: string): Promise<boolean> {
-    try {
-      console.log(`🎬 Starting trailer extraction for movie: ${movieId}`)
+    try { 
 
       // Get movie data
       const movie = await prisma.movie.findUnique({
@@ -23,27 +22,23 @@ export class TrailerExtractionService {
         }
       })
 
-      if (!movie) {
-        console.log(`❌ Movie not found: ${movieId}`)
+      if (!movie) { 
         return false
       }
 
       // Skip if trailer already exists
-      if (movie.trailerUrl) {
-        console.log(`⏭️ Trailer already exists for movie: ${movie.title}`)
+      if (movie.trailerUrl) { 
         return true
       }
 
       // Find IMDB URL from links
       const imdbLink = movie.links.find((link: string) => link.includes("imdb.com/title/"))
-      if (!imdbLink) {
-        console.log(`❌ No IMDB link found for movie: ${movie.title}`)
+      if (!imdbLink) { 
         return false
       }
 
       // Use the full IMDB URL directly instead of extracting ID
-      const imdbUrl = imdbLink
-      console.log(`🎯 Extracting trailer for IMDB URL: ${imdbUrl}`)
+      const imdbUrl = imdbLink 
 
       // Extract trailer using the full IMDB URL
       const result = await extractTrailerFromIMDB(imdbUrl)
@@ -54,11 +49,9 @@ export class TrailerExtractionService {
           where: { id: movieId },
           data: { trailerUrl: result.trailerUrl }
         })
-
-        console.log(`✅ Successfully updated trailer for movie: ${movie.title}`)
+ 
         return true
-      } else {
-        console.log(`❌ Failed to extract trailer for movie: ${movie.title} - ${result.error}`)
+      } else { 
         return false
       }
 
@@ -74,9 +67,7 @@ export class TrailerExtractionService {
   static async extractTrailersForMovies(movieIds: string[]): Promise<{ success: number; failed: number }> {
     let success = 0
     let failed = 0
-
-    console.log(`🎬 Starting batch trailer extraction for ${movieIds.length} movies`)
-
+ 
     for (const movieId of movieIds) {
       const result = await this.extractTrailerForMovie(movieId)
       if (result) {
@@ -87,9 +78,7 @@ export class TrailerExtractionService {
 
       // Add delay between requests to avoid rate limiting
       await new Promise((resolve) => setTimeout(resolve, 2000))
-    }
-
-    console.log(`📊 Batch extraction completed: ${success} success, ${failed} failed`)
+    } 
     return { success, failed }
   }
 
@@ -97,8 +86,7 @@ export class TrailerExtractionService {
    * Extract trailers for movies that don"t have them yet
    */
   static async extractMissingTrailers(limit: number = 10): Promise<{ success: number; failed: number }> {
-    try {
-      console.log(`🎬 Finding movies without trailers (limit: ${limit})`)
+    try { 
 
       const moviesWithoutTrailers = await prisma.movie.findMany({
         where: {
@@ -115,16 +103,12 @@ export class TrailerExtractionService {
 
       const movieIds = moviesWithoutTrailers.map((movie) => movie.id)
 
-      if (movieIds.length === 0) {
-        console.log("ℹ️ No movies found that need trailer extraction")
+      if (movieIds.length === 0) { 
         return { success: 0, failed: 0 }
-      }
-
-      console.log(`🎯 Found ${movieIds.length} movies to process`)
+      } 
       return await this.extractTrailersForMovies(movieIds)
 
-    } catch (error) {
-      console.error("❌ Error in extractMissingTrailers:", error)
+    } catch (error) { 
       return { success: 0, failed: 1 }
     }
   }
@@ -135,8 +119,7 @@ export class TrailerExtractionService {
    */
   static async queueTrailerExtraction(movieId: string): Promise<boolean> {
     // For now, we"ll extract immediately
-    // In production, you might want to use a job queue like Bull or similar
-    console.log(`🎬 Starting trailer extraction for movie: ${movieId}`)
+    // In production, you might want to use a job queue like Bull or similar 
     const success = await this.extractTrailerForMovie(movieId)
     if (success) {
       console.log(`✅ Trailer extraction completed for movie: ${movieId}`)

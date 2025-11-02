@@ -34,8 +34,6 @@ export async function saveRecommendations(
     } catch (error) {
       console.error("Error saving recommendation:", rec.title, error)
     }
-  }
-
-  console.log("🎯 Final recommendations to save:", savedRecommendations.length)
+  } 
   return savedRecommendations
 }
