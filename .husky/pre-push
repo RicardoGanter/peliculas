@@ -1,6 +1,6 @@
 #!/bin/sh
 echo "🚨 Verificando build antes del push..."
-pnpm build
+pnpm run build
 STATUS=$?
 
 if [ $STATUS -ne 0 ]; then
