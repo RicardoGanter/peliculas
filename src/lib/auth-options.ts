@@ -71,7 +71,7 @@ export const authOptions: NextAuthOptions = {
       if (account?.provider !== "google" || !user.email) {return true}
 
       try {
-        const existingUser = await prisma.user.findUnique({
+        const existingUser = await prisma.user.findFirst({
           where: { email: user.email },
           include: { accounts: true }
         })

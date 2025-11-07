@@ -4,7 +4,7 @@ import { Card, CardContent } from "@/components/ui/card"
 interface User {
   id: string
   name: string | null
-  email: string
+  email: string | null
   image: string | null
   createdAt: Date
   role: string

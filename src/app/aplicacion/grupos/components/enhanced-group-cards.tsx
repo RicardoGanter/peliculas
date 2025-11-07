@@ -14,7 +14,7 @@ import { GroupType } from "@/generated/prisma"
 interface Creator {
   id: string
   name: string | null
-  email: string
+  email: string | null
 }
 
 interface Member {

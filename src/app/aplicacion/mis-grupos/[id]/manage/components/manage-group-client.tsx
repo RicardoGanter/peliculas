@@ -51,7 +51,7 @@ interface Group {
     user: {
       id: string
       name?: string | null
-      email: string
+      email: string | null
     }
   }>
 }
@@ -202,13 +202,13 @@ export const ManageGroupClient = ({ group, sessionUserId: initialSessionUserId, 
     if (action === "kick") {
       const member = members.find((m) => m.userId === memberId)
       if (member) {
-        setSelectedMemberForAction({ id: memberId, name: member.user.name || member.user.email, action: "kick" })
+        setSelectedMemberForAction({ id: memberId, name: (member.user.name || member.user.email || "Usuario") as string, action: "kick" })
         setKickDialogOpen(true)
       }
     } else if (action === "ban") {
       const member = members.find((m) => m.userId === memberId)
       if (member) {
-        setSelectedMemberForBan({ id: memberId, name: member.user.name || member.user.email })
+        setSelectedMemberForBan({ id: memberId, name: (member.user.name || member.user.email || "Usuario") as string })
         setBanDialogOpen(true)
       }
     }
@@ -217,7 +217,7 @@ export const ManageGroupClient = ({ group, sessionUserId: initialSessionUserId, 
   const handleAssignLeader = (memberId: string) => {
     const member = members.find((m) => m.userId === memberId)
     if (member) {
-      setSelectedMemberForAction({ id: memberId, name: member.user.name || member.user.email, action: "assign" })
+      setSelectedMemberForAction({ id: memberId, name: (member.user.name || member.user.email || "Usuario") as string, action: "assign" })
       setAssignLeaderDialogOpen(true)
     }
   }
@@ -453,7 +453,7 @@ export const ManageGroupClient = ({ group, sessionUserId: initialSessionUserId, 
                           {member.userId !== currentSessionUserId && (
                             <MemberActionsDropdown
                               memberId={member.userId}
-                              memberName={member.user.name || member.user.email}
+                              memberName={(member.user.name || member.user.email || "Usuario") as string}
                               isBanned={!!(member.isPermanentlyBanned || (member.bannedUntil && member.bannedUntil > new Date()))}
                               onAssignLeader={handleAssignLeader}
                               onKick={handleRemoveMember}

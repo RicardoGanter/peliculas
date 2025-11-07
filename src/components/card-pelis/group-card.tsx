@@ -15,7 +15,7 @@ import { GROUP_COLORS, getTextColor } from "@/lib/group-colors"
 interface Creator {
   id: string
   name: string | null
-  email: string
+  email: string | null
 }
 
 interface Member {

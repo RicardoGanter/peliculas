@@ -13,14 +13,14 @@ import { acceptInvitationAction, getInvitationDetails } from "@/server/groups/ac
 
 interface InvitationDetails {
   id: string
-  email: string
+  email: string | null
   groupId: string
   token: string
   message?: string | null
   expiresAt: Date
   invitedBy: {
     name: string | null
-    email: string
+    email: string | null
   }
   group: {
     id: string

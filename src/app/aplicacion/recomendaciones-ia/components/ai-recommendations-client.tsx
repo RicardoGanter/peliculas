@@ -96,7 +96,7 @@ export const AIRecommendationsClient = ({
           movieTitle: rec.title,
           movieYear: rec.year,
           moviePoster: rec.poster,
-          movieTrailerUrl: rec.trailerUrl,
+          movieTrailerUrl: null,
           rating: "INTERESTED" as const,
           description: rec.description,
           createdAt: new Date()

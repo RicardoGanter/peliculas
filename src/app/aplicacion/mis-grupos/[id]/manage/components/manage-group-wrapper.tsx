@@ -33,7 +33,7 @@ interface Group {
     user: {
       id: string
       name?: string | null
-      email: string
+      email: string | null
     }
   }>
 }
@@ -138,7 +138,8 @@ export const ManageGroupWrapper = ({ groupId, sessionUserId }: ManageGroupWrappe
     password: null,
     passwordHint: null,
     _count: { members: 0, movies: 0 },
-    members: []
+    members: [],
+    _originalMemberCount: 0
   }
 
   return (

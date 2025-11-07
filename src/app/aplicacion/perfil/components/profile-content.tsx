@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button"
 interface User {
   id: string
   name: string | null
-  email: string
+  email: string | null
   image: string | null
   createdAt: Date
   role: string

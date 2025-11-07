@@ -10,9 +10,9 @@ import { registerSchemaApi } from "../schema/schema-register"
 export const createUserAction = actionClient
   .inputSchema( registerSchemaApi )
   .action(async ({ parsedInput : { email, password, name, image } }) => {
-    const existingUserEmail = await prisma.user.findUnique({ where: { email } })
+    const existingUserEmail = await prisma.user.findFirst({ where: { email } })
     if (existingUserEmail) {
-      return { error: "Error: El email ya existe" }
+      throw new Error("USER_EXISTS")
     }
     const hashedPassword = await bcrypt.hash(password, 10)
     const user = await prisma.user.create({

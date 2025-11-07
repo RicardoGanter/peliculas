@@ -104,7 +104,7 @@ export default function RegisterForm() {
           router.push("/login")
         }
       } else {
-        const errorMessage = result?.error?.serverError === "USER_EXISTS"
+        const errorMessage = result?.serverError === "USER_EXISTS"
           ? FORM_MESSAGES.ERROR_USER_EXISTS
           : FORM_MESSAGES.ERROR_SERVER
 
